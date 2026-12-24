@@ -1,8 +1,8 @@
 /* VEYL offline copy. Written by build_app.py: do not edit the built file.
    Every file is checked against its fingerprint, so the app never mixes two versions. */
-const VERSION = '543faa650a29';
+const VERSION = '3ceb3c5ac527';
 const FILES = {
- "app-shell.js": "sha256-ckbXjjtXE4g+rBm3oyjQvkP7qNn6j9e/uyKRq4D4DAo=",
+ "app-shell.js": "sha256-zYgUlY1xgfv73MXPc5TEP8d1Jrk6UGqnRJQclejyEVA=",
  "fonts/VEYL-Rend-Shredded.woff2": "sha256-2RiElLK5dz5YW1lXFxOmoyAxwhpmKVp82HwucfpDbHI=",
  "fonts/web-11435f203a2a.woff2": "sha256-+NP6BuIJiak4lyFlQGobcxzcf+M/8rC2eYx1qmNwmQE=",
  "fonts/web-198cbc2b88be.woff2": "sha256-XdfD5hyxtlOdLFGuO+qImLYN1FytB9z7zYLa1GAnR/E=",
@@ -21,10 +21,10 @@ const FILES = {
  "fonts/web-e83dcd9ff66b.woff2": "sha256-jyifM4qVXTqdUc1ZoKmelmJ/5U08VIWfTu6sufJLgLw=",
  "fonts/web1.css": "sha256-SD5OTHv1WiXRnoGGOiwlR9793ARTgDMS3/S2zqmABmA=",
  "fonts/web2.css": "sha256-SD5OTHv1WiXRnoGGOiwlR9793ARTgDMS3/S2zqmABmA=",
- "icons/apple-touch-icon.png": "sha256-3woT0EMVk/HAg1C08AByIjqTxY9873d4mQoW1DsejFQ=",
- "icons/icon-192.png": "sha256-7IGKv5XqcIkuPvH13JwOFRG0McCdvVsgdkq9JXbpr/c=",
- "icons/icon-512.png": "sha256-ZNWSujJuWnd+P7/fIcE859lrtGO1OpbdBnPw8TLSDEw=",
- "icons/maskable-512.png": "sha256-MyClBZMfC3kDz1eBWcNwPTHE7+0KM8PC5jbWr3PN51w=",
+ "icons/apple-touch-icon.png": "sha256-1oFgJAduxTsbAzNhtKYLtUmEGFqLuvko20DxlvoQM3A=",
+ "icons/icon-192.png": "sha256-CsdwDyYydU6oOHMOPfQlSbAPPiYbrmwFYt7UNedQslE=",
+ "icons/icon-512.png": "sha256-v5J1pnApfVTOQ35gN9efnAwzP/cjrcxx1DMEXKefcBc=",
+ "icons/maskable-512.png": "sha256-nHzgEtWagWhypnW5yAAmOBz6SbgHYfHsMH2AwAxVdGU=",
  "img/sigils/apathy.png": "sha256-aJo9XXnI9dVRJLhCf7B2suUS9XzOZffOlIU3LiFJImM=",
  "img/sigils/envy.png": "sha256-Fp8oEdbV1cM5IsNRA+uwEWBMoUhgJqwuJ3V21E6S4Nk=",
  "img/sigils/gluttony.png": "sha256-GzKm1GB4avXmuXBQewFLwm+ziJbifKFAN/fLFRjpJPM=",

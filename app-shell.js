@@ -3,7 +3,7 @@
    Load it in <head>, before the builder's own script, without defer.
    It fills <span id="appMenu"></span> with one "App" button, or floats that button if the span is missing. */
 {
-const APP_URL = '';                       // the installable app's web address, shown on claude.ai once it exists
+const APP_URL = 'https://thehollowhive.github.io/Veyl/'; // the installable app, linked from the claude.ai copy
 const KEY = 'veyl-builder-v1', KEEPER = 'veyl-keeper-v1', THEME = 'veyl-theme';
 const framed = (() => { try { return window.top !== window; } catch (e) { return true; } })();
 const hosted = !framed && !window.claude; // running at its own address, not inside claude.ai
