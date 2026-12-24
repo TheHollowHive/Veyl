@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VEYL Character Builder</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e0c10">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="VEYL">
+
+<meta name="claude:search" content="The VEYL dark fantasy horror tabletop RPG site: a dark entrance where a light drifts over the symbols of the Thirteen Sins, a home page about the game, reading pages for races, classes and Rider’s Paths, a step-by-step character builder, a My characters page, and a live character sheet with tabs, dice rolls, rest, levelling and a printable PDF. A separate Keeper’s Table page runs parties, fights, clocks and notes. Eight colour themes. Similar to an online companion site for tabletop role-playing games.">
+<link rel="stylesheet" href="fonts/web1.css">
+<style>
+@font-face{font-family:"VEYL Rend Shredded";src:url("fonts/VEYL-Rend-Shredded.woff2") format("woff2");font-display:swap}
+/* VEYL site styles.
+   Type: --f-mark (The Hollow Hive's own VEYL Rend Shredded) for the logo, page titles, big section titles and character names only;
+   --f-title for card titles, small headings and numbers; --f-ui for controls, labels and tables; --f-read for prose.
+   Every colour runs off the theme variables below; the print sheet (.paper) keeps its own colours. */
+:root{--f-mark:"VEYL Rend Shredded","Kristi","Cormorant Garamond",Georgia,serif;--f-title:"Cormorant Garamond",Georgia,serif;--f-ui:"Alegreya Sans","Segoe UI",system-ui,sans-serif;--f-read:"EB Garamond",Georgia,serif}
+:root{color-scheme:dark;--bg:#0e0c10;--panel:#17141a;--panel2:#1f1a22;--edge:#352d38;--ink:#ece4d6;--mute:#a89d92;--blood:#c42a40;--blood2:#7d1626;--lamp:#8fb4c9;--ink-l:var(--ink);--on-acc:#fff}
+:root{--line:color-mix(in srgb,var(--edge) 60%,var(--bg));--deep:color-mix(in srgb,var(--bg) 75%,#000);--bg2:color-mix(in srgb,var(--blood) 12%,var(--bg));--tint:color-mix(in srgb,var(--blood) 14%,var(--panel));--tint2:color-mix(in srgb,var(--blood) 26%,var(--panel));--ink2:color-mix(in srgb,var(--ink) 85%,var(--mute));--hot:color-mix(in srgb,var(--blood) 45%,var(--ink));--ok:var(--ink2)}
+:root[data-theme="bloodmoon"]{--bg:#130709;--panel:#1e0c10;--panel2:#2a1117;--edge:#4c1d26;--ink:#f3e1e1;--mute:#bb9392;--blood:#e0303f;--blood2:#8a1420;--lamp:#f0a77a;--ink-l:#ff8a8f}
+:root[data-theme="moss"]{--bg:#0b0f0c;--panel:#131a15;--panel2:#1a241c;--edge:#304033;--ink:#e3ead8;--mute:#9aa892;--blood:#86ad5e;--blood2:#3f5c2b;--lamp:#d4bd6e;--ink-l:#b9d39a}
+:root[data-theme="longdark"]{--bg:#0a0d12;--panel:#111722;--panel2:#18202d;--edge:#2c3a4e;--ink:#e2ebf3;--mute:#93a3b5;--blood:#6fa8d6;--blood2:#2a4d70;--lamp:#d8e6ee;--ink-l:#b5d3e3}
+:root[data-theme="bruise"]{--bg:#0e0a12;--panel:#17101e;--panel2:#201628;--edge:#3d2b4c;--ink:#efe4f5;--mute:#a998b7;--blood:#ad6ddb;--blood2:#5b2f80;--lamp:#efb7c4;--ink-l:#d2b4ec}
+:root[data-theme="gold"]{--bg:#0f0c07;--panel:#1a150c;--panel2:#241d10;--edge:#4a3b1f;--ink:#f3e9d0;--mute:#b5a47f;--blood:#d9a441;--blood2:#7a5a1c;--lamp:#9fc1a0;--ink-l:#e8c47a;--on-acc:#fff8e8}
+:root[data-theme="ash"]{--bg:#111111;--panel:#191919;--panel2:#222222;--edge:#3b3b3b;--ink:#e9e7e4;--mute:#a19d98;--blood:#bdb6ab;--blood2:#4a4744;--lamp:#d0ccc4;--ink-l:#f2f0ec}
+:root[data-theme="parchment"]{color-scheme:light;--bg:#ebe2cf;--panel:#f5eee0;--panel2:#e5d9c2;--edge:#bfae90;--ink:#2a1f1a;--mute:#6b5d50;--blood:#9a2232;--blood2:#9a2232;--lamp:#2f6a8a;--ink-l:#5a1420;--deep:#e2d6bf;--on-acc:#fff}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 var(--f-ui);font-variant-numeric:lining-nums;overflow-x:clip}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:var(--f-title);font-weight:700;line-height:1.1;margin:0;color:var(--ink-l)}
+h1{font-family:var(--f-mark);font-weight:400;font-size:clamp(38px,5vw,56px)}
+h2{font-size:27px}h3{font-size:21px}
+p{margin:0 0 10px}
+a{color:var(--lamp);text-underline-offset:3px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
+.num{font-family:var(--f-title);font-weight:700;line-height:1.05}
+.scroll{overflow-x:auto}
+.hint,.note{color:var(--mute);font-size:15px}
+.note{margin-top:10px}
+.epi{font-family:var(--f-read);font-style:italic;color:var(--ink2);font-size:18px}
+.sig{display:block;width:48px;aspect-ratio:1;flex:none;background:var(--ink-l);-webkit-mask:var(--sig) center/contain no-repeat;mask:var(--sig) center/contain no-repeat}
+.page{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,36px) clamp(16px,3vw,32px) 72px}
+
+/* ---------- controls ---------- */
+.btn,.vbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border:1px solid var(--edge);background:var(--panel2);color:var(--ink);border-radius:6px;font-family:var(--f-ui);font-weight:700;font-size:16px;line-height:1.2;text-decoration:none;white-space:nowrap}
+.btn:hover,.vbtn:hover{border-color:var(--mute);background:color-mix(in srgb,var(--ink) 7%,var(--panel2))}
+.btn.pri,.vbtn.pri{background:var(--blood2);border-color:var(--blood);color:var(--on-acc)}
+.btn.pri:hover,.vbtn.pri:hover{background:color-mix(in srgb,var(--blood2) 80%,var(--blood))}
+.btn.ghost{background:transparent}
+.btn.big{min-height:52px;padding:12px 28px;font-size:18px}
+.btn.sm,.vbtn.sm{min-height:36px;padding:4px 13px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+select.btn{padding-right:30px;font-weight:500}
+.vlink{background:none;border:0;color:var(--lamp);text-decoration:underline;text-underline-offset:3px;min-height:36px;padding:0 4px;font-size:15px}
+label.f{display:block;margin:20px 0 6px;font-weight:700}
+input.t,textarea.t,select.t{width:100%;background:var(--deep);border:1px solid var(--edge);border-radius:6px;padding:10px 12px;font-size:16px}
+textarea.t{min-height:84px;resize:vertical}
+.chk{display:inline-flex;align-items:center;gap:7px;min-height:36px;font-size:15px}
+.chk input{width:18px;height:18px;margin:0;accent-color:var(--blood)}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{min-width:46px;min-height:42px;padding:4px 14px;border:1px solid var(--edge);background:var(--panel2);border-radius:6px;font-weight:700}
+.seg button:hover{border-color:var(--mute)}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* ---------- site header and footer ---------- */
+.site{position:sticky;top:0;z-index:12;background:var(--deep);border-bottom:1px solid var(--edge)}
+.sitein{max-width:1240px;margin:0 auto;min-height:64px;padding:0 clamp(16px,3vw,32px);display:flex;align-items:center;gap:28px}
+.brand{font-family:var(--f-mark);font-size:42px;line-height:1;color:var(--ink-l);text-decoration:none;padding-top:4px}
+.links{display:flex;align-self:stretch;gap:4px;margin-right:auto}
+.links a{display:flex;align-items:center;padding:3px 13px 0;color:var(--mute);text-decoration:none;font-weight:700;font-size:16.5px;border-bottom:3px solid transparent}
+.links a:hover{color:var(--ink)}
+.links a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--blood)}
+.hact{display:flex;align-items:center;gap:8px}
+.menub,.only-m{display:none!important}
+.thwrap{position:relative}
+.thdot{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--bg) 50%,var(--blood) 50%);border:1px solid var(--mute)}
+.thpop{position:absolute;right:0;top:calc(100% + 8px);width:232px;background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:6px;box-shadow:0 18px 50px #000a;z-index:14}
+.thpop button{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:6px 10px;border:0;border-radius:5px;background:none;text-align:left}
+.thpop button:hover{background:var(--panel2)}
+.thpop i{width:22px;height:22px;border-radius:50%;border:1px solid var(--mute);background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%)}
+.thpop button[aria-pressed="true"]{font-weight:700}
+.thpop button[aria-pressed="true"]::after{content:"✓";margin-left:auto}
+.foot0{border-top:1px solid var(--edge);background:var(--deep)}
+.footin{max-width:1240px;margin:0 auto;padding:40px clamp(16px,3vw,32px) 44px;display:grid;grid-template-columns:minmax(0,1.8fr) repeat(3,minmax(0,1fr));gap:28px 40px;font-size:16px}
+.footin p{color:var(--mute);max-width:36ch;margin:8px 0 0}
+.footin b{display:block;margin-bottom:6px}
+.footin a:not(.brand){display:flex;align-items:center;min-height:34px;color:var(--mute);text-decoration:none}
+.footin a:not(.brand):hover{color:var(--ink);text-decoration:underline}
+.links a{white-space:nowrap}
+@media(max-width:1160px){
+.sitein{gap:12px}.brand{margin-right:auto}
+.menub{display:inline-flex!important}.only-m{display:flex!important}
+.links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--deep);border-bottom:1px solid var(--edge);padding:6px 0;box-shadow:0 24px 40px #0008}
+.links.open{display:flex}
+.links a{min-height:48px;padding:0 clamp(16px,3vw,32px);border:0}
+.links a[aria-current="page"]{background:var(--tint)}
+}
+@media(max-width:760px){.footin{grid-template-columns:repeat(2,minmax(0,1fr))}.footin>:first-child{grid-column:1/-1}}
+@media(max-width:640px){.thlabel,.hact .cta{display:none}.hact .btn{padding:8px 13px}}
+
+/* ---------- page heads ---------- */
+.phead{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-bottom:24px}
+.phead h1{font-size:clamp(34px,4.4vw,48px)}
+.phead p{margin:6px 0 0;color:var(--mute)}
+.pacts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lede{color:var(--ink2);font-size:18px;max-width:70ch;margin:6px 0 20px}
+
+/* ---------- my characters ---------- */
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.rchar{display:grid;grid-template-columns:112px minmax(0,1fr);background:var(--panel);border:1px solid var(--edge);border-radius:8px;overflow:hidden}
+.rpic{background:var(--deep);position:relative;display:grid;place-items:center;overflow:hidden}
+.rpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.rpic .sig{width:78px;opacity:.75}
+.rbody{padding:16px 18px;display:flex;flex-direction:column;gap:3px}
+.rbody h2{font-family:var(--f-mark);font-weight:400;font-size:32px;overflow-wrap:anywhere}
+.rbody p{margin:0;color:var(--ink2)}.rbody small{color:var(--mute);font-size:15px}
+.rstat{display:flex;gap:18px;margin:10px 0 0;font-size:15px;color:var(--mute)}.rstat b{color:var(--ink);font-size:17px}
+.racts{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--edge)}
+.racts button{min-height:46px;border:0;border-left:1px solid var(--edge);background:var(--panel2);font-weight:700;font-size:16px}
+.racts button:first-child{border-left:0}
+.racts button:hover{background:var(--tint)}
+.rnew{display:grid;place-content:center;justify-items:center;gap:6px;min-height:188px;border:1px dashed var(--mute);border-radius:8px;background:transparent;font-weight:700;font-size:18px}
+.rnew:hover{background:var(--panel)}
+.rnew span{font-weight:400;color:var(--mute);font-size:15px}
+.flag{display:inline-block;align-self:flex-start;font-size:13px;font-weight:700;border:1px solid var(--edge);border-radius:4px;padding:1px 8px;color:var(--mute)}
+
+/* ---------- builder ---------- */
+.steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-bottom:24px;background:var(--panel);border:1px solid var(--edge);border-radius:8px;overflow:hidden}
+.steps button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:6px 8px;border:0;border-left:1px solid var(--line);background:none;color:var(--mute);font-weight:700;font-size:15.5px;line-height:1.1;text-align:left}
+.steps button:first-child{border-left:0}
+.steps i{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--edge);display:grid;place-items:center;font-style:normal;font-size:14px}
+.steps button:hover{background:var(--panel2);color:var(--ink)}
+.steps button.done{color:var(--ink2)}
+.steps button.done i{border-color:var(--mute);color:var(--ink)}
+.steps button.on{background:var(--tint);color:var(--ink);box-shadow:inset 0 -3px 0 var(--blood)}
+.steps button.on i{background:var(--blood2);border-color:var(--blood);color:var(--on-acc)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:24px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:clamp(18px,2.4vw,30px)}
+.panel>h2,.mbox>h2{font-size:31px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.card{display:block;text-align:left;border:1px solid var(--edge);background:var(--panel2);border-radius:7px;padding:14px 16px;line-height:1.4;color:var(--ink)}
+.card b{display:block;font-family:var(--f-title);font-size:21px;line-height:1.15;margin-bottom:3px;color:var(--ink-l)}
+.card span{color:var(--mute);font-size:15.5px}
+.card.ico{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:10px 14px}
+.card.ico .sig{width:52px;opacity:.9}
+.card:hover{border-color:var(--mute)}
+.card.on{border-color:var(--blood);box-shadow:inset 0 0 0 1px var(--blood);background:var(--tint)}
+.card:disabled{opacity:.5;cursor:not-allowed}
+.picked{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.picked .sig{width:84px}
+.picked h3{font-size:30px}.picked p{margin:2px 0 0;color:var(--mute)}
+.picked>div{flex:1 1 200px}
+.chooser{margin:0 0 18px;border:1px solid var(--edge);border-radius:7px;background:var(--deep)}
+.chooser summary{cursor:pointer;padding:12px 16px;font-weight:700;min-height:46px}
+.chooser .grid{padding:4px 12px 12px}
+.detail{margin-top:18px}
+.facts{margin:16px 0;display:grid;gap:14px}
+.facts dt{font-weight:700;color:var(--ink);font-size:17px}
+.facts dd{margin:3px 0 0;color:var(--ink2);font-size:17px;line-height:1.55;max-width:74ch}
+.facts ul{margin:6px 0 0;padding-left:20px}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;padding:15px 0;border-top:1px solid var(--line)}
+.arow .nm{font-family:var(--f-title);font-size:23px;font-weight:700;color:var(--ink-l)}
+.arow .gl{display:block;color:var(--mute);font-family:var(--f-read);font-style:italic;font-size:16px}
+.key{color:var(--lamp);font-size:14px;font-weight:700;margin-left:6px}
+.sheet{position:sticky;top:84px;max-height:calc(100vh - 104px);overflow-y:auto;background:var(--panel);border:1px solid var(--edge);border-radius:8px}
+.shead{display:flex;gap:14px;align-items:center;padding:16px 18px;background:var(--panel2);border-bottom:1px solid var(--edge)}
+.shead h2{font-family:var(--f-mark);font-weight:400;font-size:32px;overflow-wrap:anywhere}
+.shead p{margin:2px 0 0;color:var(--ink2);font-size:15.5px;line-height:1.35}
+.sport{width:60px;height:75px;border-radius:5px;flex:none;border:1px solid var(--edge);object-fit:cover}
+.attrs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--edge)}
+.att{padding:12px 2px 10px;text-align:center;border-left:1px solid var(--line)}
+.att:first-child{border-left:0}
+.att .num{font-size:30px}.att small{display:block;font-size:13.5px;color:var(--mute)}
+.att.k small{color:var(--lamp);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--edge)}
+.stat{padding:10px 4px;text-align:center;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat .num{font-size:24px}.stat small{display:block;color:var(--mute);font-size:13.5px}
+.sec{border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
+.sec:last-child{border-bottom:0}
+.sec summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:10px 18px;min-height:46px;font-weight:700}
+.sec summary::-webkit-details-marker,.ab summary::-webkit-details-marker,.vx>summary::-webkit-details-marker{display:none}
+.sec summary::after,.ab summary::after,.vx>summary::after{content:"";margin-left:auto;flex:none;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translate(-2px,-2px)}
+.sec[open] summary::after,.ab[open] summary::after,.vx[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.sec summary:hover,.ab summary:hover{background:var(--panel2)}
+.sec>div{padding:0 18px 14px;color:var(--ink2)}
+.sec p{margin:0 0 8px}.sec b{color:var(--ink)}
+.sec summary span{font-weight:400;color:var(--mute);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.muted{color:var(--mute)}
+.rgrid{display:flex;gap:14px;align-items:center}
+.die{width:72px;height:72px;flex:none}
+.die text{font-family:var(--f-title);font-weight:700}
+.out b{font-family:var(--f-title);font-size:23px;display:block;line-height:1.15}
+.out .sum{color:var(--mute);font-size:15px}
+.ropts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.ropts select,.tray select,.vrow select,.vrow .vnum,.vhit .vnum{min-height:38px;background:var(--deep);border:1px solid var(--edge);border-radius:6px;padding:4px 8px;font-size:15px;max-width:100%}
+.bar{display:none}
+@media(max-width:1060px){.wrap{grid-template-columns:minmax(0,1fr)}.sheet{position:static;max-height:none}
+.steps{display:flex;overflow-x:auto;scrollbar-width:none}.steps button{flex:none;padding:6px 18px}
+.bar{display:flex;position:sticky;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:10px;padding:8px 16px;background:var(--deep);border-top:1px solid var(--edge);font-size:15.5px}}
+@media(max-width:560px){.arow{grid-template-columns:minmax(0,1fr)}.arow .hint{text-align:left!important}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.phead .pacts{width:100%}.phead .pacts .btn{flex:1 1 auto}}
+
+/* portraits */
+.pick{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:start;margin:6px 0 12px}
+.pcur{aspect-ratio:4/5;border:1px solid var(--edge);border-radius:6px;overflow:hidden;background:var(--deep);display:grid;place-items:center;color:var(--mute);font-size:15px;text-align:center}
+.pcur img,.ptile img,.vport img{width:100%;height:100%;object-fit:cover;display:block}
+.ptiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:10px 0}
+.ptile{padding:0;aspect-ratio:4/5;border:2px solid transparent;border-radius:5px;overflow:hidden;background:var(--deep)}
+.ptile.on{border-color:var(--lamp)}
+.pact{display:flex;gap:8px;flex-wrap:wrap}
+.pup{position:relative;cursor:pointer}
+.pup input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.pup:focus-within{outline:2px solid var(--lamp);outline-offset:2px}
+@media(max-width:560px){.pick{grid-template-columns:1fr}.pcur{width:120px}.ptiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* ---------- live character sheet ---------- */
+.sv{padding-bottom:170px}
+.vs{display:grid;gap:16px}
+.vs h3{font-size:22px;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin:0 0 10px}
+.vs h3 small{font-family:var(--f-ui);font-size:15px;color:var(--mute);font-weight:400}
+.box{background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:16px 18px}
+.vhead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 22px;align-items:center}
+.vport{width:104px;aspect-ratio:4/5;padding:0;border:1px solid var(--edge);border-radius:6px;overflow:hidden;background:var(--deep)}
+.vport:hover{border-color:var(--mute)}
+.vport.empty{display:grid;place-items:center;color:var(--mute);font-size:15px;border-style:dashed}
+.vname h2{font-family:var(--f-mark);font-weight:400;font-size:clamp(38px,5.4vw,58px);line-height:1.05;overflow-wrap:anywhere}
+.vname p{margin:4px 0 0;font-size:18px}
+.vname p+p{color:var(--mute);font-size:16px;margin-top:2px}
+.vlv{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
+.vlv b{font-family:var(--f-title);font-size:30px;line-height:1}
+.vlv small{color:var(--mute);font-size:15px;margin-bottom:4px}
+.vatts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.vat{background:var(--panel);border:1px solid var(--edge);border-radius:8px;color:var(--ink);padding:12px 8px;text-align:center}
+.vat:hover{border-color:var(--blood);background:var(--tint)}
+.vat b{display:block;font-family:var(--f-title);font-weight:700;font-size:clamp(34px,4vw,46px);line-height:1}
+.vat strong{display:block;font-size:17px;margin-top:4px}
+.vat small{display:block;color:var(--mute);font-size:14px;line-height:1.25;margin-top:2px}
+.vat.key{margin:0;font-weight:400}.vat.key strong{color:var(--lamp)}
+.vvit{display:grid;grid-template-columns:minmax(0,2.4fr) repeat(5,minmax(0,1fr));gap:10px;text-align:center}
+.vvit>div{background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:10px 8px;display:flex;flex-direction:column;justify-content:center}
+.vl{display:block;font-size:15px;color:var(--mute)}
+.vvit b{font-family:var(--f-title);font-size:32px;line-height:1.1}
+.vvit em{font-family:var(--f-title);font-style:normal;font-weight:700;font-size:22px;color:var(--mute)}
+.vvit .vgrit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:10px 16px;align-items:center}
+.vgn{display:flex;align-items:center;justify-content:center;gap:8px}
+.vpm{width:40px;height:40px;border-radius:6px;border:1px solid var(--edge);background:var(--panel2);font-size:20px}
+.vpm:hover{border-color:var(--mute)}
+.vhit{display:grid;gap:6px;justify-items:stretch}
+.vhit>div{display:flex;gap:6px}
+.vnum{width:62px;text-align:center}
+.gbar{height:6px;border-radius:3px;background:var(--deep);overflow:hidden;margin-top:6px}.gbar i{display:block;height:100%;background:var(--blood)}
+.vmain{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;align-items:start}
+.vside{display:grid;gap:16px}
+.vtrack{display:flex;flex-wrap:wrap;align-items:center;gap:0;margin:0 0 4px -4px}
+.vm{width:26px;height:36px;background:none;border:0;padding:0;display:grid;place-items:center}
+.vm i{width:18px;height:18px;border-radius:4px;border:1.5px solid color-mix(in srgb,var(--mute) 70%,var(--bg));display:block}
+.vm:hover i{border-color:var(--ink)}
+.vm.on i{background:var(--blood);border-color:var(--blood)}
+.vtrack.cor .vm.on i{background:color-mix(in srgb,#8a6fb0 75%,var(--ink) 10%);border-color:#8a73a0}
+.vtrack.em .vm{width:38px}
+.vtrack.em .vm i{border-radius:50%;width:24px;height:24px}
+.vtrack.em .vm.on i{background:var(--lamp);border-color:var(--lamp)}
+.vside h3{justify-content:space-between;flex-wrap:nowrap;margin-bottom:4px}
+.vside h3 b{font-size:20px;color:var(--ink)}
+.vfine{color:var(--mute);font-size:15px;line-height:1.45;margin:4px 0 0}
+.vdim{color:var(--mute)}
+.vx{margin-top:8px}
+.vx>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;color:var(--lamp);font-size:15.5px;padding:6px 0;min-height:38px}
+.vx p{font-size:16px;color:var(--ink2);margin:8px 0}
+.vxt{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0}
+.vxt th{text-align:left;color:var(--mute);font-weight:700;padding:4px 8px 4px 0}
+.vxt td{border-top:1px solid var(--line);padding:6px 8px 6px 0;vertical-align:top;color:var(--ink2)}
+.vrestb{display:grid;gap:8px;margin:0 0 6px}
+.vrb{display:block;text-align:left;padding:10px 14px;border:1px solid var(--edge);border-radius:6px;background:var(--panel2);line-height:1.35}
+.vrb b{display:block;font-size:16.5px}
+.vrb span{font-size:15px;color:var(--mute)}
+.vrb:hover:not(:disabled){border-color:var(--mute)}
+.vrb:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--edge);background:var(--panel2);border-radius:8px 8px 0 0}
+.tabs button{flex:1 0 auto;min-height:50px;padding:6px 18px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);font-weight:700;font-size:16px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--blood);background:var(--panel)}
+.tabbox{background:var(--panel);border:1px solid var(--edge);border-radius:8px}
+.tab{padding:20px clamp(14px,2vw,24px) 24px}
+.tab section+section{margin-top:28px}
+.vcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
+.vcols h3:not(:first-child){margin-top:22px}
+.vs input:not([type]),.vs textarea{width:100%;background:var(--deep);border:1px solid var(--edge);border-radius:6px;color:var(--ink);font-size:16px;padding:8px 10px}
+.vs input.vnum{width:62px}
+.vs textarea{resize:vertical;line-height:1.45;display:block}
+.vs select{background:var(--deep);border:1px solid var(--edge);border-radius:6px;min-height:38px;padding:4px 8px;max-width:100%}
+.ab{border:1px solid var(--edge);border-radius:6px;margin-top:8px;background:var(--panel2);overflow:hidden}
+.ab summary:has(.abk)::after{margin-left:0}.ab summary{display:flex;gap:12px;align-items:center;padding:8px 16px;cursor:pointer;list-style:none;min-height:48px}
+.abn{font-weight:700;font-size:17px}
+.abk{margin-left:auto;color:var(--mute);font-size:15px}
+.ab>div{padding:2px 16px 14px;color:var(--ink2);line-height:1.55}
+.ab ul{margin:6px 0 0;padding-left:20px}
+.vatk{width:100%;border-collapse:collapse}
+.vatk th{text-align:left;color:var(--mute);font-weight:700;font-size:15px;padding:0 10px 6px 0}
+.vatk td{border-top:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:middle}
+.vatk td>b{font-size:17px}
+.vatk td small{display:block;color:var(--mute);font-size:14.5px}
+.vatk td:nth-child(2){white-space:nowrap}.vatk td:nth-child(2) small{display:inline;margin-left:8px}
+.vatk .vbtn.sm{min-width:66px}
+.vrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.vcirc{font-size:19px;margin:20px 0 2px}
+.vcirc small{font-family:var(--f-ui);color:var(--mute);font-weight:400;font-size:15px;margin-left:8px}
+.vrite{display:flex;gap:8px;align-items:flex-start}
+.vrite details{flex:1}
+.vrite .rb{display:flex;gap:6px;flex:0 0 132px;padding-top:14px}
+.vwt{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px}
+.vwt th{text-align:left;color:var(--mute);font-weight:700;padding:2px 6px 6px}
+.vwt td{padding:3px;vertical-align:middle}
+.vwt td:first-child{color:var(--mute);width:1%;padding-right:8px;min-width:74px;line-height:1.2}
+.vwt tr.vnew td{animation:vnew 5s ease-out}
+.vrt td,.vrt tbody th{border-top:1px solid var(--line);padding:6px 8px 6px 0;vertical-align:top;font-size:15px;color:var(--ink2);width:auto!important}
+@keyframes vnew{0%,40%{background:color-mix(in srgb,var(--blood) 45%,transparent)}100%{background:transparent}}
+.vsup{display:grid;grid-template-columns:5.5em repeat(3,54px) minmax(0,1fr);gap:6px;align-items:center;margin:6px 0}
+.vsup .tk{min-height:38px;border:1px solid var(--edge);border-radius:6px;background:var(--panel2);color:var(--mute);font-size:15px}
+.vsup .tk.on{border-color:var(--blood);color:var(--ink);background:var(--tint);font-weight:700}
+.vsin{display:flex;gap:12px;align-items:center;background:var(--deep);border:1px solid var(--edge);border-radius:6px;padding:4px 10px}
+.vsin span{flex:1}
+.secretv{filter:blur(6px)}
+.vfoot{color:var(--mute);font-size:15px;line-height:1.5}
+@media(max-width:1060px){.vmain{grid-template-columns:repeat(2,minmax(0,1fr))}.vside{display:contents}.tabbox{grid-column:1/-1}.vside .vrest{grid-column:1/-1;order:3}.vrestb{grid-template-columns:repeat(2,minmax(0,1fr))}.vvit{grid-template-columns:repeat(5,minmax(0,1fr))}.vvit .vgrit{grid-column:1/-1}}
+@media(max-width:680px){.vmain,.vcols{grid-template-columns:minmax(0,1fr)}.vcols section+section{margin-top:4px!important}
+.vhead{grid-template-columns:auto minmax(0,1fr);gap:12px 14px}.vport{width:76px}.vname h2{font-size:36px}.vname p{font-size:16px}
+.vlv{grid-column:1/-1;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 12px;text-align:left}.vlv small{margin:0 auto 0 0}
+.vatts{gap:6px}.vat{padding:10px 2px}.vat b{font-size:30px}.vat strong{font-size:13.5px}.vat small{display:none}
+.vvit{gap:6px}.vvit>div{padding:8px 2px}.vvit b{font-size:25px}.vl{font-size:13.5px}.vvit .vgrit{padding:10px 12px}
+.box{padding:14px}.vatk td,.vatk th{padding-right:6px}.vatk td:nth-child(2) small{display:block;margin:2px 0 0}.vatk .vbtn.sm{min-width:54px;padding:6px 8px}.vrite{flex-wrap:wrap}.vrite details{flex:1 1 100%}.vrite .rb{padding:0 0 6px}}
+@media(max-width:420px){.vrestb{grid-template-columns:minmax(0,1fr)}.vvit .vgrit{grid-template-columns:minmax(0,1fr)}.vhit>div{justify-content:center}}
+
+/* ---------- dice on screen, tray, log, dialog, toast ---------- */
+.fx{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:14px;background:color-mix(in srgb,var(--bg) 90%,transparent);cursor:pointer}
+.fxd{display:flex;gap:18px}
+.fxdie{animation:tumble .75s cubic-bezier(.2,.8,.3,1) both}
+.pd text{font-family:var(--f-title);font-weight:700}
+.pd.dim{opacity:.55}
+.fx.done .fxdie{animation:land .35s ease-out both}
+.fxt{text-align:center;max-width:min(560px,90vw);opacity:0;transition:opacity .25s}
+.fx.done .fxt{opacity:1}
+.fxt b{display:block;font-family:var(--f-title);font-size:36px;line-height:1.1;color:var(--ink-l);margin-bottom:6px}
+.fxt span{color:var(--ink2);font-size:17px}
+@keyframes tumble{0%{transform:translateY(-60vh) rotate(-540deg) scale(.6)}70%{transform:translateY(10px) rotate(20deg) scale(1.05)}100%{transform:none}}
+@keyframes land{0%{transform:scale(1.12)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.fxdie,.fx.done .fxdie{animation:none}.fxt{transition:none}}
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--deep);border-top:1px solid var(--edge);padding:8px clamp(16px,3vw,32px) calc(8px + env(safe-area-inset-bottom,0px))}
+.tray .in{max-width:1176px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center}
+.tray .res b{font-size:17px;display:block}
+.tray .res span{color:var(--mute);font-size:15px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tray .ctl{display:flex;gap:6px;align-items:center}
+.tray .ctl>*{flex:none}
+@media(max-width:1060px){.tray .in{grid-template-columns:minmax(0,1fr);position:relative}.tray .res{padding-right:120px;min-height:38px;display:flex;flex-direction:column;justify-content:center}.tray #logBtn{position:absolute;right:0;top:0}.tray .ctl{padding:3px 0}}
+@media(max-width:680px){.tray .res span{display:none}.tray .res.has span{display:block}.tray .ctl{flex-wrap:wrap}.tray .ctl .btn{padding:6px 11px}}
+.logp{position:fixed;right:0;top:0;bottom:0;width:min(420px,100vw);z-index:15;background:var(--panel);border-left:1px solid var(--edge);padding:20px;overflow-y:auto;box-shadow:-20px 0 60px #0008}
+.logh{display:grid;gap:8px;margin-bottom:12px}
+.logh h3{font-size:26px}
+.log{list-style:none;margin:0;padding:0}
+.log li{border-top:1px solid var(--line);padding:10px 0;font-size:16px}
+.log time{color:var(--mute);font-size:14px;margin-right:8px;font-variant-numeric:tabular-nums}
+.log span{display:block;color:var(--mute);font-size:15px}
+.modal{position:fixed;inset:0;z-index:18;background:#000b;display:grid;place-items:center;padding:16px}
+.mbox{background:var(--panel);border:1px solid var(--edge);border-radius:8px;max-width:720px;width:100%;max-height:90vh;overflow-y:auto;padding:clamp(18px,3vw,28px)}
+.mlist{padding-left:20px}
+.mbox .card input{width:auto;margin-right:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:6px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+.toast.show{opacity:1}
+
+/* ---------- home (approved pitch text: Bible 1.3, 1.4, 22.5) ---------- */
+.hcover{text-align:center;padding:26px 16px clamp(40px,5vw,60px);border-bottom:1px solid var(--edge);background:radial-gradient(56% 62% at 50% 74%,var(--bg2),transparent 72%),var(--deep)}
+.sinlist{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 0;max-width:1080px}
+.sinlist li{display:flex;justify-content:center;flex:0 0 calc(100% / 7)}
+.sinlist button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px;border-radius:8px;font-family:var(--f-title);font-weight:700;font-size:18px;line-height:1.1;color:var(--ink2)}
+.sinlist .sig{width:clamp(78px,7.6vw,100px);opacity:.95}
+.sinlist button:hover,.sinlist button[aria-pressed="true"]{color:var(--ink-l)}
+.sinlist button[aria-pressed="true"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.sinlist button:hover .sig{opacity:1}
+.sinq{min-height:1.5em;max-width:760px;margin:14px auto 0;font-family:var(--f-read);font-style:italic;font-size:19px;line-height:1.45;color:var(--ink2)}
+.hmarkwrap{position:relative;display:grid;place-items:center;font-size:clamp(84px,12vw,138px);min-height:1.24em;margin:10px 0 0}
+.hmark{font-size:1em;line-height:.95;letter-spacing:.04em;position:relative;z-index:1}
+.wound{position:absolute;left:50%;top:50%;width:1.12em;aspect-ratio:1;border-radius:50%;transform:translate(calc(-50% + .056em),calc(-50% + .065em));background:#060506;box-shadow:0 0 0 1px #f1ead826,0 0 34px 4px #f1ead82e,0 0 110px 30px #f1ead814}
+.wound i{position:absolute;left:50%;top:12%;bottom:12%;width:3px;transform:translateX(-50%) rotate(14deg);background:linear-gradient(#f4efe400,#f4efe4 30%,#fffbe8 50%,#f4efe4 70%,#f4efe400);box-shadow:0 0 12px 3px #f1ead8aa,0 0 40px 8px #f1ead844;border-radius:2px}
+:root[data-theme="parchment"] .hmark{text-shadow:1px 1px 0 var(--panel),-1px -1px 0 var(--panel),1px -1px 0 var(--panel),-1px 1px 0 var(--panel),0 0 10px var(--panel)}
+.hsub{font-family:var(--f-title);font-weight:600;font-size:clamp(22px,2.6vw,29px);margin:6px 0 10px}
+.htag{font-family:var(--f-read);max-width:660px;font-size:19px;line-height:1.5;margin:0 auto 22px;color:var(--ink2)}
+.hcta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.hs{padding:clamp(44px,6vw,76px) clamp(16px,3vw,32px);border-bottom:1px solid var(--line)}
+.hs:nth-of-type(odd){background:var(--panel)}
+.hs>div{max-width:1176px;margin:0 auto}
+.hs h2{font-family:var(--f-mark);font-weight:400;font-size:clamp(36px,4.4vw,50px);margin:0 0 22px}
+.hs p,.hs li{font-family:var(--f-read);font-size:19px;line-height:1.6}
+.hs p{max-width:68ch}
+.hs ul,.hs ol{list-style:none;margin:0;padding:0}
+.hwhy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.hwhy b,.hpil b,.hbooks b{display:block;font-family:var(--f-title);font-size:24px;line-height:1.15;margin-bottom:8px;color:var(--ink-l)}
+.hs .hwhy span,.hs .hbooks span{color:var(--ink2)}
+.h2col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(32px,6vw,80px)}
+.hs blockquote{margin:0;align-self:center;font-family:var(--f-title);font-weight:600;font-size:clamp(26px,3vw,36px);line-height:1.3;color:var(--ink-l)}
+.hrules li{padding:12px 0;border-top:1px solid var(--line)}
+.hrules li:first-child{border-top:0;padding-top:0}
+.hpil li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 32px;padding:18px 0;border-top:1px solid var(--edge)}
+.hpil b{margin:0}
+.hclasses{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;margin:22px 0!important}
+.hclasses a{display:flex;align-items:center;gap:14px;padding:10px 14px;background:var(--panel2);border:1px solid var(--edge);border-radius:7px;text-decoration:none;color:var(--ink);font-family:var(--f-ui)}
+.hclasses a:hover{border-color:var(--blood);background:var(--tint)}
+.hclasses .sig{width:58px}
+.hclasses b{display:block;font-family:var(--f-title);font-size:22px;line-height:1.1;color:var(--ink-l)}
+.hclasses span span{color:var(--mute);font-size:15.5px}
+.hraces{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px!important}
+.hbooks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hbooks li{background:var(--panel2);border:1px solid var(--edge);border-radius:8px;padding:24px}
+.hend{text-align:center;background:var(--bg2)!important}.hend p{margin:0 auto 24px}
+@media(max-width:1000px){.sinlist{max-width:680px}.sinlist li{flex-basis:20%}.hwhy{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.h2col,.hbooks{grid-template-columns:minmax(0,1fr)}.hpil li{grid-template-columns:minmax(0,1fr)}.hs p,.hs li{font-size:18px}}
+@media(max-width:600px){.hcover{padding-top:16px}.sinlist li{flex-basis:25%}.sinlist li:nth-child(n+5){flex-basis:28%}.sinlist .sig{width:clamp(62px,18vw,80px)}.sinlist button{font-size:15.5px}.sinq{min-height:3em;font-size:17px}.hwhy{grid-template-columns:minmax(0,1fr);gap:22px}.hcta .btn{width:100%}.hclasses{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hclasses a{flex-direction:column;gap:4px;text-align:center;padding:12px 6px}}
+
+/* ---------- reading pages ---------- */
+.lgrid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.lside{position:sticky;top:84px;max-height:calc(100vh - 104px);overflow-y:auto;border-right:1px solid var(--line);padding-right:14px}
+.lside b{display:block;padding:0 10px 8px;color:var(--mute);font-size:15px}
+.lside a{display:flex;align-items:center;gap:10px;min-height:38px;padding:4px 10px;border-radius:5px;color:var(--ink2);text-decoration:none;font-size:16.5px}
+.lside a:hover{background:var(--panel2);color:var(--ink)}
+.lside a[aria-current="page"]{background:var(--tint2);color:var(--ink);font-weight:700}
+.lside a.sub{margin-left:18px;font-size:15.5px;min-height:34px}
+.lside .sig{width:26px}
+.lcrumb{font-size:15.5px;color:var(--mute);margin:0 0 14px}.lcrumb a{color:var(--mute)}
+.lhead{display:flex;gap:24px;align-items:center;margin-bottom:18px}
+.lhead>div{flex:1}
+.lhead .sig{width:clamp(84px,12vw,140px)}
+.lkick{color:var(--mute);margin:4px 0 0;font-size:17.5px}
+.lore .lede{font-family:var(--f-read);font-size:20px;line-height:1.55;margin:0 0 20px}
+.lepi{font-family:var(--f-read);font-style:italic;font-size:22px;line-height:1.45;color:var(--ink-l);max-width:60ch;margin:0 0 14px}
+.lore h2{font-size:29px;margin:36px 0 12px}
+.lore h3{font-size:20px;margin:20px 0 6px}
+.lore section p,.lore section li,.lore article>p{font-size:17.5px;line-height:1.6;max-width:74ch}
+.lfacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0;border:1px solid var(--edge);border-radius:8px;background:var(--panel);overflow:hidden}
+.lfacts>div{padding:12px 18px;border-top:1px solid var(--line);margin-top:-1px}
+.lfacts .wide{grid-column:span 2}.lfacts dt{font-size:15px;color:var(--mute)}.lfacts dd{margin:2px 0 0;font-size:17px;line-height:1.4}
+.lbox{background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:18px clamp(16px,2.4vw,26px) 12px;margin-top:16px}
+.lore .lbox h2{font-size:25px;margin:0 0 8px}
+.lbox.curse{background:var(--tint)}
+.lbox ul{padding-left:20px;margin:0 0 10px}
+.lcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin:12px 0}
+.lcards.four{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.lcard{display:grid;gap:4px 16px;align-content:start;padding:18px 20px;border:1px solid var(--edge);border-radius:8px;background:var(--panel);text-decoration:none;color:var(--ink)}
+.lcard.ico{grid-template-columns:76px minmax(0,1fr)}
+.lcard.ico .sig{width:76px;grid-row:1/4}
+.lcard:hover{border-color:var(--blood);background:var(--tint)}
+.lcard b{font-family:var(--f-title);font-size:23px;line-height:1.15;color:var(--ink-l)}
+.lcard span:not(.sig){color:var(--ink2);line-height:1.45}
+.lcard small{color:var(--mute);font-size:15px}
+.ltab{width:100%;border-collapse:collapse}
+.ltab th,.ltab td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);font-size:16.5px;line-height:1.45}
+.ltab th{color:var(--mute);font-weight:700;font-size:15.5px}
+.ltab tr:last-child td{border-bottom:0}
+.ltab td.n{white-space:nowrap;font-weight:700}
+.lpn{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.lpath h2{display:flex;align-items:center;gap:12px}.lpath h2 .sig{width:44px}.lpath h2 a{color:var(--ink-l);text-decoration:none}.lpath h2 a:hover{text-decoration:underline}
+@media(max-width:980px){.lgrid{grid-template-columns:minmax(0,1fr)}.lside{display:none}}
+@media(max-width:700px){.lfacts{grid-template-columns:repeat(2,minmax(0,1fr))}.lhead .sig{width:76px}.lhead{gap:14px}
+.ltab.tal thead{display:none}.ltab.tal tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}.ltab.tal td{display:block;border:0;padding:1px 0}}
+
+/* ---------- the printed character sheet (Bible 22.4): fixed US Letter width, its own colours ---------- */
+
+/* ---------- entrance: one light moving in the dark. It is always dark, whatever the theme ---------- */
+.enter{position:relative;height:100vh;height:100dvh;min-height:520px;overflow:hidden;background:#050406;color:var(--ink);--x:50%;--y:30%;--r:min(300px,46vw);--s:min(118px,12vh)}
+:root[data-theme="parchment"] .enter{--ink:#ece4d6;--ink-l:#ece4d6;--mute:#a89d92;--panel:#17141a;--lamp:#8fb4c9;color-scheme:dark}
+:root[data-theme="parchment"] .enter .hmark{text-shadow:none}
+.enter>div,.esig{position:absolute;inset:0}
+.efog{inset:-20%!important;background:radial-gradient(40% 30% at 30% 65%,color-mix(in srgb,var(--blood) 11%,transparent),transparent 70%),radial-gradient(46% 28% at 72% 38%,color-mix(in srgb,var(--ink) 6%,transparent),transparent 70%),radial-gradient(60% 26% at 50% 92%,color-mix(in srgb,var(--ink) 7%,transparent),transparent 70%);animation:efog 26s ease-in-out infinite alternate}
+@keyframes efog{from{transform:translate(-5%,2%)}to{transform:translate(6%,-3%) scale(1.08)}}
+.esig{list-style:none;margin:0;padding:0;-webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 48%,#00000018 100%);mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 48%,#00000018 100%)}
+.esig li{position:absolute;left:clamp(calc(var(--s)*.62),var(--px),calc(100% - var(--s)*.62));top:var(--py);transform:translate(-50%,-50%) rotate(var(--a))}
+.esig .sig{width:var(--s)}
+.eglow{pointer-events:none;background:radial-gradient(circle var(--r) at var(--x) var(--y),#f1ead833,#f1ead814 45%,transparent 100%)}
+.ein{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px;pointer-events:none}
+.ein a{pointer-events:auto}
+.emark{font-size:min(22vw,26vh,230px);margin:0}
+.emark .wound{animation:ebreathe 7s ease-in-out infinite}
+.emark .wound i{transform:translateX(calc(-50% + var(--lx,0px))) rotate(14deg);border-radius:50%;transition:width .7s ease}
+@keyframes ebreathe{50%{box-shadow:0 0 0 1px #f1ead826,0 0 46px 8px #f1ead83d,0 0 150px 44px #f1ead81f}}
+.eline{font-family:var(--f-title);font-weight:600;font-size:clamp(23px,2.7vw,32px);line-height:1.25;min-height:2.5em;max-width:22em;margin:10px 0 14px;display:grid;place-items:center;color:var(--ink);transition:opacity .9s,filter .9s;text-shadow:0 0 14px #050406,0 0 5px #050406}
+.eline.gone{opacity:0;filter:blur(7px)}
+.eskip{color:var(--mute);font-size:16px;min-height:44px;display:inline-flex;align-items:center;margin-top:8px;text-underline-offset:4px}
+.eskip:hover{color:var(--ink)}
+.eout{background:#000;opacity:0;pointer-events:none}
+/* the light goes out: every symbol shows at once, all alike */
+.enter.out .esig,.enter.leave .esig{-webkit-mask-image:none;mask-image:none;opacity:.2}
+.enter.out .eglow,.enter.leave .eglow{opacity:0}
+.enter.out .hmark{opacity:.12}
+.enter.out .wound i{width:.15em}
+.enter.leave .esig{opacity:.95;transform:scale(1.05);transition:transform 1.3s ease-out}
+.enter.leave .wound i{width:.3em}
+.enter.leave .eline,.enter.leave .ein a{opacity:0;transition:opacity .25s}
+.enter.leave .eout{opacity:1;transition:opacity .75s .5s}
+.home.arrive{animation:earrive 1.1s ease-out}
+@keyframes earrive{from{opacity:0}}
+@media(max-width:600px){.enter{--s:min(18vw,10.5vh);--r:min(210px,52vw)}.esig li{left:var(--qx);top:var(--qy)}.emark{font-size:min(34vw,19vh)}.eline{font-size:23px;margin:4px 0 10px;max-width:13em}}
+@media(prefers-reduced-motion:reduce){.efog,.emark .wound,.home.arrive{animation:none}.esig{-webkit-mask-image:none;mask-image:none;opacity:.5}.eline{transition:none}}
+@media(max-width:600px) and (max-height:640px){.emark{font-size:15vh}}
+.paper{--pi:#1d1517;--pm:#5f5350;--pr:#8c1c2c;--pl:#c9bba5;background:#efe7d8;color:var(--pi);max-width:980px;margin:0 auto;padding:clamp(12px,2.4vw,28px);border-radius:4px;font-size:15px;line-height:1.35;box-shadow:0 10px 40px #0009}
+.paper .ph{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:3px double var(--pr);padding-bottom:6px;margin-bottom:10px}
+.paper .logo{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(38px,6vw,58px);letter-spacing:.14em;line-height:1}
+.paper .ph span{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;color:var(--pr)}
+.paper .who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 12px;margin-bottom:10px}
+.fl{border-bottom:1px solid var(--pl);padding:2px 0}
+.fl small,.bx small{display:block;color:var(--pm);font-size:12px;line-height:1.2}
+.fl b{font-weight:600;display:block;min-height:1.35em;overflow-wrap:anywhere}
+.atts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.at{border:1.5px solid var(--pi);border-radius:4px;padding:6px 4px;text-align:center;background:transparent;color:inherit;font:inherit;line-height:1.2}
+button.at{cursor:pointer}
+button.at:hover{background:#e4d9c6}
+.at .num{font-size:clamp(28px,4vw,40px);display:block}
+.at strong{font-family:"Cormorant Garamond",serif;font-size:18px;display:block}
+.at small{color:var(--pm);font-size:11.5px;display:block}
+.at.mas{border-style:dashed}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.col{display:grid;gap:8px;align-content:start}
+.bx{border:1px solid var(--pi);border-radius:4px;padding:6px 8px}
+.bx h4{margin:0;font-family:"Cormorant Garamond",serif;font-size:18px;line-height:1.1;display:flex;justify-content:space-between;gap:6px;align-items:baseline;flex-wrap:wrap}
+.bx h4 small{display:inline;font-family:"EB Garamond",serif;font-style:italic}
+.bx p{margin:4px 0 0}
+.bx .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.big{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:30px;line-height:1}
+.paper input,.paper textarea,.paper select{width:100%;background:transparent;border:0;border-bottom:1px dotted var(--pm);color:var(--pi);font:inherit;font-size:16px;padding:2px 0}
+.paper textarea{resize:vertical;min-height:3.2em;border:1px dotted var(--pl);padding:3px}
+.paper button.sb{min-height:34px;padding:2px 10px;border:1px solid var(--pi);border-radius:4px;background:#e4d9c6;color:var(--pi);font:inherit;font-size:14px;cursor:pointer}
+.paper button.sb:hover{background:#d8cbb3}
+.spips{display:flex;gap:3px;flex-wrap:wrap;margin:4px 0}
+.spip{width:24px;height:24px;border:1.5px solid var(--pi);background:transparent;border-radius:3px;padding:0;font-size:11px;color:var(--pm);cursor:pointer}
+.spip.on{background:var(--pr);border-color:var(--pr);color:#efe7d8}
+.spip.em{border-radius:50%}
+.wt{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+.wt th,.wt td{border-bottom:1px solid var(--pl);text-align:left;padding:2px 3px;vertical-align:top}
+.wt td:first-child{white-space:nowrap;color:var(--pm);width:1%}
+.wt input{font-size:14px;border:0}
+.sup{display:grid;grid-template-columns:5.2em repeat(3,auto) minmax(0,1fr);gap:4px 6px;align-items:center;margin-top:4px}
+.sup .tk{min-width:40px;min-height:30px;border:1.5px solid var(--pi);border-radius:3px;background:transparent;font:inherit;font-size:13px;color:var(--pi);cursor:pointer;padding:0 4px}
+.sup .tk.on{background:var(--pi);color:#efe7d8}
+.wpn{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.foot{margin-top:10px;border-top:3px double var(--pr);padding-top:6px;font-size:13px;color:var(--pm)}
+.foot b{color:var(--pi)}
+.paper.print{width:816px;max-width:none;font-size:10.5px;line-height:1.28;padding:22px 26px;border-radius:0;box-shadow:none}
+.paper.print .logo{font-size:40px}.paper.print .ph span{font-size:17px}
+.paper.print .at .num{font-size:24px}.paper.print .at strong{font-size:14px}.paper.print .at small,.paper.print .fl small,.paper.print .bx small{font-size:8.5px}
+.paper.print .bx h4{font-size:13.5px}.paper.print .wt{font-size:9px}.paper.print .foot{font-size:9px}
+.paper.print .fill{min-height:1.3em;border-bottom:1px dotted var(--pm)}.paper.print .area{min-height:3.6em;white-space:pre-wrap}
+.paper.print .spip{width:15px;height:15px;display:inline-block}
+.paper.print .tk.on{background:var(--pi);color:#efe7d8}
+.paper.print .tk{display:inline-block;text-align:center;border:1.5px solid var(--pi);border-radius:3px;min-width:24px;min-height:15px;font-size:8.5px}
+#pdfStage{position:fixed;left:-12000px;top:0}
+.paper .logo,.paper .ph span{font-family:"VEYL Rend Shredded","Kristi","Cormorant Garamond",Georgia,serif;font-weight:400;letter-spacing:.02em}
+.paper h4,.paper .at strong{color:var(--pi);font-family:"Cormorant Garamond",Georgia,serif;font-weight:700}
+.paper{font-family:"EB Garamond",Georgia,serif}
+.pw{font-size:.86em;line-height:1.35;margin-bottom:4px}
+</style>
+<script src="app-shell.js"></script>
+</head>
+<body>
+<header class="site" id="siteHead"><div class="sitein">
+  <a class="brand" href="#home" aria-label="VEYL home">VEYL</a>
+  <nav class="links" id="siteNav" aria-label="Site"><a href="#home" data-nav="home">Home</a><a href="#races" data-nav="races">Races</a><a href="#classes" data-nav="classes">Classes</a><a href="#paths" data-nav="paths">Rider’s Paths</a><a href="#characters" data-nav="characters">My characters</a><a href="keeper.html" data-nav="keeper">Keeper’s Table</a><a class="only-m" href="#build" data-nav="build">Character builder</a></nav>
+  <div class="hact">
+    <span id="appMenu"></span>
+    <div class="thwrap"><button class="btn ghost" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Colour theme"><i class="thdot" aria-hidden="true"></i><span class="thlabel">Theme</span></button><div class="thpop" id="themePop" data-thpick role="group" aria-label="Colour theme" hidden></div></div>
+    <a class="btn pri cta" href="#build">Build a character</a>
+    <button class="btn ghost menub" id="menuBtn" aria-expanded="false" aria-controls="siteNav">Menu</button>
+  </div>
+</div></header>
+
+<main class="enter" id="enterView" hidden aria-label="Entrance">
+  <div class="efog" aria-hidden="true"></div>
+  <ul class="esig" id="enterSigs" aria-hidden="true"></ul>
+  <div class="eglow" aria-hidden="true"></div>
+  <div class="ein">
+    <div class="hmarkwrap emark"><div class="wound" aria-hidden="true"><i></i></div><h1 class="hmark">VEYL</h1></div>
+    <p class="eline" id="enterLine">Forty years ago the sun split open.</p>
+    <a class="btn pri big" id="enterGo" href="#home">Walk into the dark</a>
+    <a class="eskip" href="#characters">Skip to my characters</a>
+  </div>
+  <div class="eout" aria-hidden="true"></div>
+</main>
+
+<main class="home" id="homeView" hidden>
+  <section class="hcover" aria-label="VEYL and the Thirteen Sins">
+    <ul class="sinlist" id="sinList"></ul><p class="sinq" id="sinQ" aria-live="polite"></p>
+    <div class="hmarkwrap"><div class="wound" aria-hidden="true"><i></i></div><h1 class="hmark">VEYL</h1></div>
+    <p class="hsub">A Roleplaying Game of the Dying Light</p>
+    <p class="htag">Forty years ago the sun split open. You play survivors who walk into the dark on purpose, in a world where every power is borrowed from a Sin and the dark always gets paid.</p>
+    <div class="hcta"><a class="btn pri big" href="#build">Build a character</a><a class="btn big" href="#world">Read about the world</a></div>
+  </section>
+
+  <section class="hs" id="why"><div>
+    <h2>Why VEYL</h2>
+    <ul class="hwhy">
+      <li><b>Familiar shape, real horror</b><span>Races, classes, levels and a d13, with scars that never wash away.</span></li>
+      <li><b>Horror built into daily life</b><span>Not painted on top.</span></li>
+      <li><b>Monsters as questions</b><span>Every horror has a Want, a Bane and three images of terror.</span></li>
+      <li><b>A home worth defending</b><span>The party earns a Hearth, with people inside it and something out in the dark that wants it.</span></li>
+    </ul>
+  </div></section>
+
+  <section class="hs" id="world"><div class="h2col">
+    <div><h2>The World</h2>
+    <p>The sun of Nethermourne hangs in the sky as a black disk with a weeping seam of pale fire: the <b>Hallow Wound</b>. Its grey light, the <b>veyl</b>, lasts four hours a day. The rest is the Long Dark.</p>
+    <p>Survivors huddle in walled <b>lantern-towns</b>, bolted after the third bell. Salt lines every door, coffins are nailed shut with iron, and salt, light and silver are worth more than coin. Church candles are made from the poor who couldn’t afford burial.</p>
+    <p>Seven old gods woke beneath the world and reached into every bloodline. The Four Riders lie cut into pieces that still crawl toward each other. The Thirteen Sins walk as horrors, and they are the source of every power in the game.</p></div>
+    <blockquote>Never answer a knock after the third bell. Never say your full name outdoors. Never eat food you didn’t see cooked.</blockquote>
+  </div></section>
+
+  <section class="hs"><div class="h2col">
+    <div><h2>How It Plays</h2><ul class="hrules">
+      <li>One d13 roll against a difficulty, with four outcomes. Most successes come with a <b>Toll</b>: hurt, shaken, tainted, noticed.</li>
+      <li>The Keeper never rolls. Players roll every die, even the harm that lands on them. Fights are short, ugly and fast.</li>
+      <li>No skill list. Characters have <b>Haunts</b>, phrases from the life they had before: <i>Grave-robber</i>, <i>Raised in a convent</i>.</li>
+      <li>Tell It Dark. Describe your own suffering vividly and earn <b>Embers</b>, the game’s currency of hope.</li>
+      <li>Doom Clocks count down to disaster where everyone can see them, and every horror shows its worst blow a round before it falls.</li></ul></div>
+    <div><h2>Scars That Stay</h2><ul class="hrules">
+      <li>Wounds for the body: bleeding, broken, maimed, mortal.</li>
+      <li>Dread for the mind: you <b>Crack</b>, then Break and gain a Scar of the Mind.</li>
+      <li>Corruption for the soul: Marks that are gifts and flaws, until you are Consumed.</li>
+      <li>Supply dice for the light you carry. When it runs out, the dark gets closer.</li></ul></div>
+  </div></section>
+
+  <section class="hs"><div>
+    <h2>Characters Built Around a Sin</h2>
+    <p><b>Seven races</b>, each the child of one of the Seven, with <b>28 subraces</b>. <b>Thirteen classes</b>, each circling one Sin:</p>
+    <ul class="hclasses" id="homeClasses"></ul>
+    <ul class="hraces" id="homeRaces"></ul>
+    <p>Every character also carries a <b>secret Sin</b>, as sharp or as vague as the player likes, known only to the Keeper. It can turn, deepen or mend in play.</p>
+  </div></section>
+
+  <section class="hs"><div>
+    <h2>The Five Pillars</h2>
+    <ol class="hpil">
+      <li><b>The dark always gets paid.</b><span>Many rolls succeed only at a cost, and every cost is remembered.</span></li>
+      <li><b>Scars are forever.</b><span>Wounds, Cracks and Marks stay on your sheet. Death is final unless you pay for it.</span></li>
+      <li><b>Show the horror.</b><span>The game rewards vivid imagery. When you describe your own suffering well, you earn hope (<i>Tell It Dark</i>).</span></li>
+      <li><b>Power comes from sin.</b><span>Every class circles one of the Thirteen Sins, and every class has a Temptation that pays in Corruption.</span></li>
+      <li><b>Light rules, heavy fiction.</b><span>Few numbers. The Veyl Keeper describes, the players respond, the dice decide the cost.</span></li>
+    </ol>
+  </div></section>
+
+  <section class="hs"><div class="h2col">
+    <div><h2>Four Shades of Horror</h2>
+    <p>Gothic bloodlines and candlelit chapels. Grimdark rot, famine and plague. Cosmic truths that eat the mind. Folklore bargains, iron and salt. Turn each one up or down to suit your table.</p></div>
+    <div><h2>The Road to Legend</h2>
+    <p>Levels 1 to 15 come at milestones the Keeper chooses, through four tiers named for a funeral: <b>the Wake, the Procession, the Burial and the Requiem</b>. At level 4, one of the Four Riders marks you and you take a Rider’s Path. Beyond lies <b>the Hereafter</b>. At level 16 every character must Feed their Sin and become Gorged, or Deny it and become Shriven. Five legendary levels change them until they become a new Sin, or a saint.</p></div>
+  </div></section>
+
+  <section class="hs"><div>
+    <h2>Three Books</h2>
+    <ul class="hbooks">
+      <li><b>Player’s Guide</b><span>Rules, races, thirteen classes, legendary levels, Rites, gear, crafting, relics, your Hearth.</span></li>
+      <li><b>Keeper’s Guide</b><span>Running horror, the secret history, gods and Powers, travel, mysteries, treasure, a starter adventure.</span></li>
+      <li><b>Bestiary</b><span>Sixty-five illustrated horrors, from ghouls to the Four Riders and the Seven.</span></li>
+    </ul>
+  </div></section>
+
+  <section class="hs hend"><div>
+    <h2>Walk into the dark</h2>
+    <p>Choose a race and a class, roll your Shillings and name what you carry. Your sheet rolls its own dice, and it prints.</p>
+    <a class="btn pri big" href="#build">Build a character</a>
+  </div></section>
+</main>
+
+<main class="page lore" id="loreView" hidden></main>
+
+<main class="page" id="charsView" hidden>
+  <div class="phead"><div><h1>My characters</h1><p id="rosterNote"></p></div><div class="pacts"><button class="btn pri" id="newBtn">New character</button></div></div>
+  <div class="roster" id="roster"></div>
+</main>
+
+<main class="page" id="buildView" hidden>
+  <div class="phead" id="topbar"><h1>Character builder</h1>
+    <div class="pacts"><select class="btn" id="charSel" aria-label="Saved characters"></select><button class="btn" id="viewBtn">Open sheet</button><button class="btn pri" id="saveBtn">Save</button></div></div>
+  <nav class="steps" id="steps" aria-label="Creation steps"></nav>
+  <div class="wrap"><section class="panel" id="stepPanel"></section><aside class="sheet" id="sheet" aria-label="Character summary"></aside></div>
+</main>
+<div class="bar" id="bar"></div>
+
+<main class="page sv" id="sheetView" hidden>
+  <div class="phead"><p class="lcrumb" style="margin:0"><a href="#characters">My characters</a> / <span id="sheetName"></span></p>
+    <div class="pacts"><button class="btn sm" id="backBtn">Edit in builder</button><button class="btn sm" id="pdfBtn">Download PDF</button><button class="btn sm" id="blankBtn">Blank sheet PDF</button></div></div>
+  <div id="paperHost"></div>
+</main>
+
+<footer class="foot0" id="siteFoot"><div class="footin">
+  <div><a class="brand" href="#home">VEYL</a><p>A Roleplaying Game of the Dying Light. Made by The Hollow Hive. This site is a prototype, and characters are saved in this browser.</p></div>
+  <div><b>Play</b><a href="#build">Character builder</a><a href="#characters">My characters</a><a href="keeper.html">Keeper’s Table</a></div>
+  <div><b>Rules</b><a href="#races">Races</a><a href="#classes">Classes</a><a href="#paths">Rider’s Paths</a></div>
+  <div><b>The game</b><a href="#why">Why VEYL</a><a href="#world">The World</a><a href="#enter">The entrance</a></div>
+</div></footer>
+
+<div class="tray" id="tray" hidden></div>
+<aside class="logp" id="logPanel" hidden aria-label="Roll log"><div class="logh"><h3>Roll log</h3><span class="hint">This session only. It clears when you close the browser or app.</span>
+<div><button class="btn sm" id="logClear">Clear</button> <button class="btn sm" id="logClose">Close</button></div></div><ol class="log" id="rollLog"></ol></aside>
+<div class="fx" id="fx" hidden></div>
+<div class="modal" id="modal" hidden></div>
+<div id="pdfStage" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="rules.js"></script>
+<script>
+{
+const R = window.VEYL_RULES;
+const ATTR = R.attributes.map(a => a.name);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sgn = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
+const d = n => 1 + Math.floor(Math.random() * n);
+const $ = id => document.getElementById(id);
+const sig = sin => `<span class="sig" style="--sig:url(img/sigils/${esc(String(sin).toLowerCase())}.png)" aria-hidden="true"></span>`;
+const folds = new Set(); // which fold-outs are open, so a redraw keeps them open
+const fold = k => `data-k="${esc(k)}" ${folds.has(k) ? 'open' : ''}`;
+const STEPS = ['Race','Class','Attributes','Past','Sin and Hope','Talent','Gear','Name'];
+const FREE_SLOTS = 3;
+const KEY = 'veyl-builder-v1';
+
+const blank = () => ({id: 'c' + Date.now(), name: '', raceId: '', subrace: '', plus: '', classId: '',
+  assign: {Viscera: 0, Ligament: 1, Cerebrum: 1, Spine: 2, Visage: -1}, past: '', custom: {name: '', haunts: '', item: ''},
+  extraHaunt: '', sin: '', sinNote: '', hope: '', bonds: '', talent: '', shillings: null, extraShillings: null, carry: '',
+  grit: null, dread: 0, corruption: 0, embers: 1, step: 0});
+const sample = () => Object.assign(blank(), {id: 'sample', name: 'Ada Crane', raceId: 'ashen', subrace: 'Candlewicks', plus: 'Spine',
+  classId: 'banshee', assign: {Viscera: 0, Ligament: -1, Cerebrum: 1, Spine: 2, Visage: 1}, past: 'Novice of the Last Flame',
+  sin: 'Misery', sinNote: 'a child’s shoe in the ashes', hope: 'Find out who lit the fire.', bonds: 'I owe the Butcher my life.',
+  talent: 'Hearth-Keeper', shillings: 8, carry: 'A burned-out candle stub I never relit.', step: 2});
+
+let store = load();
+let ch = store.draft || store.chars.find(c => c.id === store.current) || store.chars[0];
+let roll = null, showSin = false;
+
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.chars && s.chars.length) return s; } catch (e) {}
+  const s = sample(); return {chars: [s], current: s.id};
+}
+function keepDraft() { if (store.chars.includes(ch)) delete store.draft; else store.draft = ch; persist(); }
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 1800); }
+
+const race = () => R.races.find(r => r.id === ch.raceId);
+const cls = () => R.classes.find(c => c.id === ch.classId);
+const pastObj = () => ch.past === '__custom' ? {name: ch.custom.name || 'Your own past', haunts: ch.custom.haunts.split(',').map(s => s.trim()).filter(Boolean), item: ch.custom.item} : R.pasts.find(p => p.name === ch.past);
+function attrs() {
+  const out = {};
+  ATTR.forEach(a => out[a] = (ch.assign[a] ?? 0) + (ch.plus === a ? 1 : 0) + (ch.attrUps || []).filter(x => x === a).length);
+  return out;
+}
+function derived() {
+  const a = attrs(), c = cls(), m = R.meta.start, level = ch.level || 1, L = R.levels[level - 1];
+  const tough = [ch.talent].concat((ch.talentsExtra || []).map(t => t.name)).filter(n => n === 'Tough as Grave-Dirt').length;
+  let grit = null;
+  if (c) grit = Math.max(m.gritFloor, c.gritBase + a.Viscera) + c.gritPerLevel * (level - 1) + 3 * tough;
+  let armor = c ? (c.armor === null ? Math.ceil(L.mastery / 2) : c.armor) : 0;
+  const hard = [ch.talent].concat((ch.talentsExtra || []).map(t => t.name)).includes('Hard to Kill') ? 1 : 0;
+  return {a, grit, armor, wounds: c ? c.woundSlots + hard : '—', level, rank: L.rank, mastery: L.mastery};
+}
+function done(i) {
+  const c = ch;
+  return [c.raceId && c.subrace && c.plus, c.classId, true, c.past && (c.past !== '__custom' || c.custom.name), c.sin, c.talent, c.shillings !== null, c.name][i];
+}
+
+/* ---------- steps ---------- */
+function renderSteps() {
+  $('steps').innerHTML = STEPS.map((s, i) => `<button class="${i === ch.step ? 'on' : ''} ${done(i) ? 'done' : ''}" data-step="${i}" ${i === ch.step ? 'aria-current="step"' : ''}><i>${done(i) && i !== ch.step ? '✓' : i + 1}</i>${s}</button>`).join('');
+}
+function navBtns() {
+  return `<div class="nav"><button class="btn" data-go="-1" ${ch.step === 0 ? 'disabled' : ''}>Back</button>${ch.step < STEPS.length - 1 ? '<button class="btn pri" data-go="1">Next</button>' : '<button class="btn pri" id="finishBtn">Save character</button>'}</div>`;
+}
+function chooser(label, picked, grid) { return picked ? `<details class="chooser" ${fold('choose ' + label)}><summary>Change ${label}</summary>${grid}</details>` : grid; }
+function stepRace() {
+  const r = race();
+  let h = `<h2>Choose a race and a subrace</h2><p class="lede">Every race is the child of one of the Seven. Its Gift and its Curse come from the same god.</p>`
+    + chooser('race', r, `<div class="grid">${R.races.map(x => `<button class="card ${x.id === ch.raceId ? 'on' : ''}" data-race="${esc(x.id)}"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span></button>`).join('')}</div>`);
+  if (r) {
+    h += `<div class="picked"><div><h3>${esc(r.name)}</h3><p>Child of ${esc(r.of)}. ${esc(r.desc[0].toUpperCase() + r.desc.slice(1))}.</p></div></div>
+    <dl class="facts"><div><dt>Gift: ${esc(r.gift.name)}</dt><dd>${esc(r.gift.text)}</dd></div><div><dt>Curse: ${esc(r.curse.name)}</dt><dd>${esc(r.curse.text)}</dd></div></dl>
+    <label class="f">Your race’s +1 goes to</label><div class="seg">${r.plusOptions.map(o => `<button class="${ch.plus === o ? 'on' : ''}" data-plus="${o}">${o}</button>`).join('')}</div>
+    <label class="f">Subrace <button class="btn sm" id="rollSub" style="margin-left:8px">Roll d4</button></label><p class="hint">${esc(r.subraceIntro)}</p>
+    <div class="grid">${r.subraces.map(s => `<button class="card ${s.name === ch.subrace ? 'on' : ''}" data-sub="${esc(s.name)}"><b>${esc(s.name)}</b><span>${esc(s.who)}</span></button>`).join('')}</div>`;
+    const s = r.subraces.find(s => s.name === ch.subrace);
+    if (s) h += `<dl class="facts"><div><dt>Boon</dt><dd>${esc(s.boon)}</dd></div><div><dt>Quirk</dt><dd>${esc(s.quirk)}</dd></div></dl>`;
+  }
+  return h;
+}
+function stepClass() {
+  const c = cls();
+  let h = `<h2>Choose a class</h2><p class="lede">Thirteen classes, one circling each Sin.</p>`
+    + chooser('class', c, `<div class="grid">${R.classes.map(x => `<button class="card ico ${x.id === ch.classId ? 'on' : ''}" data-cls="${esc(x.id)}">${sig(x.sin)}<span><b>${esc(x.name)}</b>${esc(x.sin)} · ${esc(x.keyAttrs.join(', '))}${x.casts ? ' · casts' : ''}</span></button>`).join('')}</div>`);
+  if (c) {
+    h += `<div class="picked">${sig(c.sin)}<div><h3>${esc(c.name)}</h3><p>Sin: ${esc(c.sin)} · Key attributes: ${esc(c.keyAttrs.join(', '))}</p></div></div><p class="epi">${esc(c.epigraph)}</p><p>${esc(c.who)}</p>
+    <dl class="facts"><div><dt>Grit</dt><dd>${c.gritBase} + Viscera, then +${c.gritPerLevel} per level. Wound slots ${c.woundSlots}.</dd></div><div><dt>Trained with</dt><dd>${esc(c.trained)}</dd></div><div><dt>Kit</dt><dd>${esc(c.kit)}</dd></div>
+    <div><dt>Core Feature: ${esc(c.coreTitle)}</dt>${c.features.map(f => `<dd><b>${esc(f.name)}.</b> ${esc(f.text)}${f.list ? '<ul>' + f.list.map(l => `<li>${esc(l)}</li>`).join('') + '</ul>' : ''}</dd>`).join('')}</div>
+    <div><dt>Temptation: ${esc(c.temptation.name)}</dt><dd>${esc(c.temptation.text)}</dd></div>${classRitesDL() ? `<div>${classRitesDL()}</div>` : ''}</dl>`;
+  }
+  return h;
+}
+function stepAttrs() {
+  const c = cls(), a = attrs();
+  return `<h2>Assign attributes</h2><p class="lede">Put +2, +1, +1, 0 and −1 into the five attributes, then add your race’s +1${ch.plus ? ` (to ${esc(ch.plus)})` : ''}. No attribute can start above +3. Picking a number swaps it with whichever attribute had it.</p>
+  ${c ? `<p><button class="btn sm" id="suggest">Suggest for the ${esc(c.name)}</button></p>` : ''}
+  ${R.attributes.map(x => `<div class="arow"><div><span class="nm">${x.name}</span> ${c && c.keyAttrs.includes(x.name) ? '<span class="key">key attribute</span>' : ''}<span class="gl">${esc(x.gloss)}</span><span class="hint">${esc(x.covers)}. Defy against ${esc(x.defy.toLowerCase())}.</span></div>
+  <div><div class="seg">${[2, 1, 0, -1].map(v => `<button class="${ch.assign[x.name] === v ? 'on' : ''}" data-attr="${x.name}" data-val="${v}">${sgn(v)}</button>`).join('')}</div>
+  <div class="hint" style="text-align:right;margin-top:4px">Total ${sgn(a[x.name])}${ch.plus === x.name ? ' (race +1)' : ''}</div></div></div>`).join('')}`;
+}
+function stepPast() {
+  const p = pastObj(), r = race();
+  return `<h2>Your past</h2><p class="lede">Roll a d13 or choose. It gives you two Haunts and one item. You can also write your own.</p>
+  <p><button class="btn sm" id="rollPast">Roll d13</button></p>
+  <div class="grid">${R.pasts.map(x => `<button class="card ${x.name === ch.past ? 'on' : ''}" data-past="${esc(x.name)}"><b>${x.roll ? x.roll + '. ' : ''}${esc(x.name)}</b><span>${esc(x.haunts.join(', '))}${x.roll ? '' : ' · choose only'}</span></button>`).join('')}
+  <button class="card ${ch.past === '__custom' ? 'on' : ''}" data-past="__custom"><b>Write your own</b><span>Two Haunts and one item</span></button></div>
+  ${ch.past === '__custom' ? `<label class="f" for="cpName">Past</label><input class="t" id="cpName" value="${esc(ch.custom.name)}">
+  <label class="f" for="cpH">Two Haunts, separated by a comma</label><input class="t" id="cpH" value="${esc(ch.custom.haunts)}">
+  <label class="f" for="cpI">Item</label><input class="t" id="cpI" value="${esc(ch.custom.item)}">` : ''}
+  ${p ? `<dl class="facts"><div><dt>Haunts</dt><dd>${esc(p.haunts.join(', ') || '—')}</dd></div><div><dt>Item</dt><dd>${esc(p.item || '—')}</dd></div></dl>` : ''}
+  ${r && r.id === 'marrowkin' ? `<label class="f" for="xh">Marrowkin start with one extra Haunt</label><input class="t" id="xh" value="${esc(ch.extraHaunt)}" placeholder="A short phrase from your old life">` : ''}`;
+}
+function stepSin() {
+  const s = R.sins.find(x => x.name === ch.sin);
+  return `<h2>Your Sin, Hope and Bonds</h2><p class="lede">Choose a Sin, or roll a d13 (on a 13, roll again). Pride can never be rolled, only chosen. Show what you write only to the Keeper.</p>
+  <p><button class="btn sm" id="rollSin">Roll d13</button></p>
+  <div class="grid">${R.sins.map(x => `<button class="card ico ${x.name === ch.sin ? 'on' : ''}" data-sin="${esc(x.name)}">${sig(x.name)}<span><b>${esc(x.name)}</b>${x.roll ? 'Roll ' + x.roll : 'Choose only'}</span></button>`).join('')}</div>
+  ${s ? `<p class="detail epi">${esc(s.questions)}</p>` : ''}
+  <label class="f" for="sinNote">Your Sin, in a line, an image or a word <span class="hint">(optional, Keeper only)</span></label><textarea class="t" id="sinNote">${esc(ch.sinNote)}</textarea>
+  <label class="f" for="hope">Hope: the one thing that keeps you walking</label><input class="t" id="hope" value="${esc(ch.hope)}">
+  <label class="f" for="bonds">Bonds: one with each other character</label><textarea class="t" id="bonds">${esc(ch.bonds)}</textarea>`;
+}
+function stepTalent() {
+  const c = cls();
+  const list = (c ? c.talents.filter(t => t.rank === 'Novice').map(t => Object.assign({from: c.name}, t)) : [])
+    .concat(R.universalTalents.filter(t => t.rank === 'Novice').map(t => Object.assign({from: 'Universal'}, t)));
+  return `<h2>Choose one Talent</h2><p class="lede">At level 1 you take one Novice Talent from your class, or a Universal Talent instead.${c ? '' : ' Choose a class first to see its Talents.'}</p>
+  <div class="grid">${list.map(t => { const lock = /level 3/.test(t.rank); return `<button class="card ${t.name === ch.talent ? 'on' : ''}" data-tal="${esc(t.name)}" ${lock ? 'disabled title="Level 3 or higher"' : ''}><b>${esc(t.name)}</b><span>${esc(t.from)}${lock ? ' · level 3+' : ''}: ${esc(t.text)}</span></button>`; }).join('')}</div>`;
+}
+function stepGear() {
+  const c = cls(), p = pastObj();
+  return `<h2>Take your gear</h2><p class="lede">Your class kit, your past’s item, and 2d7 shillings.</p>
+  <dl class="facts"><div><dt>Class kit</dt><dd>${c ? esc(c.kit) : 'Choose a class first.'}</dd></div><div><dt>From your past</dt><dd>${p ? esc(p.item || '—') : 'Choose a past first.'}</dd></div>
+  <div><dt>Armor</dt><dd>${c ? esc(c.armorNote) : '—'}</dd></div></dl>
+  <p><button class="btn pri" id="rollShil">Roll 2d7 shillings</button> <span class="num" style="font-size:28px;margin-left:10px">${ch.shillings ?? '—'}</span></p>
+  ${c && c.extraShillings ? `<p><button class="btn" id="rollExtra">Roll ${c.extraShillings} extra (Gravebroker kit)</button> <span class="num" style="font-size:28px;margin-left:10px">${ch.extraShillings ?? '—'}</span></p>` : ''}`;
+}
+function stepName() {
+  return `<h2>Name yourself</h2><label class="f" for="nm">Name</label><input class="t" id="nm" value="${esc(ch.name)}" autocomplete="off">
+  <label class="f">Portrait</label>${portraitPicker()}
+  <label class="f" for="carry">What do you carry that you should have thrown away?</label><textarea class="t" id="carry">${esc(ch.carry)}</textarea>
+  <p class="note">At level 4 you will also choose a Rider’s Path. Use Level up on your saved sheet when the Keeper says you rise.</p>`;
+}
+const STEP_FN = [stepRace, stepClass, stepAttrs, stepPast, stepSin, stepTalent, stepGear, stepName];
+function renderPanel() { $('stepPanel').innerHTML = STEP_FN[ch.step]() + navBtns(); }
+
+/* ---------- sheet ---------- */
+function dieSVG(v, lo) {
+  const pts = [...Array(13)].map((_, i) => { const t = -Math.PI / 2 + i * 2 * Math.PI / 13; return (44 + 40 * Math.cos(t)).toFixed(1) + ',' + (44 + 40 * Math.sin(t)).toFixed(1); }).join(' ');
+  return `<svg class="die" viewBox="0 0 88 88" aria-hidden="true"><polygon points="${pts}" fill="${lo ? 'var(--panel2)' : 'var(--tint2)'}" stroke="${lo ? 'var(--edge)' : 'var(--blood)'}" stroke-width="2"/><polygon points="${pts}" fill="none" stroke="var(--ink)" stroke-opacity=".08" stroke-width="10" transform="translate(44 44) scale(.72) translate(-44 -44)"/><text x="44" y="56" text-anchor="middle" font-size="34" fill="${lo ? 'var(--mute)' : 'var(--ink)'}">${v ?? '13'}</text></svg>`;
+}
+function renderSheet() {
+  const {a, grit, armor, wounds} = derived(), c = cls(), r = race(), p = pastObj(), m = R.meta.start;
+  if (ch.grit === null || ch.grit > grit) ch.grit = grit;
+  const haunts = (p ? p.haunts : []).concat(ch.extraHaunt ? [ch.extraHaunt] : []);
+  const tal = c && c.talents.find(t => t.name === ch.talent) || R.universalTalents.find(t => t.name === ch.talent);
+  
+  const box = (k, extra, html) => `<details class="sec" ${fold('sum ' + k)}><summary>${k}<span>${extra || ''}</span></summary><div>${html}</div></details>`;
+  const sub = r && r.subraces.find(x => x.name === ch.subrace), trad = myTradition();
+  $('sheet').innerHTML = `<div class="shead">${ch.portrait ? `<img class="sport" alt="" src="${myPortrait()}">` : ''}<div><h2>${esc(ch.name || 'Unnamed')}</h2><p>${esc([r && (ch.subrace ? ch.subrace + ' ' : '') + r.name, c && c.name, p && p.name].filter(Boolean).join(' · ') || 'Choices appear here as you make them')}</p><p>Level ${derived().level} · Rank ${derived().rank} · Mastery +${derived().mastery}</p></div></div>
+  <div class="attrs">${ATTR.map(x => `<div class="att ${c && c.keyAttrs.includes(x) ? 'k' : ''}"><div class="num">${sgn(a[x])}</div><small>${x}</small></div>`).join('')}</div>
+  <div class="stats"><div class="stat"><div class="num">${grit === null ? '—' : grit}</div><small>Grit</small></div><div class="stat"><div class="num">${armor}</div><small>Armor</small></div><div class="stat"><div class="num">${wounds}</div><small>Wound slots</small></div><div class="stat"><div class="num">${(ch.shillings ?? 0) + (ch.extraShillings ?? 0)}</div><small>Shillings</small></div></div>
+  ${r ? box('Race', esc(r.name), `<p><b>${esc(r.gift.name)}.</b> ${esc(r.gift.text)}</p><p><b>${esc(r.curse.name)}.</b> ${esc(r.curse.text)}</p>${sub ? `<p><b>${esc(sub.name)} Boon.</b> ${esc(sub.boon)}</p><p><b>Quirk.</b> ${esc(sub.quirk)}</p>` : ''}`) : ''}
+  ${c ? box('Class', esc(c.coreTitle), c.features.map(f => `<p><b>${esc(f.name)}.</b> ${esc(f.text)}${f.list ? ' ' + esc(f.list.join(' ')) : ''}</p>`).join('') + `<p><b>Temptation: ${esc(c.temptation.name)}.</b> ${esc(c.temptation.text)}</p>`) : ''}
+  ${trad ? box('Rites', esc(trad.name), myCircles().map(k => `<p><b>Circle ${k.circle} · DR ${k.dr}:</b> ${esc(trad.rites.filter(x => x.circle === k.circle).map(x => x.name).join(', '))}</p>`).join('') + `<p class="muted">Cast with ${esc(trad.attr)}. Toll: ${esc(trad.toll)}. Roll them on the saved sheet.</p>`) : ''}
+  ${tal ? box('Talent', esc(tal.name), esc(tal.text)) : ''}
+  ${haunts.length ? box('Haunts', esc(haunts.join(', ')), esc(haunts.join(', '))) : ''}
+  ${c || (p && p.item) ? box('Gear', '', `${c ? `<p>${esc(c.kit)}</p>` : ''}${p && p.item ? `<p>${esc(p.item)}</p>` : ''}`) : ''}
+  ${box('Sin, Hope and Bonds', '', `<p><b>Sin.</b> ${showSin ? esc([ch.sin, ch.sinNote].filter(Boolean).join(': ') || 'Not chosen') : 'Hidden. Only you and the Keeper see this.'} <button class="btn sm" id="sinT">${showSin ? 'Hide' : 'Show'}</button></p><p><b>Hope.</b> ${esc(ch.hope) || '—'}</p><p><b>Bonds.</b> ${esc(ch.bonds) || '—'}</p>${ch.carry ? `<p><b>What you carry.</b> ${esc(ch.carry)}</p>` : ''}`)}
+  ${box('Test roller', 'd13', `<div class="rgrid">${roll ? roll.dice.map((v, i) => dieSVG(v, roll.dice.length > 1 && i !== roll.keep)).join('') : dieSVG(null)}
+  <div class="out" aria-live="polite">${roll ? `<b>${esc(roll.outcome)}</b><div class="sum">${esc(roll.sum)}</div><div class="hint">${esc(roll.text)}</div>` : '<div class="sum">d13 + attribute, + Mastery if Trained, against the DR.</div>'}</div></div>
+  <div class="ropts"><select id="rAttr" aria-label="Attribute">${ATTR.map(x => `<option ${x === (roll && roll.attr) ? 'selected' : ''}>${x}</option>`).join('')}</select>
+  <select id="rDr" aria-label="Difficulty">${R.difficulty.map(x => `<option value="${x.dr}" ${x.dr === (roll ? roll.dr : 11) ? 'selected' : ''}>DR ${x.dr} ${esc(x.label)}</option>`).join('')}</select>
+  <select id="rMode" aria-label="Anointed or Shadowed"><option value="n">Normal</option><option value="a" ${roll && roll.mode === 'a' ? 'selected' : ''}>Anointed</option><option value="s" ${roll && roll.mode === 's' ? 'selected' : ''}>Shadowed</option></select>
+  <label class="chk"><input type="checkbox" id="rTr" ${!roll || roll.tr ? 'checked' : ''}> Trained</label><button class="btn pri sm" id="rGo">Roll</button></div>`)}`;
+  $('bar').innerHTML = `<span>${esc(ch.name || 'Unnamed')} · ${esc(c ? c.name : 'no class')} · Grit ${grit === null ? '—' : ch.grit + '/' + grit}</span><button class="btn sm" id="barSheet">Summary</button>`;
+}
+function renderChars() {
+  $('charSel').innerHTML = store.chars.map(c => `<option value="${esc(c.id)}" ${c.id === ch.id ? 'selected' : ''}>${esc(c.name || 'Unnamed')}${c.id === 'sample' ? ' (sample)' : ''}</option>`).join('') + `<option disabled>${store.chars.length} of ${FREE_SLOTS} free slots used</option>`;
+}
+function renderRoster() {
+  const known = store.chars.some(c => c.id === ch.id), list = known ? store.chars : [ch, ...store.chars];
+  $('rosterNote').textContent = `${store.chars.length} of ${FREE_SLOTS} free slots used. Characters are saved in this browser.`;
+  $('roster').innerHTML = list.map(c => {
+    const keep = ch; ch = c; normalize(c);
+    const r = race(), k = cls(), der = derived(), pic = c.portrait ? `<img alt="" src="${myPortrait()}">` : k ? sig(k.sin) : '', saved = c !== keep || known;
+    ch = keep;
+    return `<article class="rchar"><div class="rpic">${pic}</div><div class="rbody"><h2>${esc(c.name || 'Unnamed')}</h2><p>Level ${der.level} ${esc(k ? k.name : 'character')}</p><small>${esc(r ? (c.subrace ? c.subrace + ' ' : '') + r.name : 'No race yet')}</small>
+    <div class="rstat"><span><b>${der.grit === null ? '—' : (c.grit ?? der.grit) + '/' + der.grit}</b> Grit</span><span><b>${c.dread}</b> Dread</span><span><b>${c.corruption}</b> Corruption</span></div>${c.id === 'sample' ? '<span class="flag">Sample</span>' : saved ? '' : '<span class="flag">Not saved yet</span>'}</div>
+    <div class="racts"><button data-copen="${esc(c.id)}" data-to="sheet">Open sheet</button><button data-copen="${esc(c.id)}" data-to="build">Edit</button><button data-cdel="${esc(c.id)}">Delete</button></div></article>`;
+  }).join('') + `<button class="rnew" id="newTile">Create a character<span>Eight short steps</span></button>`;
+}
+function newCharacter() {
+  if (store.chars.length >= FREE_SLOTS) { toast(`Free accounts hold ${FREE_SLOTS} characters here. Delete one first.`); return; }
+  ch = blank(); roll = null; folds.clear(); keepDraft(); render(); location.hash = 'build';
+}
+function openCharacter(id, to) {
+  const c = store.chars.find(x => x.id === id); if (c && c !== ch) { delete store.draft; ch = c; roll = null; folds.clear(); store.current = ch.id; persist(); }
+  render(); location.hash = to;
+}
+function askDelete(id) {
+  const c = store.chars.find(x => x.id === id) || ch;
+  openModal(`<h2>Delete ${esc(c.name || 'Unnamed')}?</h2><p>This removes the character and its sheet from this browser. It cannot be undone.</p><div class="nav"><button class="btn" id="mCancel">Keep</button><button class="btn pri" data-cdelyes="${esc(c.id)}">Delete</button></div>`);
+}
+function deleteCharacter(id) {
+  store.chars = store.chars.filter(c => c.id !== id); if (!store.chars.length) store.chars = [sample()];
+  if (ch.id === id) { delete store.draft; ch = store.chars[0]; }
+  if (store.chars.includes(ch)) store.current = ch.id; persist(); roll = null; closeModal(); render(); renderRoster(); toast('Deleted');
+}
+function render() { normalize(ch); renderSteps(); renderPanel(); renderSheet(); renderChars(); if (view === 'sheet') renderPaperView(); }
+function rerender(keepPanel) { renderSteps(); if (!keepPanel) renderPanel(); renderSheet(); keepDraft(); }
+
+/* ---------- actions ---------- */
+function suggest() {
+  const c = cls(); if (!c) return;
+  const rest = ATTR.filter(x => !c.keyAttrs.includes(x));
+  const vals = {}; vals[c.keyAttrs[0]] = 2; vals[c.keyAttrs[1]] = 1;
+  const order = rest.includes('Viscera') ? ['Viscera'].concat(rest.filter(x => x !== 'Viscera')) : rest;
+  [1, 0, -1].forEach((v, i) => vals[order[i]] = v);
+  ch.assign = vals;
+}
+function setAttr(name, v) {
+  if (ch.assign[name] === v) return;
+  const other = ATTR.find(x => x !== name && ch.assign[x] === v);
+  if (!other) return;
+  ch.assign[other] = ch.assign[name]; ch.assign[name] = v;
+}
+function doRoll() {
+  const attr = $('rAttr').value, dr = +$('rDr').value, mode = $('rMode').value, tr = $('rTr').checked;
+  const a = attrs()[attr], mast = tr ? derived().mastery : 0;
+  const dice = mode === 'n' ? [d(13)] : [d(13), d(13)];
+  const keep = dice.length === 1 ? 0 : (mode === 'a' ? (dice[0] >= dice[1] ? 0 : 1) : (dice[0] <= dice[1] ? 0 : 1));
+  const nat = dice[keep], total = nat + a + mast;
+  const o = R.outcomes;
+  let res;
+  if (nat === 1) res = o[3];
+  else if (nat === 13 || total >= dr + 7) res = o[0];
+  else if (total >= dr) res = o[1];
+  else if (total >= dr - 3) res = o[2];
+  else res = o[3];
+  let text = res.text;
+  if (nat === 1) { ch.dread = Math.min(10, ch.dread + 1); text += ' Dread marked.'; }
+  roll = {dice, keep, attr, dr, mode, tr, outcome: res.name + (nat === 13 ? ' (natural 13)' : nat === 1 ? ' (natural 1)' : ''),
+    sum: `${nat} + ${attr} ${sgn(a)}${tr ? ' + Mastery +' + mast : ''} = ${total} against DR ${dr}`, text};
+  renderSheet();
+}
+function toPanel() { const p = $('stepPanel'); if (p.getBoundingClientRect().top < 0) p.scrollIntoView(); }
+function go(n) { ch.step = Math.max(0, Math.min(STEPS.length - 1, ch.step + n)); render(); window.scrollTo({top: 0, behavior: 'smooth'}); }
+function save() {
+  const i = store.chars.findIndex(c => c.id === ch.id);
+  if (i < 0 && store.chars.length >= FREE_SLOTS) { toast(`Free accounts hold ${FREE_SLOTS} characters here`); return false; }
+  if (i < 0) store.chars.push(ch); else store.chars[i] = ch;
+  store.current = ch.id; keepDraft(); renderChars(); toast('Saved in this browser');
+  return true;
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  const ds = t.dataset;
+  if (ds.step) { ch.step = +ds.step; render(); }
+  else if (ds.go) go(+ds.go);
+  else if (ds.race) { if (ch.raceId !== ds.race) { ch.raceId = ds.race; ch.subrace = ''; const r = race(); ch.plus = r.plusOptions.length === 1 ? r.plusOptions[0] : ''; } folds.delete('choose race'); rerender(); toPanel(); }
+  else if (ds.plus) { ch.plus = ds.plus; rerender(); }
+  else if (ds.sub) { ch.subrace = ds.sub; rerender(); }
+  else if (t.id === 'rollSub') { const r = race(); ch.subrace = r.subraces[d(4) - 1].name; rerender(); toast('d4: ' + ch.subrace); }
+  else if (ds.cls) { const was = ch.classId; ch.classId = ds.cls; if (was !== ds.cls) { ch.grit = null; const c = cls(); if (ch.talent && !R.universalTalents.some(u => u.name === ch.talent)) ch.talent = ''; if (!c.extraShillings) ch.extraShillings = null; } folds.delete('choose class'); rerender(); toPanel(); }
+  else if (t.id === 'suggest') { suggest(); ch.grit = null; rerender(); }
+  else if (ds.attr) { setAttr(ds.attr, +ds.val); ch.grit = null; rerender(); }
+  else if (ds.past) { ch.past = ds.past; rerender(); }
+  else if (t.id === 'rollPast') { const n = d(13); ch.past = R.pasts.find(p => p.roll === n).name; rerender(); toast('d13: ' + n + ', ' + ch.past); }
+  else if (ds.sin) { ch.sin = ds.sin; rerender(); }
+  else if (t.id === 'rollSin') { let n; do { n = d(13); } while (n === 13); ch.sin = R.sins.find(s => s.roll === n).name; rerender(); toast('d13: ' + n + ', ' + ch.sin); }
+  else if (ds.tal) { ch.talent = ds.tal; ch.grit = null; rerender(); }
+  else if (t.id === 'rollShil') { const a = d(7), b = d(7); ch.shillings = a + b; rerender(); toast(`2d7: ${a} + ${b}`); }
+  else if (t.id === 'rollExtra') { const a = d(7), b = d(7), c = d(7); ch.extraShillings = a + b + c; rerender(); toast(`3d7: ${a} + ${b} + ${c}`); }
+  else if (t.id === 'finishBtn' || t.id === 'saveBtn') { if (save()) location.hash = 'sheet'; }
+  else if (t.id === 'newBtn' || t.id === 'newTile') newCharacter();
+  else if (ds.copen) openCharacter(ds.copen, ds.to);
+  else if (ds.cdel) askDelete(ds.cdel);
+  else if (ds.cdelyes) deleteCharacter(ds.cdelyes);
+  else if (t.id === 'barSheet') $('sheet').scrollIntoView({behavior: reduce() ? 'auto' : 'smooth'});
+  else if (ds.trk) { const v = +ds.v; ch[ds.trk] = ch[ds.trk] === v ? v - 1 : v; renderSheet(); }
+  else if (ds.g) { const g = derived().grit; if (g !== null) { ch.grit = Math.max(0, Math.min(g, ch.grit + +ds.g)); renderSheet(); } }
+  else if (t.id === 'rGo') doRoll();
+  else if (t.id === 'sinT') { showSin = !showSin; renderSheet(); }
+});
+const FIELDS = {nm: 'name', carry: 'carry', hope: 'hope', bonds: 'bonds', sinNote: 'sinNote', xh: 'extraHaunt'};
+document.addEventListener('input', e => {
+  const id = e.target.id;
+  if (FIELDS[id]) ch[FIELDS[id]] = e.target.value;
+  else if (id === 'cpName') ch.custom.name = e.target.value;
+  else if (id === 'cpH') ch.custom.haunts = e.target.value;
+  else if (id === 'cpI') ch.custom.item = e.target.value;
+  else return;
+  rerender(true);
+});
+$('charSel').addEventListener('change', e => { const c = store.chars.find(x => x.id === e.target.value); if (c) { delete store.draft; ch = c; store.current = c.id; roll = null; folds.clear(); persist(); render(); } });
+
+/* =========================================================
+   The saved character as a VEYL Character Sheet (Bible 22.4)
+   ========================================================= */
+let view = 'build', hideSin = true, tray = {mode: 'n', dr: 11, tr: false, last: null, against: 'dr', guard: '', boost: null, riteBoost: null};
+const S = R.sheet;
+const LOGKEY = 'veyl-roll-log';
+function normalize(c) {
+  c.sheet = c.sheet || {};
+  const s = c.sheet;
+  if (!Array.isArray(s.wounds)) s.wounds = S.woundRows.map(() => ({w: '', e: '', h: ''}));
+  if (!s.supply || (!s.supplyTouched && s.supplyFor !== c.classId)) { s.supply = kitSupply(c); s.supplyFor = c.classId; }
+  if (!s.lightRule) s.lightRule = c.talent === 'Lamp-Wise' ? '1' : '3';
+  ['milestones', 'marks', 'rites', 'notes'].forEach(k => { if (s[k] === undefined) s[k] = ''; });
+  ['gear', 'haunts', 'otherName', 'weapons'].forEach(k => { if (s[k] === undefined) s[k] = null; });
+  if (c.portrait === undefined) c.portrait = null;
+  if (c.sin && !R.sins.some(x => x.name === c.sin)) c.sin = '';
+  if (!c.shortRests) c.shortRests = 0;
+  c.level = c.level || 1; c.attrUps = c.attrUps || []; c.talentsExtra = c.talentsExtra || []; c.riderPath = c.riderPath || ''; c.levelLog = c.levelLog || [];
+}
+function kitSupply(c) {
+  const k = R.classes.find(x => x.id === c.classId), out = {Light: '', Rations: '', Ammo: '', Other: ''};
+  if (!k) return out;
+  const re = /\((Light|Rations|Ammo|Salt|Chalk|Laudanum|Draught|Matches) (d13|d7|d4)/g; let m;
+  while ((m = re.exec(k.kit))) { const key = ['Light', 'Rations', 'Ammo'].includes(m[1]) ? m[1] : 'Other'; if (!out[key]) { out[key] = m[2]; if (key === 'Other') out.otherName = m[1]; } }
+  return out;
+}
+function auto(key) {
+  const c = cls(), p = pastObj();
+  if (key === 'gear') return [c ? c.kit : '', p && p.item ? p.item : ''].filter(Boolean).join('\n');
+  if (key === 'haunts') return (p ? p.haunts : []).concat(ch.extraHaunt ? [ch.extraHaunt] : []).join(', ');
+  if (key === 'otherName') return ch.sheet.supply.otherName || '';
+  return '';
+}
+const val = k => ch.sheet[k] ?? auto(k);
+const tierName = level => (R.tiers.find(t => level >= t.levels[0] && level <= t.levels[1]) || {}).name || '';
+const findTalent = n => { const c = cls(); return (c && c.talents.find(t => t.name === n)) || R.universalTalents.find(t => t.name === n); };
+const myTalents = () => [ch.talent ? {level: 1, name: ch.talent} : null].concat(ch.talentsExtra).filter(Boolean);
+const myPath = () => { const c = cls(); return c && c.riderPaths.find(p => p.rider === ch.riderPath); };
+function weapons(c) {
+  if (!c) return [];
+  const out = [], re = /([A-Za-z’' -]+?) \((d4 \+ d7|d4|d7|d13)(?=[,)])/g; let m;
+  while ((m = re.exec(c.kit))) out.push({name: m[1].replace(/^(and |a |an |two )/i, '').trim(), die: m[2]});
+  return out;
+}
+
+/* ---------- the live sheet: header, attributes, vitals, tracks at the side, everything else in tabs ---------- */
+let sheetTab = 'attacks';
+function liveHTML() {
+  const c = cls(), r = race(), p = pastObj(), der = derived(), a = der.a, s = ch.sheet, lv = der.level;
+  const path = myPath(), rites = ritesHTML();
+  const area = (k, x, rows, root) => `<textarea id="s-${k}" data-${root ? 'cf' : 'sf'}="${k}" rows="${rows || 2}">${esc(x)}</textarea>`;
+  const field = (label, hint, k, x, rows, root) => `<h3><label for="s-${k}">${label}</label>${hint ? ` <small>${esc(hint)}</small>` : ''}</h3>${area(k, x, rows, root)}`;
+  const marks = (key, n, cur, kind) => `<div class="vtrack ${kind || ''}">${[...Array(n)].map((_, i) => `<button class="vm ${i < cur ? 'on' : ''}" data-spip="${key}" data-v="${i + 1}" aria-label="${key} ${i + 1}"><i></i></button>`).join('')}</div>`;
+  const ab = (kind, name, text, extra) => `<details class="ab" ${fold('ab ' + kind + name)}><summary><span class="abn">${esc(name)}</span><span class="abk">${esc(kind)}</span></summary><div>${esc(text)}${extra || ''}</div></details>`;
+  const next = c ? c.signatures.find(g => g.level > lv) : null;
+  let abil = '';
+  if (c) {
+    abil += c.features.map(f => ab('Core', f.name, f.text, f.list ? '<ul>' + f.list.map(l => `<li>${esc(l)}</li>`).join('') + '</ul>' : '')).join('');
+    abil += ab('Temptation', c.temptation.name, c.temptation.text);
+    abil += c.signatures.filter(g => g.level <= lv).map(g => ab('Signature · level ' + g.level, g.name, g.text)).join('');
+    abil += myTalents().map(t => { const x = findTalent(t.name); return x ? ab('Talent · level ' + t.level, x.name, x.text) : ''; }).join('');
+    if (path) abil += path.features.filter(f => f.level <= lv).map(f => ab(path.rider + ' · level ' + f.level, f.name, f.text)).join('');
+  }
+  const sub = r && r.subraces.find(x => x.name === ch.subrace);
+  const born = r ? ab('Gift', r.gift.name, r.gift.text) + ab('Curse', r.curse.name, r.curse.text) + (sub ? ab('Boon', sub.name, sub.boon) + ab('Quirk', sub.name, sub.quirk) : '') : '';
+  const wounds = s.wounds.map((w, i) => `<tr class="${i === newWound ? 'vnew' : ''}"><td>${esc(S.woundRows[i])}</td>${['w', 'e', 'h'].map(k => `<td><input id="s-w${i}${k}" data-wr="${i}" data-wk="${k}" value="${esc(w[k])}" aria-label="Wound ${i + 1} ${k}"></td>`).join('')}</tr>`).join('');
+  const sup = S.supplyRows.map(row => `<div class="vsup"><span>${row === 'Other' && val('otherName') ? esc(val('otherName')) : row}</span>
+    ${['d13', 'd7', 'd4'].map(dd => `<button class="tk ${s.supply[row] === dd ? 'on' : ''}" data-sup="${row}" data-d="${dd}">${dd}</button>`).join('')}
+    ${s.supply[row] ? `<button class="vlink" data-suproll="${row}">Roll</button>` : '<span></span>'}</div>`).join('');
+  const sinText = [ch.sin, ch.sinNote].filter(Boolean).join(': ');
+  const tabs = [['attacks', 'Attacks', attacksHTML()], rites ? ['rites', 'Rites', rites] : null,
+    ['abilities', 'Abilities', `<section><h3>Class and talents${next ? ` <small>next Signature at level ${next.level}</small>` : ''}</h3>${abil || '<p class="vdim">Choose a class in the builder.</p>'}</section>${born ? `<section><h3>Race</h3>${born}</section>` : ''}<section>${field('Haunts', S.haunts, 'haunts', val('haunts'), 2)}</section>`],
+    ['body', 'Wounds and gear', `<section><h3>Wounds <small>${esc(S.wounds)}</small></h3><div class="scroll"><table class="vwt"><thead><tr><th></th><th>Wound</th><th>Effect</th><th>Heals</th></tr></thead><tbody>${wounds}</tbody></table></div></section>
+     <div class="vcols"><section><h3>Supply dice <small>${esc(S.supply)}</small></h3>${sup}
+     <label class="vfine">Light steps down on <select id="s-lightRule" data-sf="lightRule"><option value="3" ${s.lightRule === '3' ? 'selected' : ''}>1–3</option><option value="4" ${s.lightRule === '4' ? 'selected' : ''}>1–4 (lone Light in the Long Dark)</option><option value="1" ${s.lightRule === '1' ? 'selected' : ''}>1 only</option></select></label></section>
+     <section style="margin-top:0">${field('Gear', S.gear, 'gear', val('gear'), 4)}</section></div>`],
+    ['story', 'Story and notes', `<div class="vcols"><section><h3>Sin <small>${esc(S.sin)}</small></h3><div class="vsin"><span class="${hideSin ? 'secretv' : ''}">${esc(sinText) || '—'}</span><button class="vlink" id="sinBtn">${hideSin ? 'Show' : 'Hide'}</button></div>
+     ${field('Hope', S.hope, 'hope', ch.hope, 2, true)}${field('Bonds', '', 'bonds', ch.bonds, 2, true)}${field('Milestones', S.milestones, 'milestones', val('milestones'), 1)}</section>
+     <section style="margin-top:0">${field('Marks, Scars, Sin-Gifts, Relics', S.marks, 'marks', val('marks'), 2)}${rites ? field('Rite notes', S.rites, 'rites', val('rites'), 2) : ''}${field('Notes', '', 'notes', val('notes'), 4)}</section></div>`]].filter(Boolean);
+  if (!tabs.some(t => t[0] === sheetTab)) sheetTab = 'attacks';
+  return `<article class="vs">
+  <header class="vhead box"><button class="vport ${ch.portrait ? '' : 'empty'}" id="pEdit" title="Change picture">${ch.portrait ? `<img alt="Portrait of ${esc(ch.name || 'this character')}" src="${myPortrait()}">` : '<span>Add a picture</span>'}</button>
+   <div class="vname"><h2>${esc(ch.name || 'Unnamed')}</h2><p>${esc([r ? (ch.subrace ? ch.subrace + ' ' : '') + r.name : '', c ? c.name : ''].filter(Boolean).join(' · ') || 'Unfinished character')}</p>
+   <p>${esc(p ? p.name : 'No past yet')} · ${path ? esc(path.rider + ': ' + path.name) : lv >= 4 && c ? '<button class="vlink" id="pickPath">Choose your Rider’s Path</button>' : 'Rider’s Path at level 4'}</p></div>
+   <div class="vlv"><b>Level ${lv}</b><small>Rank ${der.rank} · ${esc(tierName(lv))}</small>${c && lv < R.levels.length ? '<button class="vbtn sm pri" id="lvlBtn">Level up</button>' : ''}${ch.levelLog.length ? '<button class="vlink" id="undoLvl">Undo last level</button>' : ''}</div></header>
+  <section class="vatts" aria-label="Attributes, tap to roll">${ATTR.map(x => `<button class="vat ${c && c.keyAttrs.includes(x) ? 'key' : ''}" data-sroll="${x}" title="Roll ${x}"><b>${sgn(a[x])}</b><strong>${x}</strong><small>${esc(S.defies[x])}</small></button>`).join('')}</section>
+  <section class="vvit">
+   <div class="vgrit"><div><span class="vl">Grit</span><div class="vgn"><button class="vpm" data-sg="-1" aria-label="Lose 1 Grit">−</button><span><b>${ch.grit ?? '—'}</b> <em>/ ${der.grit ?? '—'}</em></span><button class="vpm" data-sg="1" aria-label="Gain 1 Grit">+</button></div><div class="gbar"><i style="width:${der.grit ? Math.round(100 * (ch.grit ?? 0) / der.grit) : 0}%"></i></div></div>
+    <div class="vhit"><div><input id="hitIn" class="vnum" inputmode="numeric" placeholder="0" aria-label="Damage from a hit"><button class="vbtn sm" id="hitBtn" title="Removes Armor (at least 1 gets through), lowers Grit, and rolls a Wound at 0">Take the hit</button></div><button class="vbtn sm" id="woundBtn">Take a Wound</button></div></div>
+   <div><span class="vl">Armor</span><b>${der.armor}</b></div><div><span class="vl">Mastery</span><b>+${der.mastery}</b></div><div><span class="vl">Wounds</span><b>${s.wounds.filter(w => w.w.trim()).length}<em>/${der.wounds}</em></b></div><div><span class="vl">Embers</span><b>${ch.embers}<em>/3</em></b></div><div><span class="vl">Shillings</span><b>${(ch.shillings ?? 0) + (ch.extraShillings ?? 0)}</b></div>
+  </section>
+  <div class="vmain"><aside class="vside">
+   <section class="box"><h3>Dread <b>${ch.dread} / 10</b></h3>${marks('dread', 10, ch.dread)}<p class="vfine">${esc(S.dreadFoot)}</p>${explainDread()}</section>
+   <section class="box"><h3>Corruption <b>${ch.corruption} / 10</b></h3>${marks('corruption', 10, ch.corruption, 'cor')}<p class="vfine">${esc(S.corruption)}. ${esc(S.corruptionFoot)}</p>${explainCorruption()}
+    <h3 style="margin-top:16px">Embers <b>${ch.embers} / 3</b></h3>${marks('embers', 3, ch.embers, 'em')}</section>
+   ${restHTML()}
+  </aside>
+  <div class="tabbox"><div class="tabs" role="tablist">${tabs.map(t => `<button role="tab" data-tab="${t[0]}" aria-selected="${t[0] === sheetTab}">${t[1]}</button>`).join('')}</div>
+   ${tabs.map(t => `<div class="tab" role="tabpanel" data-panel="${t[0]}" ${t[0] === sheetTab ? '' : 'hidden'}>${t[2]}</div>`).join('')}</div></div>
+  <footer class="vfoot">${esc(S.foot)}</footer></article>`;
+}
+
+/* ---------- the printable page (light, ink-saving) ---------- */
+function paperHTML(c0, mode) {
+  const blank = mode === 'blank';
+  const keep = ch; if (!blank) ch = c0;
+  const c = blank ? null : cls(), r = blank ? null : race(), p = blank ? null : pastObj();
+  const der = blank ? {a: {}, grit: null, armor: '', level: '', rank: '', mastery: ''} : derived();
+  const s = blank ? {wounds: S.woundRows.map(() => ({w: '', e: '', h: ''})), supply: {}} : ch.sheet;
+  const v = k => blank ? '' : val(k);
+  const txt = (x, k) => `<div class="${k || 'fill'}">${esc(x)}</div>`;
+  const fl = (label, x) => `<div class="fl"><small>${label}</small><b>${esc(x)}</b></div>`;
+  const pips = (n, cur, em) => `<div class="spips">${[...Array(n)].map((_, i) => `<span class="spip ${em ? 'em' : ''} ${i < cur ? 'on' : ''}"></span>`).join('')}</div>`;
+  const a = der.a, lv = der.level, path = blank ? null : myPath();
+  const atts = ATTR.map(x => `<div class="at"><span class="num">${blank ? '&nbsp;' : sgn(a[x])}</span><strong>${x}</strong><small>${esc(S.defies[x])}</small></div>`).join('')
+    + `<div class="at mas"><span class="num">${blank ? '&nbsp;' : '+' + der.mastery}</span><strong>Mastery</strong><small>${esc(S.mastery)}</small></div>`;
+  const wounds = s.wounds.map((w, i) => `<tr><td>${esc(S.woundRows[i])}</td><td>${esc(w.w)}</td><td>${esc(w.e)}</td><td>${esc(w.h)}</td></tr>`).join('');
+  const sup = S.supplyRows.map(row => `<b>${row === 'Other' && v('otherName') ? esc(v('otherName')) : row}</b>${['d13', 'd7', 'd4'].map(dd => `<span class="tk ${s.supply[row] === dd ? 'on' : ''}">${dd}</span>`).join('')}<span></span>`).join('');
+  const P = (b, t) => `<p><b>${esc(b)}.</b> ${esc(t)}</p>`;
+  const core = c ? c.features.map(f => P(f.name, f.text + (f.list ? ' ' + f.list.join(' ') : ''))).join('') + P('Temptation: ' + c.temptation.name, c.temptation.text)
+    + c.signatures.filter(g => g.level <= lv).map(g => P(`Signature (${g.level}): ${g.name}`, g.text)).join('') : '';
+  const tal = blank ? '' : myTalents().map(t => { const x = findTalent(t.name); return x ? P(x.name, x.text) : ''; }).join('')
+    + (path ? path.features.filter(f => f.level <= lv).map(f => P(`${path.rider} (${f.level}): ${f.name}`, f.text)).join('') : '');
+  const sinText = blank ? '' : [ch.sin, ch.sinNote].filter(Boolean).join(': ');
+  const html = `<div class="paper print">
+  <div class="ph"><div class="logo">VEYL</div><span>Character Sheet</span></div>
+  <div class="who">${fl('Name', blank ? '' : ch.name)}${fl('Race', r ? r.name : '')}${fl('Class', c ? c.name : '')}${fl('Level', lv)}
+  ${fl('Past', p ? p.name : '')}${fl('Subrace', blank ? '' : ch.subrace)}${fl('Rider’s Path', path ? path.rider + ': ' + path.name : '')}${fl('Rank', der.rank)}</div>
+  <div class="atts">${atts}</div>
+  <div class="cols"><div class="col">
+   <div class="bx"><h4>Grit <small>${esc(S.grit)}</small></h4><div class="row2"><div><small>Maximum</small><span class="big">${der.grit ?? ''}</span></div><div><small>Current</small><span class="big">${blank ? '' : ch.grit ?? ''}</span></div></div>
+    <div class="row2" style="margin-top:6px"><div><small>Armor</small><span class="big">${der.armor}</span></div><div><small>Wound slots</small><span class="big">${c ? der.wounds : ''}</span></div></div></div>
+   <div class="bx"><h4>Embers <small>${esc(S.embers)}</small></h4>${pips(3, blank ? 0 : ch.embers, true)}</div>
+   <div class="bx"><h4>Milestones <small>${esc(S.milestones)}</small></h4><div class="row2"><div><small>Tier</small><b>${blank ? '' : esc(tierName(lv))}</b></div><div><small>Milestones reached</small>${txt(v('milestones'))}</div></div><small>${esc(S.tiers)}</small></div>
+   <div class="bx"><h4>Wounds <small>${esc(S.wounds)}</small></h4><table class="wt"><thead><tr><th></th><th>Wound</th><th>Effect</th><th>Heals</th></tr></thead><tbody>${wounds}</tbody></table></div>
+   <div class="bx"><h4>Dread <small>${esc(S.dread)}</small></h4>${pips(10, blank ? 0 : ch.dread)}<small>${esc(S.dreadFoot)}</small></div>
+   <div class="bx"><h4>Corruption <small>${esc(S.corruption)}</small></h4>${pips(10, blank ? 0 : ch.corruption)}<small>${esc(S.corruptionFoot)}</small></div>
+  </div><div class="col">
+   <div class="bx"><h4>Haunts <small>${esc(S.haunts)}</small></h4>${txt(v('haunts'), 'area')}</div>
+   <div class="bx"><h4>Core, Temptation, Signatures <small>${esc(S.signatures)}</small></h4>${core}${blank ? txt('', 'area') : ''}</div>
+   <div class="bx"><h4>Talents and Rider’s Path <small>${esc(S.path)}</small></h4>${tal || txt('', 'area')}</div>
+   <div class="bx"><h4>Rites and Notes <small>${esc(S.rites)}</small></h4>${paperRites(blank) || (c && c.casts ? `<small>Casts ${esc(c.casts)}</small>` : '')}${txt(v('rites'), 'area')}${txt(v('notes'), 'area')}</div>
+  </div><div class="col">
+   <div class="bx"><h4>Gear <small>${esc(S.gear)}</small></h4>${paperAttacks(blank)}${txt(v('gear'), 'area')}<div style="margin-top:6px"><small>Shillings</small><span class="big">${blank ? '' : (ch.shillings ?? 0) + (ch.extraShillings ?? 0)}</span></div></div>
+   <div class="bx"><h4>Supply Dice <small>${esc(S.supply)}</small></h4><div class="sup">${sup}</div></div>
+   <div class="bx"><h4>Marks, Scars, Sin-Gifts, Relics <small>${esc(S.marks)}</small></h4>${txt(v('marks'), 'area')}</div>
+   <div class="bx"><h4>Sin <small>${esc(S.sin)}</small></h4>${txt(sinText, 'area')}</div>
+   <div class="bx"><h4>Hope <small>${esc(S.hope)}</small></h4>${txt(blank ? '' : ch.hope, 'area')}</div>
+   <div class="bx"><h4>Bonds</h4>${txt(blank ? '' : ch.bonds, 'area')}</div>
+  </div></div>
+  <div class="foot">${esc(S.foot).replace(/^(The Roll:)/, '<b>$1</b>')}</div></div>`;
+  ch = keep;
+  return html;
+}
+
+/* ---------- plain explanations of Dread, Cracks, Breaks and Corruption (Part 11.5, 11.6) ---------- */
+const X = R.explain;
+const lead = t => esc(t).replace(/^([A-Z][A-Za-z ]{0,22}?)([.:]) /, '<b>$1$2</b> ');
+const tbl = (head, rows) => `<div class="scroll"><table class="vxt"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r2 => `<tr>${r2.map(c2 => `<td>${esc(c2)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+function explainDread() {
+  return `<details class="vx" ${fold('vx dread')}><summary>What are Dread, Cracks and Breaks?</summary>
+  ${X.dread.map(t => `<p>${lead(t)}</p>`).join('')}${tbl(['Horror', 'DR', 'Dread', 'Example'], R.horrorTable.map(h => [h.horror, h.dr, h.dread, h.example]))}
+  <p>${lead(X.crack)}</p><details class="vx in"><summary>The Crack table (d13)</summary>${tbl(['d13', 'Crack'], R.crackTable.map(c2 => [c2.roll, c2.text]))}</details>
+  <p>${lead(X.brk)}</p><p><button class="vbtn sm" id="scarBtn">Break: roll a Scar of the Mind</button></p>
+  <details class="vx in"><summary>The Scar of the Mind table (d13)</summary>${tbl(['d13', 'Scar of the Mind'], R.scarTable.map(c2 => [c2.roll, c2.text]))}</details>
+  <p>${lead(X.clear)}</p></details>`;
+}
+function explainCorruption() {
+  return `<details class="vx" ${fold('vx cor')}><summary>What are Corruption, Marks and the Consumed?</summary>
+  ${X.corruption.map(t => `<p>${lead(t)}</p>`).join('')}<p>${lead(X.marks)}</p><p><button class="vbtn sm" id="markBtn">Roll a Mark</button></p>
+  <details class="vx in"><summary>The Mark table (d13)</summary>${tbl(['d13', 'Mark', 'Gift', 'Flaw'], R.markTable.map(m2 => [m2.roll, m2.name, m2.gift, m2.flaw]))}</details>
+  <p>${lead(X.consumed)}</p><p>${lead(X.cleanse)}</p></details>`;
+}
+function addMarkLine(line) { const cur = val('marks'); ch.sheet.marks = (cur ? cur + '\n' : '') + line; persist(); }
+function rollScar() {
+  const n = d(13), sc = R.scarTable[n - 1];
+  addMarkLine('Scar of the Mind: ' + sc.text);
+  const wasTen = ch.dread >= 10; if (wasTen) ch.dread = 3;
+  persist(); renderPaperView();
+  show(`Scar of the Mind: ${n}`, sc.text + (wasTen ? ' Your Dread resets to 3.' : '') + ' Written under Marks, Scars, Sin-Gifts, Relics.', [{sides: 13, value: n}]);
+}
+function rollMark() {
+  const n = d(13), m2 = R.markTable[n - 1];
+  addMarkLine(`Mark: ${m2.name}. Gift: ${m2.gift}. Flaw: ${m2.flaw}`);
+  renderPaperView();
+  show(`Mark: ${m2.name}`, `Gift: ${m2.gift}. Flaw: ${m2.flaw}. Written under Marks, Scars, Sin-Gifts, Relics.`, [{sides: 13, value: n}]);
+}
+function fitAreas() { document.querySelectorAll('#paperHost .tab:not([hidden]) textarea').forEach(t => { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 4) + 'px'; }); }
+function renderPaperView() { normalize(ch); $('paperHost').innerHTML = liveHTML(); $('sheetName').textContent = ch.name || 'Unnamed'; newWound = -1; fitAreas(); renderTray(); renderLog(); }
+
+/* ---------- dice: on-screen roll, tray, and the session roll log ---------- */
+const shapes = {4: 3, 7: 7, 13: 13};
+function polySVG(sides, value, dim, size) {
+  const n = shapes[sides] || 13, sz = size || 110, c = sz / 2, rad = sz * 0.45;
+  const pts = [...Array(n)].map((_, i) => { const t = -Math.PI / 2 + i * 2 * Math.PI / n; return (c + rad * Math.cos(t)).toFixed(1) + ',' + (c + rad * Math.sin(t)).toFixed(1); }).join(' ');
+  const ty = n === 3 ? c + sz * 0.12 : c + sz * 0.13;
+  return `<svg class="pd ${dim ? 'dim' : ''}" viewBox="0 0 ${sz} ${sz}" width="${sz}" height="${sz}" aria-hidden="true"><polygon points="${pts}" fill="${dim ? 'var(--panel2)' : 'var(--tint2)'}" stroke="${dim ? 'var(--edge)' : 'var(--blood)'}" stroke-width="2.5"/><polygon points="${pts}" fill="none" stroke="var(--ink)" stroke-opacity=".1" stroke-width="1" transform="translate(${c} ${c}) scale(.7) translate(${-c} ${-c})"/><text x="${c}" y="${ty}" text-anchor="middle" font-size="${n === 3 ? sz * 0.3 : sz * 0.36}" fill="${dim ? 'var(--mute)' : 'var(--ink)'}">${value}</text><text x="${c}" y="${sz - 4}" text-anchor="middle" font-size="${sz * 0.11}" fill="#a89d92">d${sides}</text></svg>`;
+}
+const reduce = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let fxTimer = null;
+function rollFx(dice, title, sub) {
+  const fx = $('fx'); if (!fx) return;
+  fxFree = Math.max(fxFree, Date.now() + FX_MS());
+  clearInterval(fxTimer);
+  fx.innerHTML = `<div class="fxd">${dice.map((x, i) => `<div class="fxdie" style="animation-delay:${i * 80}ms">${polySVG(x.sides, reduce() ? x.value : d(x.sides), false, 120)}</div>`).join('')}</div><div class="fxt"><b></b><span></span></div>`;
+  fx.hidden = false; fx.classList.remove('done');
+  const texts = [...fx.querySelectorAll('.fxdie svg text:first-of-type')];
+  const land = () => {
+    clearInterval(fxTimer);
+    fx.querySelectorAll('.fxdie').forEach((el, i) => { el.innerHTML = polySVG(dice[i].sides, dice[i].value, dice[i].dim, 120); });
+    fx.querySelector('.fxt b').textContent = title; fx.querySelector('.fxt span').textContent = sub || '';
+    fx.classList.add('done');
+    fxTimer = setTimeout(() => { fx.hidden = true; }, 2600);
+  };
+  if (reduce()) { land(); return; }
+  let k = 0;
+  fxTimer = setInterval(() => { texts.forEach((t, i) => { t.textContent = d(dice[i].sides); }); if (++k > 11) land(); }, 60);
+}
+function loadLog() { try { return JSON.parse(sessionStorage.getItem(LOGKEY)) || []; } catch (e) { return []; } }
+function addLog(entry) { const l = loadLog(); l.unshift(entry); try { sessionStorage.setItem(LOGKEY, JSON.stringify(l.slice(0, 200))); } catch (e) {} }
+function renderLog() {
+  const l = loadLog(), host = $('rollLog'); if (!host) return;
+  host.innerHTML = l.length ? l.map(x => `<li><time>${esc(x.t)}</time><b>${esc(x.who)}</b> ${esc(x.title)}<span>${esc(x.sub)}</span></li>`).join('') : '<li class="vdim">No rolls yet this session.</li>';
+  const n = $('logCount'); if (n) n.textContent = l.length;
+}
+function renderTray() {
+  const l = tray.last;
+  $('tray').innerHTML = `<div class="in"><div class="res ${l ? 'has' : ''}" aria-live="polite">${l ? `<b>${esc(l.title)}</b><span>${esc(l.sub)}</span>` : '<b>Dice</b><span>Tap an attribute, a weapon or a Supply die, or roll a die here.</span>'}</div>
+  <div class="ctl"><select id="tDr" aria-label="Difficulty">${R.difficulty.map(x => `<option value="${x.dr}" ${x.dr === tray.dr ? 'selected' : ''}>DR ${x.dr} ${esc(x.label)}</option>`).join('')}</select>
+  <select id="tMode" aria-label="Anointed or Shadowed"><option value="n">Normal</option><option value="a" ${tray.mode === 'a' ? 'selected' : ''}>Anointed</option><option value="s" ${tray.mode === 's' ? 'selected' : ''}>Shadowed</option></select>
+  <label class="chk"><input type="checkbox" id="tTr" ${tray.tr ? 'checked' : ''}> Trained</label>
+  ${['d4', 'd4!', 'd7', 'd13', 'd4 + d7'].map(x => `<button class="btn sm" data-qd="${x}">${x === 'd4!' ? 'd4 again on 4' : x}</button>`).join('')}
+  <button class="btn sm" id="logBtn"><span>Roll log (<span id="logCount">${loadLog().length}</span>)</span></button></div></div>`;
+}
+function stamp() { const n = new Date(); return String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0'); }
+function show(title, sub, dice) {
+  tray.last = {title, sub};
+  addLog({t: stamp(), who: ch.name || 'Unnamed', title, sub});
+  renderTray(); renderLog();
+  if (dice && dice.length) rollFx(dice, title, sub);
+}
+function rollDie(x) {
+  if (x === 'd4!') { let t = 0, r2, parts = []; do { r2 = d(4); t += r2; parts.push(r2); } while (r2 === 4); return {t, parts, dice: parts.map(v => ({sides: 4, value: v}))}; }
+  const sides = x.split('+').map(s2 => +s2.trim().slice(1)), parts = sides.map(n => d(n));
+  return {t: parts.reduce((a2, b) => a2 + b, 0), parts, dice: sides.map((n, i) => ({sides: n, value: parts[i]}))};
+}
+function crackCheck(prefix) {
+  const n = d(13), cr = n <= ch.dread;
+  let sub = `Dread ${ch.dread}. Crack check d13: ${n}. `;
+  if (ch.dread >= 10) sub += 'At 10 you Break: gain a Scar of the Mind, then reset your Dread to 3. ';
+  if (cr) { const c2 = R.crackTable[d(13) - 1]; sub += `You Crack until the end of the scene (one Crack per scene): ${c2.roll}. ${c2.text}`; }
+  else sub += 'You hold.';
+  show((prefix ? prefix + ' ' : '') + (cr ? 'Crack!' : 'No Crack'), sub, [{sides: 13, value: n}]);
+}
+function gainDread(n, prefix) { ch.dread = Math.min(10, ch.dread + n); persist(); renderPaperView(); crackCheck(prefix); }
+const after = f => setTimeout(f, reduce() ? 300 : 2900);
+function testRoll(attr) {
+  const der = derived(), a2 = der.a[attr], mast = tray.tr ? der.mastery : 0, dr = tray.dr;
+  const dice = tray.mode === 'n' ? [d(13)] : [d(13), d(13)];
+  const keep2 = dice.length === 1 ? 0 : (tray.mode === 'a' ? (dice[0] >= dice[1] ? 0 : 1) : (dice[0] <= dice[1] ? 0 : 1));
+  const nat = dice[keep2], total = nat + a2 + mast, o = R.outcomes;
+  const res = nat === 1 ? o[3] : (nat === 13 || total >= dr + 7) ? o[0] : total >= dr ? o[1] : total >= dr - 3 ? o[2] : o[3];
+  const say = nat === 1 ? res.text : res.text.split(' A natural')[0];
+  show(`${attr}: ${res.name}${nat === 13 ? ' (natural 13)' : nat === 1 ? ' (natural 1)' : ''}`, `${nat} ${sgn(a2)}${mast ? ' + Mastery ' + mast : ''} = ${total} vs DR ${dr}. ${say}`,
+    dice.map((v, i) => ({sides: 13, value: v, dim: dice.length > 1 && i !== keep2})));
+  if (nat === 1) queueFx(() => gainDread(1, 'Natural 1, +1 Dread.'));
+}
+let newWound = -1;
+function writeWound(row) {
+  const slot = ch.sheet.wounds.findIndex(w => !w.w.trim());
+  if (row.name === 'Scarred' || slot < 0) return -1;
+  ch.sheet.wounds[slot] = {w: row.name, e: row.effect.split('. ')[0].replace(/\.$/, '') + '.', h: row.heals}; persist();
+  return slot;
+}
+function woundRoll(lead) {
+  const c = cls(), slots = derived().wounds, carried = ch.sheet.wounds.filter(w => w.w.trim()).length, n = d(13), t = n - carried;
+  let row;
+  if (c && carried >= slots) row = R.woundTable[0];
+  else row = t <= 1 ? R.woundTable[0] : R.woundTable.find(w => { const m = w.range.match(/^(\d+)(?:–(\d+)|\+)?$/); return m && t >= +m[1] && (m[2] ? t <= +m[2] : w.range.endsWith('+') || t === +m[1]); });
+  newWound = writeWound(row); if (newWound >= 0) sheetTab = 'body';
+  renderPaperView();
+  const where = newWound >= 0 ? ` Written in Wound row ${newWound + 1}.` : row.name === 'Scarred' ? ' Nothing to write down: you keep only the scar.' : ' Your Wound rows are full: write it in Notes.';
+  show(`Wound: ${row.name}`, `${lead ? lead + ' ' : ''}d13 ${n} − ${carried} carried = ${t}${c && carried >= slots ? ' (beyond your slots: Mortal)' : ''}. ${row.effect} Heals: ${row.heals}.${where}`, [{sides: 13, value: n}]);
+  if (['Mortal', 'Maimed', 'Broken', 'Bleeding'].includes(row.name)) queueFx(() => gainDread(1, `Wound: ${row.name}. +1 Dread.`));
+}
+function takeHit() {
+  const raw = +(($('hitIn') || {}).value || '').replace(/[^0-9]/g, ''); if (!raw) { toast('Type the damage first.'); return; }
+  const der = derived(), max = der.grit, arm = der.armor || 0, dmg = Math.max(1, raw - arm);
+  if (max === null) return;
+  $('hitIn').value = '';
+  const note = `${raw} damage${arm ? ` − Armor ${arm}` : ''} = ${dmg}.`;
+  if (raw >= 2 * max) { ch.grit = 0; newWound = writeWound(R.woundTable[0]); persist(); renderPaperView();
+    show('Mortal Wound', `${raw} damage is at least twice your maximum Grit (${max}): a Mortal Wound outright. ${R.woundTable[0].effect}${newWound >= 0 ? ` Written in Wound row ${newWound + 1}.` : ''}`, []);
+    queueFx(() => gainDread(1, 'Wound: Mortal. +1 Dread.')); return; }
+  if (ch.grit > dmg) { ch.grit -= dmg; persist(); renderPaperView(); show(`Hit: −${dmg} Grit`, `${note} Grit ${ch.grit} / ${max}.`, []); return; }
+  const was = ch.grit; ch.grit = 0; persist();
+  woundRoll(was > 0 ? `${note} Grit ${was} → 0: you take a Wound.` : `${note} You are at 0 Grit, so every hit that lands is a Wound.`);
+}
+function supplyRoll(row) {
+  const cur = ch.sheet.supply[row]; if (!cur) return;
+  const sides = +cur.slice(1), n = d(sides), lim = row === 'Light' ? +ch.sheet.lightRule : 3, down = n <= lim;
+  const nxt = {d13: 'd7', d7: 'd4', d4: ''}[cur];
+  ch.sheet.supplyTouched = true;
+  if (down) ch.sheet.supply[row] = nxt;
+  persist(); renderPaperView();
+  show(`${row === 'Other' ? (val('otherName') || 'Other') : row} ${cur}: ${n}`, down ? (nxt ? `Steps down to ${nxt}.` : 'Gone.' + (row === 'Light' ? ' The light goes with it.' : '')) : 'Holds.', [{sides, value: n}]);
+}
+
+/* ---------- attacks (Bible 10.1, 16.3) and Rites (14.1, 14.2) ---------- */
+const MELEE = ['Unarmed', 'Hand', 'Heavy', 'Great'];
+const sgnp = n => n >= 0 ? '+' + n : sgn(n);
+const atkAttr = w => MELEE.includes(w.kind) ? 'Viscera' : 'Ligament';
+const explodes = w => w.kind === 'Light' || (w.kind === 'Ranged' && w.die === 'd4');
+function weaponKind(name, die, rest) {
+  const n = name.toLowerCase(), hit = R.weapons.find(x => x.name.toLowerCase().split(/,\s*| or /).some(k => k.replace(/\s*\(.*\)/, '') && n.includes(k.replace(/\s*\(.*\)/, '').trim())));
+  if (hit) return hit.kind;
+  if (/pistol|musket|blunderbuss|carbine/.test(n)) return 'Firearm';
+  if (/crossbow|bow\b/.test(n) || /\bFar\b/.test(rest)) return 'Ranged';
+  if (/fist|teeth/.test(n)) return 'Unarmed';
+  return die === 'd4' ? 'Light' : die === 'd7' ? 'Hand' : 'Heavy';
+}
+function trainedFor(c, kind) {
+  const t = (c && c.trained || '').toLowerCase();
+  if (/all weapons/.test(t)) return kind !== 'Unarmed';
+  if (kind === 'Unarmed') return /unarmed/.test(t);
+  if (/all melee/.test(t) && kind !== 'Ranged' && kind !== 'Firearm') return true;
+  return {Light: /light weapons/, Hand: /hand weapons/, Heavy: /heavy weapons/, Great: /heavy weapons|great/, Ranged: /bows?\b|crossbows?/, Firearm: /pistols|firearms/}[kind]?.test(t) || false;
+}
+function kitWeapons(c) {
+  const out = [{name: 'Fists, teeth', die: 'd4', kind: 'Unarmed', trained: trainedFor(c, 'Unarmed'), notes: 'Never rolls again'}];
+  if (!c) return out;
+  const re = /([A-Za-z’' -]+?) \((d4 \+ d7|d4|d7)([^)]*)\)/g; let m;
+  while ((m = re.exec(c.kit))) {
+    const nm = m[1].trim().replace(/^(and |a |an |two |the )/i, ''), name = nm[0].toUpperCase() + nm.slice(1), rest = m[3].replace(/^,\s*/, '');
+    out.push({name, die: m[2], kind: weaponKind(name, m[2], rest), trained: true, notes: rest});
+  }
+  return out;
+}
+const myWeapons = () => ch.sheet.weapons || kitWeapons(cls());
+function ownWeapons() { if (!ch.sheet.weapons) ch.sheet.weapons = kitWeapons(cls()).map(w => ({...w})); return ch.sheet.weapons; }
+function d13Roll(mod, dr) {
+  const dice = tray.mode === 'n' ? [d(13)] : [d(13), d(13)];
+  const keep = dice.length === 1 ? 0 : (tray.mode === 'a' ? (dice[0] >= dice[1] ? 0 : 1) : (dice[0] <= dice[1] ? 0 : 1));
+  const nat = dice[keep], total = nat + mod;
+  const key = nat === 1 ? 'Failure' : (nat === 13 || total >= dr + 7) ? 'Triumph' : total >= dr ? 'Success' : total >= dr - 3 ? 'Grim Success' : 'Failure';
+  return {nat, total, key, fx: dice.map((v, i) => ({sides: 13, value: v, dim: dice.length > 1 && i !== keep}))};
+}
+const natNote = r => r.nat === 13 ? ' (natural 13)' : r.nat === 1 ? ' (natural 1)' : '';
+function attackRoll(i) {
+  const w = myWeapons()[i]; if (!w) return;
+  const der = derived(), at = atkAttr(w), a2 = der.a[at], m = w.trained ? der.mastery : 0, r = d13Roll(a2 + m, tray.dr);
+  let sub = `${r.nat} ${sgn(a2)} ${at}${m ? ' + Mastery ' + m : ''} = ${r.total} vs Guard ${tray.dr}. ${R.attack.outcomes[r.key]}`;
+  if (r.key === 'Triumph') { tray.boost = i; sub += ' Your next damage roll with it adds the extra die.'; }
+  if (r.nat === 1) sub += ' A natural 1 also gives +1 Dread.';
+  show(`Attack, ${w.name}: ${r.key}${natNote(r)}`, sub, r.fx);
+  if (r.nat === 1) queueFx(() => gainDread(1, 'Natural 1, +1 Dread.'));
+}
+function damageRoll(i) {
+  const w = myWeapons()[i]; if (!w) return;
+  const m = w.trained ? derived().mastery : 0, boost = tray.boost === i; tray.boost = null;
+  const r = rollDie(explodes(w) ? 'd4!' : w.die);
+  let t = r.t, parts = [r.parts.join(' + ')], dice = r.dice;
+  if (boost) { const x = rollDie(w.kind === 'Light' ? 'd4!' : w.kind === 'Unarmed' ? 'd4' : 'd7'); t += x.t; parts.push(x.parts.join(' + ') + ' (Triumph die)'); dice = dice.concat(x.dice); }
+  const note = [w.kind === 'Great' ? 'Ignores 1 Armor.' : '', /ignores 1 (point of )?armor/i.test(w.notes || '') && w.kind !== 'Great' ? 'Ignores 1 Armor.' : ''].filter(Boolean).join(' ');
+  show(`${w.name}: ${t + m} damage`, `${w.die}${explodes(w) ? ' (a 4 rolls again)' : ''} rolled ${parts.join(', ')}${m ? ' + Mastery ' + m : ''}.${note ? ' ' + note : ''} Armor reduces it; a hit that lands always deals at least 1.`, dice);
+}
+function defyRoll(at) {
+  const der = derived(), a2 = der.a[at], m = tray.tr ? der.mastery : 0, r = d13Roll(a2 + m, tray.dr);
+  show(`Defy with ${at}: ${r.key}${natNote(r)}`, `${r.nat} ${sgn(a2)}${m ? ' + Mastery ' + m : ''} = ${r.total} vs DR ${tray.dr}. ${R.defy.outcomes[r.key]}${r.nat === 1 ? ' A natural 1 also gives +1 Dread.' : ''}`, r.fx);
+  if (r.nat === 13 && ch.dread > 0) { ch.dread -= 1; persist(); renderPaperView(); }
+  if (r.nat === 1) queueFx(() => gainDread(1, 'Natural 1, +1 Dread.'));
+}
+const myTradition = () => { const c = cls(); return c && c.casts ? R.traditions.find(t => t.cls === c.name) : null; };
+const myCircles = () => R.riteCircles.filter(x => x.level <= derived().level);
+function riteDR(circle) {
+  const base = R.riteCircles.find(x => x.circle === circle).dr, g = +tray.guard || 0;
+  if (tray.against === 'creature' && g) return {dr: Math.max(base, g), how: `the higher of its Guard ${g} and DR ${base}`};
+  if (tray.against === 'attack' && g) return {dr: g, how: `its plain Guard ${g}`};
+  return {dr: base, how: `the Rite’s DR ${base}`};
+}
+function castRite(name) {
+  const t = myTradition(); if (!t) return;
+  const rite = t.rites.find(x => x.name === name), der = derived(), a2 = der.a[t.attr], m = der.mastery, tgt = riteDR(rite.circle);
+  const r = d13Roll(a2 + m, tgt.dr), fx = r.fx.slice();
+  let sub = `${r.nat} ${sgn(a2)} ${t.attr} + Mastery ${m} = ${r.total} vs ${tgt.how}. ${R.riteOutcomes[r.key].replace(' (below)', '').replace(' Roll a d7 below.', '')}`, dread = r.nat === 1 ? 1 : 0, cor = 0, grit = 0;
+  if (r.key === 'Triumph') tray.riteBoost = name;
+  if (r.key === 'Grim Success') {
+    sub += ` ${t.toll}.`;
+    if (/Corruption/.test(t.toll)) { cor = 1; sub += ' Added to your sheet.'; }
+    else if (/Shaken: 1 Dread/.test(t.toll)) { dread += 1; sub += ' Added to your sheet.'; }
+    else if (/Grit per Circle/.test(t.toll)) { const ds = [...Array(rite.circle)].map(() => d(7)); grit = ds.reduce((x, y) => x + y, 0); ds.forEach(v => fx.push({sides: 7, value: v})); sub += ` You lose ${grit} Grit (${ds.join(' + ')}).`; }
+    else sub += ' Your choice.';
+  }
+  if (r.key === 'Failure') {
+    const b = d(7), row = R.backlash[b - 1]; fx.push({sides: 7, value: b});
+    sub += ` Backlash d7: ${b}. ${row.text}`;
+    if (b === 2) { const ds = [...Array(rite.circle)].map(() => d(7)); grit = ds.reduce((x, y) => x + y, 0); ds.forEach(v => fx.push({sides: 7, value: v})); sub += ` You take ${grit} (${ds.join(' + ')}).`; }
+    if (b === 5) dread += 2;
+    if (b === 7) cor += 1;
+  }
+  if (r.nat === 1) sub += ' A natural 1 also gives +1 Dread.';
+  if (grit && ch.grit != null) ch.grit = Math.max(0, ch.grit - grit);
+  if (cor) { const before = ch.corruption; ch.corruption = Math.min(10, ch.corruption + cor); setTimeout(() => corruptionNotice(before, ch.corruption), 0); }
+  persist(); renderPaperView();
+  show(`${name} (Circle ${rite.circle}): ${r.key}${natNote(r)}`, sub, fx);
+  if (dread) queueFx(() => gainDread(dread, `+${dread} Dread.`));
+}
+function riteDice(name, spec) {
+  const boost = tray.riteBoost === name; tray.riteBoost = null;
+  const m = spec.match(/^(\d*)d(\d+)$/), n = (+m[1] || 1) * (boost ? 2 : 1), sides = +m[2];
+  const vals = [...Array(n)].map(() => d(sides));
+  show(`${name}: ${vals.reduce((x, y) => x + y, 0)}`, `${n}d${sides}${boost ? ' (doubled by your Triumph)' : ''} rolled ${vals.join(' + ')}.`, vals.map(v => ({sides, value: v})));
+}
+function attacksHTML() {
+  const der = derived(), ws = myWeapons();
+  const rows = ws.map((w, i) => { const at = atkAttr(w), b = der.a[at] + (w.trained ? der.mastery : 0), m = w.trained ? der.mastery : 0;
+    return `<tr><td><b>${esc(w.name)}</b><small>${esc(w.kind)}${w.notes ? ' · ' + esc(w.notes) : ''}</small></td>
+    <td><button class="vbtn sm" data-atk="${i}" aria-label="Attack with ${esc(w.name)}">${sgnp(b)}</button><small>${at.slice(0, 3)}${w.trained ? ' + M' : ''}</small></td>
+    <td><button class="vbtn sm" data-dmg="${i}" aria-label="Damage with ${esc(w.name)}">${esc(w.die)}${explodes(w) ? '!' : ''}${m ? ' + ' + m : ''}</button></td>
+    <td><label class="chk"><input type="checkbox" data-wtr="${i}" aria-label="Trained with ${esc(w.name)}" ${w.trained ? 'checked' : ''}></label></td>
+    <td>${i ? `<button class="vlink" data-wdel="${i}" aria-label="Remove ${esc(w.name)}">×</button>` : ''}</td></tr>`; }).join('');
+  return `<section class="vblock"><h3>Attacks <small>tap the bonus to attack, the die to deal damage. Guard is the DR in the dice bar below.</small></h3>
+  <div class="scroll"><table class="vatk"><thead><tr><th>Weapon</th><th>Attack</th><th>Damage</th><th>Trained</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="vrow"><select id="addWpn" aria-label="Add a weapon"><option value="">Add a weapon…</option>${R.weapons.map((w, i) => `<option value="${i}">${esc(w.name)} · ${esc(w.die)} · ${esc(w.kind)}</option>`).join('')}</select>
+  <span class="vfine">When something attacks you:</span> <button class="vbtn sm" data-defy="Ligament">Defy: dodge</button> <button class="vbtn sm" data-defy="Viscera">Defy: block</button></div>
+  <details class="ab"><summary><span class="abn">How attacks work</span></summary><div><p>${esc(R.attack.rule)}</p><p>${esc(R.attack.damage)}</p><p>${esc(R.attack.execution)}</p><p>${esc(R.defy.rule)} Defy uses the Trained box in the dice bar.</p></div></details></section>`;
+}
+function ritesHTML() {
+  const t = myTradition(); if (!t) return '';
+  const der = derived(), a2 = der.a[t.attr], bonus = a2 + der.mastery, circles = myCircles();
+  const lists = circles.map(cc => `<h4 class="vcirc">Circle ${cc.circle} <small>DR ${cc.dr} · from level ${cc.level}</small></h4>` + t.rites.filter(x => x.circle === cc.circle).map(x => {
+    const dm = (x.effect.match(/\b(\d*d[47])\b/) || [])[1];
+    return `<div class="vrite"><details class="ab" ${fold('rite ' + x.name)}><summary><span class="abn">${esc(x.name)}</span></summary><div>${esc(x.effect)}</div></details>
+     <div class="rb"><button class="vbtn sm" data-cast="${esc(x.name)}">Cast</button>${dm ? `<button class="vbtn sm" data-rd="${esc(x.name)}" data-spec="${dm}" aria-label="Roll ${dm} for ${esc(x.name)}">${dm}</button>` : ''}</div></div>`; }).join('')).join('');
+  const nextC = R.riteCircles.find(x => x.level > der.level);
+  return `<section class="vblock"><h3>Rites: ${esc(t.name)} <small>d13 ${sgn(a2)} ${esc(t.attr)} + Mastery ${der.mastery} = ${sgnp(bonus)} · no spell slots: cast as often as you dare</small></h3>
+  <div class="vrow"><label class="vfine" for="riteAg">Cast against</label> <select id="riteAg"><option value="dr" ${tray.against === 'dr' ? 'selected' : ''}>a place, or no target: the Rite’s DR</option><option value="creature" ${tray.against === 'creature' ? 'selected' : ''}>a creature: higher of its Guard and the DR</option><option value="attack" ${tray.against === 'attack' ? 'selected' : ''}>an attack Rite: its plain Guard</option></select>
+  <label class="vfine" for="riteGuard">Guard</label> <input id="riteGuard" class="vnum" inputmode="numeric" value="${esc(tray.guard || '')}" placeholder="—"></div>
+  <p class="vfine">Grim Success Toll: ${esc(t.toll)}. Failure: Backlash, a d7 rolled for you. The Keeper gives a creature’s Guard, with any Strong or Weak change.</p>
+  ${lists}${nextC ? `<p class="vfine">Circle ${nextC.circle} opens at level ${nextC.level}.</p>` : ''}
+  <details class="ab"><summary><span class="abn">How Rites work</span></summary><div><p>${esc(R.riteTarget)}</p>${tbl(['If the Rite would…', 'It works against', 'Rites like'], R.riteWorksAgainst.map(x => [x.would, x.attr, x.like]))}<p>${esc(R.riteAttack)}</p>${tbl(['d7', 'Backlash'], R.backlash.map(x => [x.roll, x.text]))}</div></details></section>`;
+}
+function paperAttacks(blank) {
+  if (blank) return '';
+  const der = derived();
+  return '<div class="pw">' + myWeapons().map(w => { const m = w.trained ? der.mastery : 0; return `<div><b>${esc(w.name)}</b> attack ${sgnp(der.a[atkAttr(w)] + m)} · damage ${esc(w.die)}${explodes(w) ? ' (4 again)' : ''}${m ? ' + ' + m : ''}</div>`; }).join('') + '</div>';
+}
+function paperRites(blank) {
+  const t = myTradition(); if (blank || !t) return '';
+  const der = derived();
+  return `<div class="pw"><div><b>${esc(t.name)}</b>: d13 ${sgnp(der.a[t.attr] + der.mastery)} (${esc(t.attr)} + Mastery)</div>` + myCircles().map(cc => `<div><b>Circle ${cc.circle} · DR ${cc.dr}:</b> ${t.rites.filter(x => x.circle === cc.circle).map(x => esc(x.name)).join(', ')}</div>`).join('') + '</div>';
+}
+
+/* ---------- levelling (Bible 12.2, 12.5, 12.7, 12.8) ---------- */
+function openModal(html) { const m = $('modal'); m.innerHTML = `<div class="mbox" role="dialog" aria-modal="true">${html}</div>`; m.hidden = false; const f = m.querySelector('select, button'); if (f) f.focus(); }
+function closeModal() { $('modal').hidden = true; $('modal').innerHTML = ''; }
+function talentChoices(level) {
+  const c = cls(), have = myTalents().map(t => t.name);
+  const ok = t => { const rk = t.rank; const min = /Legend/.test(rk) ? 10 : /Veteran/.test(rk) ? 6 : /level 3/.test(rk) ? 3 : 1; const multi = /three times/.test(t.text); return level >= min && (multi ? have.filter(h => h === t.name).length < 3 : !have.includes(t.name)); };
+  return c.talents.filter(ok).map(t => ({from: c.name, ...t})).concat(R.universalTalents.filter(ok).map(t => ({from: 'Universal', ...t})));
+}
+function levelUp() {
+  const c = cls(), nl = (ch.level || 1) + 1, L = R.levels[nl - 1]; if (!c || !L) return;
+  const g = L.gain, a = attrs();
+  let h = `<h2>Level ${nl}</h2><p class="hint">Levels come at the Keeper’s milestones, at the end of a session. You gain: ${esc(g)}.</p>
+  <ul class="mlist"><li>Rank ${L.rank}, Mastery +${L.mastery}, Tier ${esc(tierName(nl))}</li><li>Maximum Grit +${c.gritPerLevel}</li>`;
+  const sig = c.signatures.find(x => x.level === nl); if (sig) h += `<li><b>Signature: ${esc(sig.name)}.</b> ${esc(sig.text)}</li>`;
+  const pathF = myPath() && myPath().features.find(f => f.level === nl); if (pathF) h += `<li><b>${esc(myPath().rider)}: ${esc(pathF.name)}.</b> ${esc(pathF.text)}</li>`;
+  if (/Circle/.test(g) && c.casts) h += `<li>${esc(g.match(/Circle \d Rites/)[0])} for your ${esc(c.casts)}: they appear under Rites on your sheet.</li>`;
+  h += '</ul>';
+  if (/Talent/.test(g)) h += `<label class="f" for="lvTal">Choose a Talent</label><select class="t" id="lvTal">${talentChoices(nl).map(t => `<option value="${esc(t.name)}">${esc(t.name)} (${esc(t.from)}, ${esc(t.rank)})</option>`).join('')}</select><p class="hint" id="lvTalText"></p>`;
+  if (/Attribute \+1/.test(g)) h += `<label class="f" for="lvAttr">Attribute +1 <span class="hint">(no attribute above +5 before level 16)</span></label><select class="t" id="lvAttr">${ATTR.filter(x => a[x] < 5).map(x => `<option>${x}</option>`).join('')}</select>`;
+  if (/Rider/.test(g) && /first feature/.test(g)) h += pathPicker();
+  h += `<div class="nav"><button class="btn" id="mCancel">Not yet</button><button class="btn pri" id="mLevel">Gain level ${nl}</button></div>`;
+  openModal(h); showTalText();
+}
+function pathPicker() {
+  const c = cls();
+  return `<label class="f">Choose your Rider’s Path</label><div class="grid">${c.riderPaths.map(p => `<label class="card"><input type="radio" name="lvPath" value="${esc(p.rider)}" ${ch.riderPath === p.rider ? 'checked' : ''}> <b>${esc(p.rider)}: ${esc(p.name)}</b><span>${esc(p.flavor)}</span>${p.features.map(f => `<span><br>${f.level}: ${esc(f.name)}</span>`).join('')}</label>`).join('')}</div>`;
+}
+function showTalText() { const s2 = $('lvTal'), out = $('lvTalText'); if (s2 && out) { const t = findTalent(s2.value); out.textContent = t ? t.text : ''; } }
+function applyLevel() {
+  const nl = ch.level + 1, rec = {level: nl, grit: ch.grit};
+  const tal = $('lvTal'), at = $('lvAttr'), pth = document.querySelector('input[name="lvPath"]:checked');
+  if ($('lvTal') && !tal.value) return toast('Choose a Talent');
+  if (document.querySelector('input[name="lvPath"]') && !pth) return toast('Choose a Rider’s Path');
+  if (tal) { ch.talentsExtra.push({level: nl, name: tal.value}); rec.talent = true; }
+  if (at) { ch.attrUps.push(at.value); rec.attr = true; }
+  if (pth) { rec.prevPath = ch.riderPath; ch.riderPath = pth.value; }
+  const before = derived().grit;
+  ch.level = nl; ch.levelLog.push(rec);
+  const gain = derived().grit - before; ch.grit = Math.min(derived().grit, (ch.grit ?? 0) + gain);
+  persist(); closeModal(); renderPaperView(); renderSheet(); toast('Level ' + nl);
+}
+function undoLevel() {
+  const rec = ch.levelLog.pop(); if (!rec) return;
+  if (rec.talent) ch.talentsExtra.pop();
+  if (rec.attr) ch.attrUps.pop();
+  if ('prevPath' in rec) ch.riderPath = rec.prevPath;
+  ch.level = rec.level - 1; ch.grit = Math.min(derived().grit, rec.grit);
+  persist(); renderPaperView(); renderSheet(); toast('Back to level ' + ch.level);
+}
+
+let lastHash = null;
+function setView(v) {
+  const was = view, kind = String(v || '').split('/')[0];
+  view = !v || v === 'enter' ? 'enter' : ['sheet', 'build', 'characters'].includes(v) ? v : LORE_KINDS.includes(kind) ? 'lore' : 'home';
+  $('enterView').hidden = view !== 'enter'; $('siteHead').hidden = view === 'enter'; $('homeView').hidden = view !== 'home'; $('charsView').hidden = view !== 'characters'; $('loreView').hidden = view !== 'lore';
+  $('buildView').hidden = view !== 'build'; $('bar').hidden = view !== 'build';
+  $('sheetView').hidden = view !== 'sheet'; $('tray').hidden = view !== 'sheet'; $('siteFoot').hidden = ['enter', 'sheet', 'build'].includes(view);
+  if (view === 'enter') startEntrance();
+  if (view === 'lore') renderLore(v);
+  if (view === 'characters') renderRoster();
+  if (view === 'sheet') renderPaperView();
+  if (view === 'build' && was !== 'build') render();
+  if (was !== view || lastHash !== v) window.scrollTo(0, 0);
+  lastHash = v;
+  const at = {race: 'races', subrace: 'races', class: 'classes', path: 'paths', sheet: 'characters', home: 'home'}[kind] || kind;
+  document.querySelectorAll('#siteNav a').forEach(x => { if (x.dataset.nav === at) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+  closeMenus();
+}
+function closeMenus() { $('siteNav').classList.remove('open'); $('menuBtn').setAttribute('aria-expanded', 'false'); $('themePop').hidden = true; $('themeBtn').setAttribute('aria-expanded', 'false'); }
+document.addEventListener('click', e => {
+  if (e.target.closest('#menuBtn')) { const open = $('siteNav').classList.toggle('open'); $('menuBtn').setAttribute('aria-expanded', String(open)); $('themePop').hidden = true; }
+  else if (e.target.closest('#themeBtn')) { const show2 = $('themePop').hidden; closeMenus(); $('themePop').hidden = !show2; $('themeBtn').setAttribute('aria-expanded', String(show2)); }
+  else if (!e.target.closest('#themePop')) closeMenus();
+});
+document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.k; if (k) { if (e.target.open) folds.add(k); else folds.delete(k); } }, true);
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h === 'world' || h === 'why') { if (view !== 'home') setView('home'); const t = $(h); if (t) t.scrollIntoView({behavior: reduce() ? 'auto' : 'smooth'}); return; } setView(h); });
+document.addEventListener('click', e => {
+  if (e.target.id === 'modal') { closeModal(); return; }
+  if (e.target.closest('#fx')) { clearInterval(fxTimer); $('fx').hidden = true; return; }
+  const t = e.target.closest('button'); if (!t) return;
+  const ds = t.dataset;
+  if (t.id === 'viewBtn') location.hash = view === 'sheet' ? 'build' : 'sheet';
+  else if (t.id === 'backBtn') location.hash = 'build';
+  else if (ds.sroll) testRoll(ds.sroll);
+  else if (ds.tab) { sheetTab = ds.tab; document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === sheetTab))); document.querySelectorAll('[data-panel]').forEach(b => { b.hidden = b.dataset.panel !== sheetTab; }); fitAreas(); }
+  else if (ds.spip) { const v = +ds.v, k = ds.spip, before = ch[k]; ch[k] = ch[k] === v ? v - 1 : v; persist(); renderPaperView(); if (k === 'dread' && ch.dread > before) crackCheck('Dread gained.'); if (k === 'corruption' && ch.corruption > before) corruptionNotice(before, ch.corruption); }
+  else if (ds.sg) { const g = derived().grit; if (g !== null) { ch.grit = Math.max(0, Math.min(g, ch.grit + +ds.sg)); persist(); renderPaperView(); } }
+  else if (ds.sup) { ch.sheet.supplyTouched = true; ch.sheet.supply[ds.sup] = ch.sheet.supply[ds.sup] === ds.d ? '' : ds.d; persist(); renderPaperView(); }
+  else if (ds.suproll) supplyRoll(ds.suproll);
+  else if (ds.atk) attackRoll(+ds.atk);
+  else if (ds.dmg) damageRoll(+ds.dmg);
+  else if (ds.defy) defyRoll(ds.defy);
+  else if (ds.cast) castRite(ds.cast);
+  else if (ds.rd) riteDice(ds.rd, ds.spec);
+  else if (ds.wdel) { ownWeapons().splice(+ds.wdel, 1); persist(); renderPaperView(); }
+  else if (ds.wpn) { const r2 = rollDie(ds.wpn); show(`${ds.wn}: ${r2.t} damage`, `${ds.wpn} rolled ${r2.parts.join(' + ')}. Armor reduces it; a hit that lands always does at least 1.`, r2.dice); }
+  else if (ds.qd) { const r2 = rollDie(ds.qd); show(`${ds.qd === 'd4!' ? 'd4, again on a 4' : ds.qd}: ${r2.t}`, `Rolled ${r2.parts.join(' + ')}.`, r2.dice); }
+  else if (t.id === 'woundBtn') woundRoll();
+  else if (t.id === 'hitBtn') takeHit();
+  else if (t.id === 'scarBtn') rollScar();
+  else if (t.id === 'markBtn') rollMark();
+  else if (t.id === 'sinBtn') { hideSin = !hideSin; renderPaperView(); }
+  else if (t.id === 'pdfBtn') makePDF(false);
+  else if (t.id === 'blankBtn') makePDF(true);
+  else if (t.id === 'lvlBtn') levelUp();
+  else if (t.id === 'undoLvl') undoLevel();
+  else if (t.id === 'mCancel') closeModal();
+  else if (t.id === 'mLevel') applyLevel();
+  else if (t.id === 'mPath') { const p = document.querySelector('input[name="lvPath"]:checked'); if (p) { ch.riderPath = p.value; persist(); closeModal(); renderPaperView(); } }
+  else if (t.id === 'pickPath') openModal(pathPicker() + '<div class="nav"><button class="btn" id="mCancel">Cancel</button><button class="btn pri" id="mPath">Choose</button></div>');
+  else if (t.id === 'logBtn') { const lp = $('logPanel'); lp.hidden = !lp.hidden; renderLog(); }
+  else if (t.id === 'logClose') $('logPanel').hidden = true;
+  else if (t.id === 'logClear') { try { sessionStorage.removeItem(LOGKEY); } catch (err) {} renderLog(); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'hitIn') { e.preventDefault(); takeHit(); return; } if (e.key === 'Escape') { closeMenus(); if (!$('modal').hidden) closeModal(); $('logPanel').hidden = true; $('fx').hidden = true; } });
+let saveT;
+const later = () => { clearTimeout(saveT); saveT = setTimeout(persist, 400); };
+document.addEventListener('input', e => {
+  const el = e.target, ds = el.dataset;
+  if (el.tagName === 'TEXTAREA' && el.closest('#paperHost')) { el.style.height = 'auto'; el.style.height = (el.scrollHeight + 4) + 'px'; }
+  if (ds.sf) { ch.sheet[ds.sf] = el.value; later(); }
+  else if (ds.cf) { ch[ds.cf] = el.value; later(); if (ds.cf === 'name') renderChars(); }
+  else if (ds.wr) { ch.sheet.wounds[+ds.wr][ds.wk] = el.value; later(); }
+  else if (el.id === 'riteGuard') tray.guard = el.value.replace(/[^0-9]/g, '');
+});
+document.addEventListener('change', e => {
+  const id = e.target.id;
+  if (id === 'tDr') tray.dr = +e.target.value; else if (id === 'tMode') tray.mode = e.target.value; else if (id === 'tTr') tray.tr = e.target.checked;
+  else if (id === 's-lightRule') { ch.sheet.lightRule = e.target.value; persist(); }
+  else if (id === 'lvTal') showTalText();
+  else if (e.target.dataset.wtr) { ownWeapons()[+e.target.dataset.wtr].trained = e.target.checked; persist(); renderPaperView(); }
+  else if (id === 'addWpn' && e.target.value !== '') { const w = R.weapons[+e.target.value]; ownWeapons().push({name: w.name, die: w.die, kind: w.kind, trained: trainedFor(cls(), w.kind), notes: w.notes}); persist(); renderPaperView(); }
+  else if (id === 'riteAg') { tray.against = e.target.value; }
+  else if (id === 'riteGuard') { tray.guard = e.target.value.replace(/[^0-9]/g, ''); }
+});
+
+/* ---------- print-ready PDF through the page's download capability ---------- */
+let dl = null;
+window.claude?.use?.('downloads').then(x => { dl = x; }).catch(() => {});
+function loadScript(src) { return new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const s2 = document.createElement('script'); s2.src = src; s2.onload = ok; s2.onerror = no; document.head.appendChild(s2); }); }
+async function makePDF(blankSheet) {
+  if (!dl) { toast('Downloads are not available in this view. Open the page on claude.ai to save the PDF.'); return; }
+  const btn = $(blankSheet ? 'blankBtn' : 'pdfBtn'), label = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Building PDF…';
+  try {
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const stage = $('pdfStage'); stage.innerHTML = paperHTML(ch, blankSheet ? 'blank' : 'print');
+    const canvas = await window.html2canvas(stage.firstElementChild, {scale: 2, backgroundColor: '#efe7d8'});
+    stage.innerHTML = '';
+    const pdf = new window.jspdf.jsPDF({unit: 'pt', format: 'letter', orientation: 'portrait'});
+    const PW = 612, PH = 792, M = 14, w = PW - 2 * M, h = canvas.height * w / canvas.width;
+    const scale = h > PH - 2 * M ? (PH - 2 * M) / h : 1;
+    pdf.setFillColor(239, 231, 216); pdf.rect(0, 0, PW, PH, 'F');
+    pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', (PW - w * scale) / 2, M, w * scale, h * scale);
+    const name = blankSheet ? 'VEYL Character Sheet (blank).pdf' : `VEYL - ${(ch.name || 'Unnamed').replace(/[\\/:*?"<>|]/g, '')}.pdf`;
+    await dl.save({filename: name, data: pdf.output('arraybuffer')});
+    toast('PDF ready');
+  } catch (err) {
+    if (err && err.code === 'declined') toast('Download cancelled');
+    else if (err && err.code === 'host_unavailable') toast('This app cannot save files. Open the page in a browser to download.');
+    else toast('Could not build the PDF' + (err && err.code ? ' (' + err.code + ')' : ''));
+  } finally { btn.disabled = false; btn.textContent = label; }
+}
+
+
+/* ---------- portraits: an upload, or 7 defaults per gender per race ---------- */
+const PORTRAIT = {genders: ['Female', 'Male'], per: 7, files: {}}; // files: "raceId-female-1": "portraits/raceId-female-1.jpg" once the art exists
+const RACE_HUE = {marrowkin: 30, ashen: 0, paleblooded: 220, rotborn: 95, wildblood: 15, changeling: 280, hollowborn: 190};
+function placeholderPortrait(raceId, g, n) {
+  const h = RACE_HUE[raceId] ?? 340, l = 14 + n * 2, fem = g === 'Female';
+  const head = fem ? '<path d="M50 30c-11 0-18 9-18 21 0 9 3 16 7 21-6 3-9 9-10 16h42c-1-7-4-13-10-16 4-5 7-12 7-21 0-12-7-21-18-21z" opacity=".9"/><path d="M32 52c-3 14 2 26 6 30M68 52c3 14-2 26-6 30" stroke="#000" stroke-opacity=".5" stroke-width="5" fill="none"/>'
+    : '<ellipse cx="50" cy="50" rx="15" ry="18" opacity=".9"/><path d="M22 100c2-18 12-26 28-26s26 8 28 26z" opacity=".9"/>';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 125"><defs><radialGradient id="g" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="hsl(${h},35%,${l + 14}%)"/><stop offset="1" stop-color="hsl(${h},30%,${l - 8}%)"/></radialGradient></defs><rect width="100" height="125" fill="url(#g)"/><g fill="#0b0709" transform="translate(0 14)">${head}</g><text x="50" y="118" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#e9dfcf" fill-opacity=".55">${n}</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+function portraitSrc(p, raceId) {
+  if (!p) return '';
+  if (p.up) return p.up;
+  const key = `${raceId}-${p.g.toLowerCase()}-${p.n}`;
+  return PORTRAIT.files[key] || placeholderPortrait(raceId, p.g, p.n);
+}
+const myPortrait = () => portraitSrc(ch.portrait, ch.raceId);
+let pickGender = null;
+function portraitPicker() {
+  const r = race(), g = pickGender || (ch.portrait && ch.portrait.g) || PORTRAIT.genders[0];
+  const tiles = r ? [...Array(PORTRAIT.per)].map((_, i) => { const n = i + 1, on = ch.portrait && !ch.portrait.up && ch.portrait.g === g && ch.portrait.n === n;
+    return `<button class="ptile ${on ? 'on' : ''}" data-pg="${g}" data-pn="${n}" aria-label="${esc(r.name)} ${g} portrait ${n}" aria-pressed="${on}"><img alt="" src="${portraitSrc({g, n}, ch.raceId)}"></button>`; }).join('') : '<p class="note">Choose a race first to see its portraits.</p>';
+  return `<div class="pick"><div class="pcur">${ch.portrait ? `<img alt="Your portrait" src="${myPortrait()}">` : '<span>No picture yet</span>'}</div>
+   <div class="pside"><div class="seg">${PORTRAIT.genders.map(x => `<button class="${x === g ? 'on' : ''}" data-pgen="${x}" aria-pressed="${x === g}">${x}</button>`).join('')}</div>
+   <div class="ptiles">${tiles}</div>
+   <div class="pact"><label class="btn sm pup">Upload your own<input type="file" id="pFile" accept="image/*"></label>${ch.portrait ? '<button class="btn sm" id="pClear">Remove picture</button>' : ''}</div>
+   <p class="note">Your upload stays in this browser. It is shrunk to fit the sheet.</p></div></div>`;
+}
+function readPortrait(file) {
+  if (!file || !/^image\//.test(file.type)) { toast('That file is not a picture.'); return; }
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = () => {
+    const W = 400, H = 500, k = Math.max(W / img.width, H / img.height), w = img.width * k, h = img.height * k;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    cv.getContext('2d').drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+    URL.revokeObjectURL(url);
+    ch.portrait = {up: cv.toDataURL('image/jpeg', 0.84)};
+    persist(); refreshPortraitViews(); toast('Picture added.');
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast('That picture could not be read.'); };
+  img.src = url;
+}
+function refreshPortraitViews() {
+  if (view === 'sheet') { renderPaperView(); if (!$('modal').hidden) $('modal').querySelector('.mbox').innerHTML = portraitModal(); }
+  else { render(); }
+}
+const portraitModal = () => `<h2>Portrait</h2>${portraitPicker()}<div class="nav"><button class="btn pri" id="mCancel">Done</button></div>`;
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  const ds = t.dataset;
+  if (ds.pgen) { pickGender = ds.pgen; refreshPortraitViews(); }
+  else if (ds.pn) { ch.portrait = {g: ds.pg, n: +ds.pn}; persist(); refreshPortraitViews(); }
+  else if (t.id === 'pClear') { ch.portrait = null; persist(); refreshPortraitViews(); }
+  else if (t.id === 'pEdit') openModal(portraitModal());
+});
+document.addEventListener('change', e => { if (e.target.id === 'pFile') readPortrait(e.target.files && e.target.files[0]); });
+
+
+/* ---------- one roll on screen at a time (Corruption milestones, rest rolls) ---------- */
+let fxFree = 0;
+const FX_MS = () => reduce() ? 300 : 2900;
+function queueFx(fn) { const now = Date.now(), start = Math.max(now, fxFree); fxFree = start + FX_MS(); setTimeout(fn, start - now); }
+
+/* ---------- Corruption milestones (Part 11.6): Mark, or at 6 and 9 a Sin-Gift (Part 17.3) ---------- */
+function rollSinGift(lead) {
+  const rolls = []; let n;
+  do { n = d(13); rolls.push(n); } while (n === 13);
+  const g = R.sinGifts[n - 1];
+  addMarkLine(`Sin-Gift: ${g.sin}. Gift: ${g.gift} Curse: ${g.curse}`);
+  renderPaperView();
+  show(`${lead || ''}Sin-Gift: ${g.sin}`, `${rolls.length > 1 ? 'Rolled 13 (Pride gives nothing; roll again), then ' + n + '. ' : ''}Gift: ${g.gift} Curse: ${g.curse} Written under Marks, Scars, Sin-Gifts, Relics.`, rolls.map(v => ({sides: 13, value: v, dim: v === 13})));
+}
+function milestoneCard(t) {
+  openModal(`<h2>Corruption ${t}: you gain a Mark</h2><p>${esc(X.marks.replace(/^Marks\. /, ''))}</p>
+  ${msQueue.length > 1 ? `<p class="note">Then Corruption ${msQueue.slice(1).join(' and ')}: another Mark after this one.</p>` : ''}<div class="nav"><button class="btn" id="mKeep">Choose with the Keeper</button>${t >= 6 ? '<button class="btn" id="mGift">Roll a Sin-Gift (d13)</button>' : ''}<button class="btn pri" id="mMark" data-t="${t}">Roll a Mark (d13)</button></div>`);
+}
+let msQueue = [];
+function nextMilestone() { msQueue.shift(); closeModal(); if (msQueue.length) queueFx(() => milestoneCard(msQueue[0])); }
+function corruptionNotice(before, now) {
+  if (now >= 10 && before < 10) { queueFx(() => show('Consumed', X.consumed.replace(/^Consumed\. /, ''))); return; }
+  const hits = [3, 6, 9].filter(t => before < t && now >= t); if (!hits.length) return;
+  const idle = !msQueue.length; msQueue.push(...hits);
+  if (idle) queueFx(() => milestoneCard(msQueue[0]));
+}
+
+/* ---------- rest (Part 11.3) ---------- */
+const hasTalent = nm => [ch.talent].concat((ch.talentsExtra || []).map(t => t.name)).includes(nm);
+const hasSinGift = sin => new RegExp('Sin-Gift: ' + sin + '\\b').test(val('marks') || '');
+function restHTML() {
+  const sr = ch.shortRests || 0, rr = R.rest;
+  return `<section class="vrest box"><h3>Rest <small>${sr} of 2 short rests used</small></h3>
+  <div class="vrestb">
+   <button class="vrb" data-rest="short" ${sr >= 2 ? 'disabled' : ''}><b>Short rest</b><span>About an hour with a light. Recover ${hasSinGift('Sloth') ? 'all your Grit (Sloth)' : hasTalent('Restful') ? 'half your maximum Grit (Restful)' : 'a quarter of your maximum Grit'}.</span></button>
+   <button class="vrb" data-rest="dark" ${sr >= 2 ? 'disabled' : ''}><b>Short rest in the Dark</b><span>No light or walls. No Grit: bandage and Tend only.</span></button>
+   <button class="vrb" data-rest="hearth"><b>Long rest at a Hearth</b><span>A night behind a bolted door. All your Grit, clear 1d4 Dread, roll Rations.</span></button>
+   <button class="vrb" data-rest="wild"><b>Long rest in the Dark</b><span>A cave, a ditch, a lantern-post’s foot. Half your Grit, +1 Dread, roll Rations.</span></button>
+  </div>
+  <details class="vx" ${fold('vx rest')}><summary>What rest does</summary><table class="vwt vrt"><thead><tr><th></th><th>Short rest</th><th>Long rest</th></tr></thead><tbody>${rr.rows.map(r => `<tr><th>${esc(r.what)}</th><td>${esc(r.short)}</td><td>${esc(r.long)}</td></tr>`).join('')}</tbody></table>
+  <p>${lead(rr.dark)}</p><p>${lead(rr.interrupted)}</p><p>${lead(rr.watch)}</p></details></section>`;
+}
+function rollRations() {
+  if (!ch.sheet.supply.Rations) { queueFx(() => show('Rations: none left', 'You have no Rations die. You go hungry.')); return; }
+  queueFx(() => supplyRoll('Rations'));
+}
+function takeRest(kind) {
+  const max = derived().grit, before = ch.grit == null ? max : ch.grit, sr = ch.shortRests || 0;
+  if (max == null) { toast('Choose a class first.'); return; }
+  if ((kind === 'short' || kind === 'dark') && sr >= 2) { show('No more short rests', 'At most two short rests between long rests. Only a long rest helps now.'); return; }
+  let title = '', sub = '', dice = [];
+  if (kind === 'short') {
+    const heal = hasSinGift('Sloth') ? max : Math.ceil(max / (hasTalent('Restful') ? 2 : 4));
+    ch.grit = Math.min(max, before + heal); ch.shortRests = sr + 1;
+    title = `Short rest: +${ch.grit - before} Grit`;
+    sub = `Grit ${before} → ${ch.grit} of ${max}. Anything that works “until you rest” returns. Bandage and Tend now; nothing heals. If you used Light, tap Roll beside Light under Supply dice.`;
+  } else if (kind === 'dark') {
+    ch.shortRests = sr + 1;
+    title = 'Short rest in the Dark';
+    sub = `No Grit comes back (Grit ${before} of ${max}). You can bandage and Tend, nothing more. Anything that works “until you rest” returns.`;
+  } else if (kind === 'hearth') {
+    const n = d(4), dr0 = ch.dread; ch.grit = max; ch.dread = Math.max(Math.min(dr0, hasSinGift('Insanity') ? 3 : 0), ch.dread - n); ch.shortRests = 0;
+    const ember = ch.embers === 0; if (ember) ch.embers = 1;
+    title = `Long rest at a Hearth${dr0 - ch.dread ? `: clear ${dr0 - ch.dread} Dread` : ''}`;
+    sub = `Grit full (${max}). Dread d4: ${n}, ${dr0} → ${ch.dread}. One day of healing toward every Wound. “Once per day” powers return.${ember ? ' You had no Embers, so you gain 1.' : ''} A Vigil can earn an Ember (ask the Keeper). Rations roll next.`;
+    dice = [{sides: 4, value: n}];
+  } else if (kind === 'wild') {
+    const heal = Math.ceil(max / 2); ch.grit = Math.min(max, before + heal); ch.shortRests = 0;
+    title = `Long rest in the Dark: +${ch.grit - before} Grit, +1 Dread`;
+    sub = `Grit ${before} → ${ch.grit} of ${max} (half your maximum, rounded up). No Dread clears; you gain 1. Someone must keep watch. One day of healing toward every Wound. Rations roll next.`;
+  }
+  persist(); renderPaperView();
+  queueFx(() => show(title, sub, dice));
+  if (kind === 'wild') queueFx(() => gainDread(1, 'Long rest in the Dark: +1 Dread.'));
+  if (kind === 'hearth' || kind === 'wild') rollRations();
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.rest) takeRest(t.dataset.rest);
+  else if (t.id === 'mMark') { nextMilestone(); rollMark(); }
+  else if (t.id === 'mGift') { nextMilestone(); rollSinGift(); }
+  else if (t.id === 'mKeep') { nextMilestone(); toast('Choose it with the Keeper, then write it under Marks.'); }
+});
+
+
+
+/* whole-page colour themes, like chat themes (kept per device) */
+const THEMES = [['candle', 'Candlelight', '#0e0c10', '#c42a40'], ['bloodmoon', 'Blood Moon', '#130709', '#e0303f'], ['moss', 'Grave Moss', '#0b0f0c', '#86ad5e'], ['longdark', 'The Long Dark', '#0a0d12', '#6fa8d6'], ['bruise', 'Bruise', '#0e0a12', '#ad6ddb'], ['gold', 'Kind Ones’ Gold', '#0f0c07', '#d9a441'], ['ash', 'Ash', '#111111', '#bdb6ab'], ['parchment', 'Parchment', '#ebe2cf', '#9a2232']];
+let theme = 'candle';
+function paintThemePickers() {
+  document.querySelectorAll('[data-thpick]').forEach(host => {
+    host.innerHTML = THEMES.map(([k, nm, a2, b2]) => `<button data-theme-pick="${k}" title="${nm}" aria-pressed="${k === theme}"><i style="--a:${a2};--b:${b2}" aria-hidden="true"></i>${nm}</button>`).join('');
+  });
+}
+function setTheme(id) {
+  theme = THEMES.some(t => t[0] === id) ? id : 'candle';
+  if (theme === 'candle') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem('veyl-theme', theme); } catch (e) {}
+  paintThemePickers();
+}
+document.addEventListener('click', e => { const t = e.target.closest('button[data-theme-pick]'); if (t) { setTheme(t.dataset.themePick); toast(t.title + ' theme'); } });
+setTheme((() => { try { return localStorage.getItem('veyl-theme') || 'candle'; } catch (e) { return 'candle'; } })());
+
+/* landing cover: the Thirteen Sins and their questions (Part 8, APPROVED), in the Sin table's order, all the same size */
+const SIN_ORDER = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, null];
+let sinAt = 0, sinTimer = null, sinHeld = false;
+function paintSins() {
+  const ul = $('sinList'); if (!ul || !ul.children || !R.sins) return;
+  const list = SIN_ORDER.map(r => R.sins.find(x => x.roll === r)).filter(Boolean);
+  if (ul.children.length !== list.length) ul.innerHTML = list.map((x, i) => `<li><button data-cover="${i}">${sig(x.name)}${esc(x.name)}</button></li>`).join('');
+  ul.querySelectorAll('button[data-cover]').forEach(btn => btn.setAttribute('aria-pressed', String(+btn.dataset.cover === sinAt)));
+  const x = list[sinAt]; $('sinQ').innerHTML = x ? esc(x.questions) : '';
+}
+function sinTick() { if (sinHeld || document.hidden || $('homeView').hidden) return; sinAt = (sinAt + 1) % SIN_ORDER.length; paintSins(); }
+document.addEventListener('click', e => { const b = e.target.closest('button[data-cover]'); if (b) { sinAt = +b.dataset.cover; sinHeld = true; paintSins(); } });
+document.addEventListener('mouseover', e => { const b = e.target.closest('button[data-cover]'); if (b && +b.dataset.cover !== sinAt) { sinAt = +b.dataset.cover; paintSins(); } });
+paintSins();
+if (!reduce()) sinTimer = setInterval(sinTick, 5000);
+
+/* The entrance: a light drifts through the dark over the thirteen symbols and follows a finger or pointer.
+   Every line is APPROVED text (Bible 1.3, 1.4, 22.5). Places are [x, y, x on a phone, y on a phone, tilt]. */
+const ENTER_LINES = ['Forty years ago the sun split open.', 'Never answer a knock after the third bell.', 'Never say your full name outdoors.', 'Never eat food you didn’t see cooked.', 'The dark always gets paid.'];
+const ENTER_AT = [[9,17,13,8,-6],[26,12,38,10,4],[44,9,63,7,-3],[62,13,88,10,6],[79,10,25,21,-5],[92,29,51,22,3],[82,48,77,20,-4],[93,68,21,80,5],[77,84,50,79,-6],[58,91,79,81,4],[37,90,12,92,-3],[19,79,42,93,6],[7,54,74,92,-5]];
+let entLast = 0, entPoint = null, entPos = [50, 30], entLine = 0, entRun = false;
+$('enterSigs').innerHTML = SIN_ORDER.map(r => R.sins.find(x => x.roll === r)).filter(Boolean).map((x, i) => { const p = ENTER_AT[i]; return `<li style="--px:${p[0]}%;--py:${p[1]}%;--qx:${p[2]}%;--qy:${p[3]}%;--a:${p[4]}deg">${sig(x.name)}</li>`; }).join('');
+function startEntrance() {
+  $('enterView').classList.remove('leave'); $('enterView').classList.remove('out');
+  if (entRun || reduce() || !window.requestAnimationFrame) return;
+  entRun = true; requestAnimationFrame(entFrame);
+}
+function entFrame(t) {
+  const box = $('enterView'); if (box.hidden) { entRun = false; return; }
+  const w = box.clientWidth, h = box.clientHeight, a = t / 4200, held = entPoint && t - entPoint[2] < 3500;
+  const to = held ? entPoint : [w * (.5 + .4 * Math.cos(a)), h * (.5 + .4 * Math.sin(a * 1.03))], k = Math.min(1, (t - entLast) / 1000 * (held ? 7 : 1.8)); entLast = t;
+  entPos = [entPos[0] + (to[0] - entPos[0]) * k, entPos[1] + (to[1] - entPos[1]) * k];
+  const flick = 1 + .035 * Math.sin(t / 190) + .025 * Math.sin(t / 83);
+  box.style.setProperty('--x', entPos[0].toFixed(1) + 'px'); box.style.setProperty('--y', entPos[1].toFixed(1) + 'px');
+  box.style.setProperty('--r', (Math.min(340, w * (w <= 600 ? .52 : .46)) * flick).toFixed(1) + 'px');
+  box.style.setProperty('--lx', ((entPos[0] / w - .5) * 14).toFixed(1) + 'px'); // the seam leans toward the light
+  if (!box.classList.contains('leave')) box.classList.toggle('out', t % 13000 > 12000);
+  requestAnimationFrame(entFrame);
+}
+$('enterView').addEventListener('pointermove', e => { const b = $('enterView').getBoundingClientRect(); entPoint = [e.clientX - b.left, e.clientY - b.top, performance.now()]; });
+$('enterView').addEventListener('pointerdown', e => { const b = $('enterView').getBoundingClientRect(); entPoint = [e.clientX - b.left, e.clientY - b.top, performance.now()]; });
+setInterval(() => { if ($('enterView').hidden || document.hidden) return; const el = $('enterLine'); el.classList.add('gone');
+  setTimeout(() => { entLine = (entLine + 1) % ENTER_LINES.length; el.textContent = ENTER_LINES[entLine]; el.classList.remove('gone'); }, reduce() ? 0 : 950); }, 5600);
+$('enterGo').addEventListener('click', e => {
+  if (reduce() || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); const box = $('enterView'); if (box.classList.contains('leave')) return;
+  box.classList.remove('out'); box.classList.add('leave');
+  setTimeout(() => { if (box.hidden) return; $('homeView').classList.add('arrive'); location.hash = 'home'; }, 1300);
+});
+$('homeClasses').innerHTML = R.classes.map(c => `<li><a href="#class/${c.id}">${sig(c.sin)}<span><b>${esc(c.name)}</b><span>${esc(c.sin)}</span></span></a></li>`).join('');
+$('homeRaces').innerHTML = R.races.map(r => `<li><a class="btn" href="#race/${r.id}">${esc(r.name)}</a></li>`).join('');
+
+/* Rites in the builder (Part 14.1, 14.2): casters know every Rite of every Circle they have unlocked */
+function classRitesDL() {
+  const t = myTradition(); if (!t) return '';
+  const c1 = t.rites.filter(x => x.circle === 1);
+  return `<dt>Rites: ${esc(t.name)}</dt><dd>Cast with ${esc(t.attr)}. Toll: ${esc(t.toll)}. There are no spell slots: you know every Rite of every Circle you have unlocked (Circle 1 at level 1, then ${R.riteCircles.slice(1).map(k => k.level).join(', ')}).</dd>
+  <dd><b>Circle 1 · DR ${R.riteCircles[0].dr}</b><ul>${c1.map(x => `<li><b>${esc(x.name)}.</b> ${esc(x.effect)}</li>`).join('')}</ul></dd>`;
+}
+
+/* ---------- reading pages: races, subraces, classes, Rider's Paths (all text from rules.js, i.e. APPROVED Bible text) ---------- */
+const slug = s => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const RIDERS = ['Ruin', 'Plague', 'Hallow', 'Oblivion'];
+const sideNav = (title, items) => `<nav class="lside" aria-label="${title}"><b>${title}</b>${items.join('')}</nav>`;
+const sideLink = (h, t, on, icon, sub2) => `<a href="#${h}" class="${sub2 ? 'sub' : ''}" ${on ? 'aria-current="page"' : ''}>${icon || ''}${esc(t)}</a>`;
+const crumbs = list => `<p class="lcrumb">${list.map(([h, t], i) => i < list.length - 1 ? `<a href="#${h}">${esc(t)}</a>` : `<span>${esc(t)}</span>`).join(' / ')}</p>`;
+const pathsOf = c => c.riderPaths.map(p => ({...p, cls: c, id: slug(p.name)}));
+function loreRaces() {
+  return `${crumbs([['home', 'Home'], ['races', 'Races']])}<h1>Races</h1><p class="lede">Every race is the child of one of the Seven. Its Gift and its Curse come from the same god. Each race has four subraces.</p>
+  <div class="lcards">${R.races.map(r => `<a class="lcard" href="#race/${r.id}"><b>${esc(r.name)}</b><span>${esc(r.desc)}</span><small>Child of ${esc(r.of)} · ${r.subraces.map(s => esc(s.name)).join(', ')}</small></a>`).join('')}</div>`;
+}
+function loreRace(r) {
+  return `${crumbs([['home', 'Home'], ['races', 'Races'], ['race/' + r.id, r.name]])}<h1>${esc(r.name)}</h1><p class="lede">${esc(r.desc[0].toUpperCase() + r.desc.slice(1))}.</p>
+  <dl class="lfacts"><div><dt>Child of</dt><dd>${esc(r.of)}</dd></div><div><dt>Attribute +1</dt><dd>${esc(r.plusText)}</dd></div></dl>
+  <section class="lbox"><h2>Gift: ${esc(r.gift.name)}</h2><p>${esc(r.gift.text[0].toUpperCase() + r.gift.text.slice(1))}</p></section>
+  <section class="lbox curse"><h2>Curse: ${esc(r.curse.name)}</h2><p>${esc(r.curse.text[0].toUpperCase() + r.curse.text.slice(1))}</p></section>
+  <h2>Subraces</h2>${r.subraceIntro ? `<p>${esc(r.subraceIntro)}</p>` : ''}
+  <div class="lcards">${r.subraces.map(s => `<a class="lcard" href="#subrace/${r.id}/${slug(s.name)}"><b>${esc(s.name)}</b><span>${esc(s.who)}</span></a>`).join('')}</div>`;
+}
+function loreSubrace(r, s) {
+  const i = r.subraces.indexOf(s), prev = r.subraces[(i + 3) % 4], next = r.subraces[(i + 1) % 4];
+  return `${crumbs([['home', 'Home'], ['races', 'Races'], ['race/' + r.id, r.name], ['', s.name]])}<h1>${esc(s.name)}</h1><p class="lkick">A subrace of the ${esc(r.name)}, children of ${esc(r.of)}</p>
+  <p class="lede">${esc(s.who)}</p>
+  <section class="lbox"><h2>Boon</h2><p>${esc(s.boon)}</p></section>
+  <section class="lbox"><h2>Quirk</h2><p>${esc(s.quirk)}</p></section>
+  <section class="lbox dim"><h2>Every ${esc(r.name)} also has</h2><p><b>${esc(r.gift.name)}.</b> ${esc(r.gift.text)}</p><p><b>${esc(r.curse.name)}.</b> ${esc(r.curse.text)}</p></section>
+  <p class="lpn"><a href="#subrace/${r.id}/${slug(prev.name)}">← ${esc(prev.name)}</a><a href="#subrace/${r.id}/${slug(next.name)}">${esc(next.name)} →</a></p>`;
+}
+function loreClasses() {
+  return `${crumbs([['home', 'Home'], ['classes', 'Classes']])}<h1>Classes</h1><p class="lede">Thirteen classes, one circling each Sin. At level 4, one of the Four Riders marks you and you take a Rider’s Path.</p>
+  <div class="lcards">${R.classes.map(c => `<a class="lcard ico" href="#class/${c.id}">${sig(c.sin)}<b>${esc(c.name)}</b><span>${esc(c.epigraph)}</span><small>${esc(c.sin)} · ${esc(c.keyAttrs.join(', '))}${c.casts ? ' · casts Rites' : ''}</small></a>`).join('')}</div>`;
+}
+function loreClass(c) {
+  const t = R.traditions.find(x => x.cls === c.name);
+  return `${crumbs([['home', 'Home'], ['classes', 'Classes'], ['class/' + c.id, c.name]])}<div class="lhead"><div><h1>The ${esc(c.name)}</h1><p class="lkick">Sin: ${esc(c.sin)}${c.casts ? ` · Casts ${esc(c.casts)}` : ''}</p></div>${sig(c.sin)}</div>
+  <p class="lepi">${esc(c.epigraph)}</p><p class="lede">${esc(c.who)}</p>
+  <dl class="lfacts"><div><dt>Key attributes</dt><dd>${esc(c.keyAttrs.join(', '))}</dd></div><div><dt>Grit</dt><dd>${c.gritBase} + Viscera, then +${c.gritPerLevel} per level</dd></div><div><dt>Wound slots</dt><dd>${c.woundSlots}</dd></div><div><dt>Armor</dt><dd>${esc(c.armorNote)}</dd></div><div class="wide"><dt>Trained with</dt><dd>${esc(c.trained)}</dd></div><div class="wide"><dt>Kit</dt><dd>${esc(c.kit)}</dd></div></dl>
+  <section class="lbox"><h2>Levels</h2><div class="scroll"><table class="ltab"><thead><tr><th>Level</th><th>Mastery</th><th>What you gain</th></tr></thead><tbody>${R.levels.map(l => { const sg = c.signatures.find(x => x.level === l.level), gain = c.casts ? l.gain : l.gain.replace(/,? ?Circle \d Rites/, ''); return `<tr><td class="n">${l.level}</td><td>+${l.mastery}</td><td>${esc(gain)}${sg ? `: <b>${esc(sg.name)}</b>` : ''}</td></tr>`; }).join('')}</tbody></table></div></section>
+  <section class="lbox"><h2>Core Feature: ${esc(c.coreTitle)}</h2>${c.features.map(f => `<p><b>${esc(f.name)}.</b> ${esc(f.text)}</p>${f.list ? '<ul>' + f.list.map(l => `<li>${esc(l)}</li>`).join('') + '</ul>' : ''}`).join('')}</section>
+  <section class="lbox curse"><h2>Temptation: ${esc(c.temptation.name)}</h2><p>${esc(c.temptation.text)}</p></section>
+  ${t ? `<section class="lbox"><h2>Rites: ${esc(t.name)}</h2><p>Cast with ${esc(t.attr)}. Toll: ${esc(t.toll)}. You know every Rite of every Circle you have unlocked.</p>${R.riteCircles.map(k => `<h3>Circle ${k.circle} · level ${k.level} · DR ${k.dr}</h3><ul>${t.rites.filter(x => x.circle === k.circle).map(x => `<li><b>${esc(x.name)}.</b> ${esc(x.effect)}</li>`).join('')}</ul>`).join('')}</section>` : ''}
+  <section class="lbox"><h2>Signatures</h2>${c.signatures.map(sg => `<p><b>Level ${sg.level}: ${esc(sg.name)}.</b> ${esc(sg.text)}</p>`).join('')}</section>
+  <section class="lbox"><h2>Talents</h2><table class="ltab tal"><thead><tr><th>Talent</th><th>Rank</th><th>What it does</th></tr></thead><tbody>${c.talents.map(x => `<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.rank)}</td><td>${esc(x.text)}</td></tr>`).join('')}</tbody></table></section>
+  <h2>Rider’s Paths</h2><div class="lcards">${pathsOf(c).map(p => `<a class="lcard" href="#path/${c.id}/${p.id}"><b>${esc(p.name)}</b><span>${esc(p.flavor)}</span><small>Marked by ${esc(p.rider)}</small></a>`).join('')}</div>`;
+}
+function lorePaths() {
+  return `${crumbs([['home', 'Home'], ['paths', 'Rider’s Paths']])}<h1>Rider’s Paths</h1><p class="lede">At level 4, one of the Four Riders marks you and you take a Rider’s Path. Each class has one Path for each Rider, with features at levels 4, 9 and 13.</p>
+  ${R.classes.map(c => `<section class="lpath"><h2>${sig(c.sin)}<a href="#class/${c.id}">The ${esc(c.name)}</a></h2><div class="lcards four">${pathsOf(c).map(p => `<a class="lcard" href="#path/${c.id}/${p.id}"><b>${esc(p.name)}</b><small>Marked by ${esc(p.rider)}</small></a>`).join('')}</div></section>`).join('')}`;
+}
+function lorePath(c, p) {
+  return `${crumbs([['home', 'Home'], ['classes', 'Classes'], ['class/' + c.id, c.name], ['', p.name]])}<div class="lhead"><div><h1>${esc(p.name)}</h1><p class="lkick">A ${esc(c.name)} Path, marked by ${esc(p.rider)}</p></div>${sig(c.sin)}</div>
+  <p class="lepi">${esc(p.flavor)}</p>
+  ${p.features.map(f => `<section class="lbox"><h2>Level ${f.level}: ${esc(f.name)}</h2><p>${esc(f.text[0].toUpperCase() + f.text.slice(1))}</p></section>`).join('')}
+  <h2>Other ${esc(c.name)} Paths</h2><div class="lcards four">${pathsOf(c).filter(x => x.id !== p.id).map(x => `<a class="lcard" href="#path/${c.id}/${x.id}"><b>${esc(x.name)}</b><small>Marked by ${esc(x.rider)}</small></a>`).join('')}</div>`;
+}
+function renderLore(h) {
+  const [kind, a, b] = h.split('/'); let body = '', cur = kind;
+  if (kind === 'races') body = loreRaces();
+  else if (kind === 'race') { const r = R.races.find(x => x.id === a); body = r ? loreRace(r) : ''; cur = 'races'; }
+  else if (kind === 'subrace') { const r = R.races.find(x => x.id === a), s = r && r.subraces.find(x => slug(x.name) === b); body = s ? loreSubrace(r, s) : ''; cur = 'races'; }
+  else if (kind === 'classes') body = loreClasses();
+  else if (kind === 'class') { const c = R.classes.find(x => x.id === a); body = c ? loreClass(c) : ''; cur = 'classes'; }
+  else if (kind === 'paths') body = lorePaths();
+  else if (kind === 'path') { const c = R.classes.find(x => x.id === a), p = c && pathsOf(c).find(x => x.id === b); body = p ? lorePath(c, p) : ''; cur = 'paths'; }
+  if (!body) body = `<h1>Not found</h1><p>That page does not exist. <a href="#races">Races</a> · <a href="#classes">Classes</a></p>`;
+  let side = '';
+  if (cur === 'races' && a) side = sideNav('Races', R.races.flatMap(r => [sideLink('race/' + r.id, r.name, kind === 'race' && r.id === a)].concat(r.id === a ? r.subraces.map(x => sideLink(`subrace/${r.id}/${slug(x.name)}`, x.name, slug(x.name) === b, '', true)) : [])));
+  else if (a) side = sideNav('Classes', R.classes.flatMap(c => [sideLink('class/' + c.id, c.name, kind === 'class' && c.id === a, sig(c.sin))].concat(c.id === a ? pathsOf(c).map(p => sideLink(`path/${c.id}/${p.id}`, p.name, p.id === b, '', true)) : [])));
+  $('loreView').innerHTML = side ? `<div class="lgrid">${side}<article>${body}</article></div>` : `<article>${body}</article>`;
+}
+const LORE_KINDS = ['races', 'race', 'subrace', 'classes', 'class', 'paths', 'path'];
+store.chars.forEach(normalize);
+render();
+{ const h = location.hash.slice(1); setView(h === 'world' || h === 'why' ? 'home' : h); }
+}
+</script>
+</body>
+</html>
