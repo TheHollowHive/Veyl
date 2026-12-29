@@ -2111,7 +2111,7 @@ setTheme((() => { try { return localStorage.getItem('veyl-theme') || 'candle'; }
 
 /* landing cover: the Thirteen Sins and their questions (Part 8, APPROVED), in the Sin table's order, all the same size */
 // plates that an earlier version of the app kept for offline use are removed from this device
-if ('caches' in window) caches.open('veyl-art').then(c => c.keys().then(l => l.forEach(q => { if (/img\/art\/horror-/.test(q.url)) c.delete(q); }))).catch(() => {});
+if ('caches' in window) caches.open('veyl-art').then(c => c.keys().then(l => l.forEach(q => { if (/img\/art\/(scene-)?horrors?\b/.test(q.url)) c.delete(q); }))).catch(() => {});
 const SIN_ORDER = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, null];
 let sinAt = Math.floor(Math.random() * 13), sinTimer = null, sinHeld = false;
 function paintSins() {

@@ -1,6 +1,6 @@
 /* VEYL offline copy. Written by build_app.py: do not edit the built file.
    Every file is checked against its fingerprint, so the app never mixes two versions. */
-const VERSION = 'a337af05be14';
+const VERSION = 'bdf650096e8c';
 const FILES = {
  "app-shell.js": "sha256-U2CKFFon9EPLB0P+G5J9vC2Iv/r8/ZYiN5PSdRTKOHw=",
  "fonts/VEYL-Rend-Shredded.woff2": "sha256-2RiElLK5dz5YW1lXFxOmoyAxwhpmKVp82HwucfpDbHI=",
@@ -20,7 +20,6 @@ const FILES = {
  "fonts/web-deeb9855fca1.woff2": "sha256-x2AIvCpw7Rvf0Az1Y55qcWO38aCV5QqslNjI3NXqszc=",
  "fonts/web-e83dcd9ff66b.woff2": "sha256-jyifM4qVXTqdUc1ZoKmelmJ/5U08VIWfTu6sufJLgLw=",
  "fonts/web1.css": "sha256-SD5OTHv1WiXRnoGGOiwlR9793ARTgDMS3/S2zqmABmA=",
- "fonts/web2.css": "sha256-SD5OTHv1WiXRnoGGOiwlR9793ARTgDMS3/S2zqmABmA=",
  "icons/apple-touch-icon.png": "sha256-1oFgJAduxTsbAzNhtKYLtUmEGFqLuvko20DxlvoQM3A=",
  "icons/icon-192.png": "sha256-CsdwDyYydU6oOHMOPfQlSbAPPiYbrmwFYt7UNedQslE=",
  "icons/icon-512.png": "sha256-v5J1pnApfVTOQ35gN9efnAwzP/cjrcxx1DMEXKefcBc=",
@@ -38,8 +37,8 @@ const FILES = {
  "img/sigils/sloth.webp": "sha256-1n3po6YUiQBR0B83XcG3PWMEmXSXIGEamiK3RP5oqdA=",
  "img/sigils/violence.webp": "sha256-yY26okfqoO1fIz7jS7TnP5l/6Tr8rzQZo+uoY1hT+Sk=",
  "img/sigils/wrath.webp": "sha256-Lhi4HmNPxD6JWXzDsEzhOjK1KjRBKmzhCZz1UMWShNs=",
- "index.html": "sha256-tlpg3plUPGsvtiQDmX7YJc4l5NMWrJUCd55MD2LIMnE=",
- "keeper.html": "sha256-fbzRFbLiAlO5QBwuuE8/x8Ipi/9J7l2nNzYbou/H4nQ=",
+ "index.html": "sha256-gaC4Jxs1mJJ+sHmsudCKUtjhH1Klzei9ta8D4akNxcI=",
+ "keeper.html": "sha256-U1H6qoZAVohavOMGgshWRvJcjWlDtHI9qo1s+/b5vQw=",
  "manifest.webmanifest": "sha256-ZG+YG21hB0Hsp6YmrlQ7sZHo6/J4RGd0EOO9ilc8LCE=",
  "pages.js": "sha256-1eG7ZOvS8r383zanjkly+8jPZX2E4C1Xiv9CD3CMhPY=",
  "rules.js": "sha256-Yybk8dsC4Fj5dR67igcYJwKt88cljgxnmY1oRBM3gaM=",
