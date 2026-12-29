@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VEYL Keeper’s Table</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e0c10">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="VEYL">
+
+<meta name="description" content="A free campaign table for the VEYL Keeper: the party, fights, Doom Clocks, people, sessions and rules in one place.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="VEYL">
+<meta property="og:title" content="VEYL Keeper’s Table"><meta property="og:description" content="The party, fights, Doom Clocks, people, sessions and rules in one place.">
+<meta property="og:image" content="https://thehollowhive.github.io/Veyl/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="The Keeper's side of the VEYL dark fantasy horror tabletop game, used at the table on a phone, tablet or computer. Track the party's Grit, Wounds, Dread and Corruption, run fights round by round, draw Doom Clocks and chases, look up rules, and keep session notes. Dark, candlelit look in the game's own lettering.">
+<script src="app-shell.js"></script>
+<link rel="stylesheet" href="fonts/web2.css">
+<style>
+@font-face{font-family:"VEYL Rend Shredded";src:url("fonts/VEYL-Rend-Shredded.woff2") format("woff2");font-display:swap}
+/* Fonts, colours, buttons and header follow index.html. */
+:root{--f-mark:"VEYL Rend Shredded","Kristi","Cormorant Garamond",Georgia,serif;--f-title:"Cormorant Garamond",Georgia,serif;--f-ui:"Alegreya Sans","Segoe UI",system-ui,sans-serif;--f-read:"EB Garamond",Georgia,serif}
+:root{color-scheme:dark;--bg:#0c0a0d;--panel:#141116;--panel2:#1b171d;--edge:#37303a;--ink:#e6decd;--mute:#a79d90;--blood:#b8304a;--blood2:#871b30;--lamp:#c9b27c;--gold:#9b8657;--ink-l:var(--ink);--on-acc:#f4eee2;--rad:3px}
+:root{--line:color-mix(in srgb,var(--edge) 60%,var(--bg));--deep:color-mix(in srgb,var(--bg) 75%,#000);--bg2:color-mix(in srgb,var(--blood) 12%,var(--bg));--tint:color-mix(in srgb,var(--blood) 14%,var(--panel));--tint2:color-mix(in srgb,var(--blood) 26%,var(--panel));--ink2:color-mix(in srgb,var(--ink) 85%,var(--mute));--hot:color-mix(in srgb,var(--blood) 45%,var(--ink));--ok:var(--ink2);--goldl:color-mix(in srgb,var(--gold) 55%,var(--bg))}
+:root[data-theme="bloodmoon"]{--bg:#130709;--panel:#1e0c10;--panel2:#2a1117;--edge:#4c1d26;--ink:#f3e1e1;--mute:#bb9392;--blood:#e0303f;--blood2:#8a1420;--lamp:#f0a77a;--ink-l:#ff8a8f}
+:root[data-theme="moss"]{--bg:#0b0f0c;--panel:#131a15;--panel2:#1a241c;--edge:#304033;--ink:#e3ead8;--mute:#9aa892;--blood:#86ad5e;--blood2:#3f5c2b;--lamp:#d4bd6e;--ink-l:#b9d39a}
+:root[data-theme="longdark"]{--bg:#0a0d12;--panel:#111722;--panel2:#18202d;--edge:#2c3a4e;--ink:#e2ebf3;--mute:#93a3b5;--blood:#6fa8d6;--blood2:#2a4d70;--lamp:#d8e6ee;--ink-l:#b5d3e3}
+:root[data-theme="bruise"]{--bg:#0e0a12;--panel:#17101e;--panel2:#201628;--edge:#3d2b4c;--ink:#efe4f5;--mute:#a998b7;--blood:#ad6ddb;--blood2:#5b2f80;--lamp:#efb7c4;--ink-l:#d2b4ec}
+:root[data-theme="gold"]{--bg:#0f0c07;--panel:#1a150c;--panel2:#241d10;--edge:#4a3b1f;--ink:#f3e9d0;--mute:#b5a47f;--blood:#d9a441;--blood2:#7a5a1c;--lamp:#9fc1a0;--ink-l:#e8c47a;--on-acc:#fff8e8}
+:root[data-theme="ash"]{--bg:#111111;--panel:#191919;--panel2:#222222;--edge:#3b3b3b;--ink:#e9e7e4;--mute:#a19d98;--blood:#bdb6ab;--blood2:#4a4744;--lamp:#d0ccc4;--ink-l:#f2f0ec}
+:root[data-theme="parchment"]{color-scheme:light;--bg:#ebe2cf;--panel:#f5eee0;--panel2:#e5d9c2;--edge:#bfae90;--ink:#2a1f1a;--mute:#5f5246;--blood:#9a2232;--blood2:#9a2232;--lamp:#6b5120;--gold:#8a7340;--ink-l:#5a1420;--deep:#e2d6bf;--on-acc:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f-ui);font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3{font-family:var(--f-title);font-weight:700;line-height:1.1;margin:0;color:var(--ink-l)}
+h1{font-family:var(--f-mark);font-weight:400;font-size:clamp(34px,4.4vw,48px)}
+h2{font-size:31px}
+h3{font-size:23px;overflow-wrap:anywhere}
+a{color:var(--lamp);text-underline-offset:3px}
+p{margin:0 0 10px}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
+input,select,textarea{min-height:44px;width:100%;background:var(--deep);border:1px solid var(--edge);border-radius:var(--rad);padding:8px 12px}
+input[type=checkbox]{min-height:0;width:20px;height:20px;accent-color:var(--blood)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border:1px solid var(--edge);background:var(--panel2);color:var(--ink);border-radius:var(--rad);font-family:var(--f-ui);font-weight:700;font-size:16px;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn:hover{border-color:var(--mute);background:color-mix(in srgb,var(--ink) 7%,var(--panel2))}
+.btn.pri{background:var(--blood2);border-color:var(--blood);color:var(--on-acc)}
+.btn.pri:hover{background:color-mix(in srgb,var(--blood2) 80%,var(--blood))}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.site{position:relative;z-index:12;background:var(--deep);border-bottom:1px solid var(--edge)}
+.sitein{max-width:1240px;margin:0 auto;min-height:64px;padding:0 clamp(16px,3vw,32px);display:flex;align-items:center;gap:28px}
+.brand{font-family:var(--f-mark);font-size:42px;line-height:1;color:var(--ink-l);text-decoration:none;padding-top:4px}
+.links{display:flex;align-self:stretch;gap:2px;margin-right:auto}
+.ng{position:relative;display:flex}
+.ng>button{display:flex;align-items:center;gap:9px;padding:3px 14px 0;background:none;border:0;border-bottom:3px solid transparent;color:var(--ink2);font-weight:700;font-size:17px;white-space:nowrap}
+.ng>button::after{content:"";width:7px;height:7px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:translateY(-2px) rotate(45deg)}
+.ng>button:hover,.ng.open>button{color:var(--ink)}
+.ng.cur>button{color:var(--ink);border-bottom-color:var(--blood)}
+.nd{display:none;position:absolute;left:0;top:100%;min-width:230px;background:var(--panel);border:1px solid var(--edge);border-top-color:var(--gold);border-radius:0 0 var(--rad) var(--rad);padding:8px;box-shadow:0 18px 50px #000a;z-index:14}
+.nd b{display:none}
+.ng.open .nd{display:block}
+.skip{position:absolute;left:-999px;top:0;z-index:40;background:var(--ink);color:var(--bg);padding:12px 18px;font-weight:700}.skip:focus{left:8px;top:8px}
+.sq{padding:8px 12px!important}
+.links a{display:flex;align-items:center;min-height:44px;padding:4px 12px;border-radius:var(--rad);color:var(--ink2);text-decoration:none;font-weight:500;font-size:17px;white-space:nowrap}
+.links a:hover{background:var(--panel2);color:var(--ink)}
+.links a[aria-current="page"]{background:var(--tint);color:var(--ink);font-weight:700}
+.hact{display:flex;align-items:center;gap:8px}
+.menub{display:none!important}
+.thwrap{position:relative}
+.thdot{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--bg) 50%,var(--blood) 50%);border:1px solid var(--mute)}
+.thpop{position:absolute;right:0;top:calc(100% + 8px);width:232px;background:var(--panel);border:1px solid var(--edge);border-radius:var(--rad);padding:6px;box-shadow:0 18px 50px #000a;z-index:14}
+.thpop button{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:6px 10px;border:0;border-radius:var(--rad);background:none;text-align:left}
+.thpop button:hover{background:var(--panel2)}
+.thpop i{width:22px;height:22px;border-radius:50%;border:1px solid var(--mute);background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%)}
+.thpop button[aria-pressed="true"]{font-weight:700}
+.thpop button[aria-pressed="true"]::after{content:"✓";margin-left:auto}
+@media(max-width:980px){
+.sitein{gap:12px}.brand{margin-right:auto}
+.menub{display:inline-flex!important}
+.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--deep);border-bottom:1px solid var(--gold);padding:18px clamp(12px,3vw,28px) 22px;box-shadow:0 24px 40px #0008;max-height:calc(100vh - 64px);overflow-y:auto}
+.links.open{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 20px}
+.ng{display:block}.ng>button{display:none}
+.nd,.ng.open .nd{display:block;position:static;min-width:0;border:0;background:none;box-shadow:none;padding:0}
+.nd b{display:block;padding:0 12px 6px;font-family:var(--f-title);font-size:21px;color:var(--lamp)}
+}
+@media(max-width:560px){.links.open{grid-template-columns:repeat(2,minmax(0,1fr))}.links a{padding:4px 10px;white-space:normal;line-height:1.15}.nd b{padding-inline:10px}}
+.top,main{max-width:1240px;margin:auto;padding-inline:clamp(16px,3vw,32px)}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:clamp(18px,3vw,30px) 18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row select{width:auto;max-width:220px}
+.ktabs{position:sticky;top:0;z-index:5;background:var(--deep);border-block:1px solid var(--edge)}
+.ktabs div{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(6,auto)}
+.ktabs button{min-height:52px;border:0;border-bottom:3px solid transparent;background:none;cursor:pointer;color:var(--mute);padding:4px 2px;font-weight:700;font-size:16.5px}
+.ktabs button:hover{color:var(--ink)}
+.ktabs button[aria-current=page]{color:var(--ink);border-color:var(--blood)}
+main{padding-block:20px 90px}
+.head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:var(--rad);padding:16px 18px}
+.card.hurt{border-color:var(--blood)}
+.ch{display:flex;justify-content:space-between;gap:10px;align-items:start;margin-bottom:8px}
+small,.mute{color:var(--mute);font-size:15px}
+.trk{display:grid;grid-template-columns:92px 44px minmax(0,1fr) 44px;gap:6px;align-items:center;margin:6px 0}
+.trk button{min-height:44px;padding:0;font-size:24px;line-height:1}
+.trk b{font:700 24px/1 var(--f-title);font-variant-numeric:lining-nums;text-align:center}
+.trk b span{color:var(--mute);font-size:17px}
+.warn{color:var(--hot);margin:6px 0 0;font-size:16px}
+.x{flex:none;white-space:nowrap;border:0;background:none;color:var(--mute);min-height:44px;min-width:44px;cursor:pointer;padding:0;text-decoration:underline;font-size:15px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;align-items:end;margin-bottom:16px}
+.form label,.fld{display:block;font-size:15px;color:var(--mute)}
+.form label input,.form label select,.fld textarea{margin-top:3px;color:var(--ink);font-size:17px}
+.chk{display:flex!important;gap:8px;align-items:center;min-height:44px}
+.chk input{margin:0!important;flex:none}
+.round{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;background:var(--panel2);border:1px solid var(--edge);border-radius:var(--rad);padding:14px;margin-bottom:14px}
+.round b{font:700 34px/1 var(--f-title);font-variant-numeric:lining-nums}
+.round p{margin:0;flex:1 1 240px}
+.facts{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 6px}
+.clock{text-align:center}
+.clock svg{width:min(170px,60%);display:block;margin:4px auto 10px;cursor:pointer}
+.clock path,.clock circle{stroke:var(--edge);stroke-width:1.5;fill:var(--bg)}
+.clock .on{fill:var(--blood)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair .clock svg{width:min(150px,92%)}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px;margin:10px 0}
+.outs .btn{white-space:normal;padding:8px 6px}
+.empty{border:1px dashed var(--edge);border-radius:var(--rad);padding:22px 16px;color:var(--mute);margin:0 0 14px}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 14px}dt{font-weight:600}dd{margin:0}
+ul{margin:0;padding-left:20px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:lining-nums tabular-nums}th,td{text-align:left;padding:5px 6px 5px 0;border-bottom:1px solid var(--edge);vertical-align:top}
+.toast{position:fixed;inset:calc(10px + env(safe-area-inset-top)) 12px auto;margin:auto;width:fit-content;box-shadow:0 4px 18px #0009;z-index:20;background:var(--ink);color:var(--bg);border-radius:var(--rad);padding:6px 8px 6px 16px;display:flex;gap:12px;align-items:center;min-height:52px}
+.toast[hidden]{display:none}.toast button{min-height:40px;border:0;background:none;font-weight:600;text-decoration:underline;cursor:pointer}
+#notes textarea{font:18px/1.6 var(--f-read);min-height:52vh;resize:vertical}
+.skip{position:absolute;left:-999px;top:0;z-index:40;background:var(--ink);color:var(--bg);padding:12px 18px;font-weight:700}.skip:focus{left:8px;top:8px}
+.top h1{line-height:1;font-family:var(--f-title);font-weight:700}
+@media(max-width:1080px){.thlabel{display:none}}
+@media(max-width:680px){.hact .cta{display:none}.hact .btn{padding:8px 13px}}.ksave{margin:4px 0 0;color:var(--mute);font-size:15px}.ksave.bad{color:var(--hot);font-weight:700}
+.savewarn{position:fixed;inset:auto 12px 16px;margin:auto;max-width:640px;z-index:20;background:var(--tint2);border:1px solid var(--blood);border-radius:var(--rad);padding:12px 16px}.savewarn p{margin:0}
+.empty{display:grid;gap:12px;justify-items:start;padding:26px 24px;color:var(--ink2);border-style:solid;border-color:var(--goldl);background:var(--panel)}.empty h2{font-size:23px}.empty h3{color:var(--ink-l)}.empty p{margin:0;max-width:62ch}.empty ol{margin:0;padding-left:22px}.empty li{margin:4px 0}
+.over{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}.over .card{margin-bottom:16px}.over .ch{align-items:center;margin-bottom:4px}
+.glance{width:100%;font-size:16px}.glance th{color:var(--mute);font-weight:500;font-size:15px}.glance td,.glance th{padding:9px 8px 9px 0}.glance td:not(:first-child),.glance th:not(:first-child){text-align:center}.glance td strong{font:700 20px/1 var(--f-title);font-variant-numeric:lining-nums}.glance tr:last-child td{border-bottom:0}.glance small{display:block}.glance .bad{color:var(--hot)}
+.cbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:9px 0;border-top:1px solid var(--line)}.cbar:first-of-type{border-top:0}.cbar i{grid-column:1/-1;height:6px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/var(--n) - 2px),var(--panel) calc(100%/var(--n) - 2px) calc(100%/var(--n))),linear-gradient(90deg,var(--blood) var(--p),var(--edge) var(--p))}
+.acts{display:flex;gap:14px;flex:none}
+@media(max-width:860px){.over{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.ktabs button{font-size:15px;padding-inline:0}.glance td,.glance th{padding-right:2px;font-size:15px}.acts{gap:8px}}
+.foot0{border-top:1px solid var(--edge);background:var(--deep)}
+.footin{max-width:1240px;margin:0 auto;padding:40px clamp(16px,3vw,32px) 44px;display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:28px 32px;font-size:16px}
+.fpub{display:flex;gap:18px;align-items:flex-start}.fpub .hhm{width:66px}.foot0 .fver{font-size:15px}
+.footin p{color:var(--mute);max-width:36ch;margin:8px 0 0}
+.footin b{display:block;margin-bottom:6px;font-family:var(--f-title);font-size:20px;color:var(--ink-l)}
+.footin a:not(.brand){display:flex;align-items:center;min-height:34px;color:var(--mute);text-decoration:none}
+.footin a:not(.brand):hover{color:var(--ink);text-decoration:underline}
+@media(max-width:900px){.footin{grid-template-columns:repeat(2,minmax(0,1fr))}.footin>:first-child{grid-column:1/-1}}
+.hhm{display:block;flex:none;width:92px;aspect-ratio:122/152;border-radius:var(--rad);background:#070608 url(img/art/hollow-hive.webp) center/cover}
+.ktabs div{grid-template-columns:repeat(7,auto)}
+@media(max-width:560px){.ktabs div{display:flex;overflow-x:auto;scrollbar-width:none}.ktabs button{flex:1 0 auto;padding-inline:6px!important;font-size:14.5px}}
+.sub{margin:30px 0 14px;font-size:27px}
+.prose{white-space:pre-wrap;margin:0;font-family:var(--f-read);font-size:18px;line-height:1.5;overflow-wrap:anywhere}
+.clip{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+main{min-height:46vh}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#view">Skip to the tools</a>
+<header class="site" id="siteHead"><div class="sitein">
+  <a class="brand" href="index.html#home" aria-label="VEYL home">VEYL</a>
+  <nav class="links" id="siteNav" aria-label="Site">
+    <div class="ng"><button type="button" data-ng aria-expanded="false" aria-controls="ng1">The game</button><div class="nd" id="ng1"><b>The game</b><a href="index.html#about" data-nav="about">About VEYL</a><a href="index.html#nethermourne" data-nav="nethermourne">Nethermourne</a><a href="index.html#play" data-nav="play">How to play</a><a href="index.html#books" data-nav="books">Core books</a></div></div>
+    <div class="ng"><button type="button" data-ng aria-expanded="false" aria-controls="ng2">Compendium</button><div class="nd" id="ng2"><b>Compendium</b><a href="index.html#compendium" data-nav="compendium">Search everything</a><a href="index.html#races" data-nav="races">Races</a><a href="index.html#classes" data-nav="classes">Classes</a><a href="index.html#paths" data-nav="paths">Rider’s Paths</a><a href="index.html#bestiary" data-nav="bestiary">The Bestiary</a><a href="index.html#rules" data-nav="rules">Rules reference</a></div></div>
+    <div class="ng cur"><button type="button" data-ng aria-expanded="false" aria-controls="ng3">Play tools</button><div class="nd" id="ng3"><b>Play tools</b><a href="index.html#build" data-nav="build">Character builder</a><a href="index.html#characters" data-nav="characters">My characters</a><a href="index.html#dice" data-nav="dice">Dice roller</a><a href="keeper.html" data-nav="keeper" aria-current="page">Keeper’s Table</a></div></div>
+  </nav>
+  <div class="hact">
+    <a class="btn ghost sq" href="index.html#compendium" aria-label="Search the compendium"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l5 5"/></svg></a>
+    <span id="appMenu"></span>
+    <div class="thwrap"><button class="btn ghost" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Color theme"><i class="thdot" aria-hidden="true"></i><span class="thlabel">Theme</span></button><div class="thpop" id="themePop" data-thpick role="group" aria-label="Color theme" hidden></div></div>
+    <a class="btn pri cta" href="index.html#characters">My characters</a>
+    <button class="btn ghost menub" id="menuBtn" aria-expanded="false" aria-controls="siteNav">Menu</button>
+  </div>
+</div></header>
+<div class="top"><div><h1>Keeper’s Table</h1><p class="ksave" id="ksave" role="status"></p></div><div class="row"><select id="camp" aria-label="Campaign"></select><button class="btn" id="campNew">New</button><button class="btn" id="campName">Rename</button></div></div>
+<nav class="ktabs" aria-label="Keeper tools"><div id="tabs"></div></nav>
+<main id="view" tabindex="-1"></main>
+<footer class="foot0" id="siteFoot"><div class="footin">
+  <div class="fpub"><span class="hhm" aria-hidden="true"></span><div><a class="brand" href="index.html#home" aria-label="VEYL home">VEYL</a><p>A Roleplaying Game of the Dying Light.<br>Made by The Hollow Hive.</p><p class="fver">Third Edition, in development. Characters are saved in this browser.</p></div></div>
+  <div><b>The game</b><a href="index.html#about">About VEYL</a><a href="index.html#nethermourne">Nethermourne</a><a href="index.html#play">How to play</a><a href="index.html#books">Core books</a><a href="index.html#enter">The entrance</a></div>
+  <div><b>Compendium</b><a href="index.html#races">Races</a><a href="index.html#classes">Classes</a><a href="index.html#paths">Rider’s Paths</a><a href="index.html#bestiary">The Bestiary</a><a href="index.html#rules">Rules reference</a></div>
+  <div><b>Play tools</b><a href="index.html#build">Character builder</a><a href="index.html#characters">My characters</a><a href="index.html#dice">Dice roller</a><a href="keeper.html">Keeper’s Table</a></div>
+  <div><b>Help</b><a href="index.html#faq">Questions</a><a href="index.html#safety">Content and safety</a><a href="index.html#privacy">Privacy</a><a href="index.html#updates">Site updates</a><a href="read/index.html">All pages, plain</a></div>
+</div></footer>
+<div class="savewarn" id="saveWarn" role="alert" hidden><p><b>Your last change is not saved.</b> This browser is out of room, or it blocks saving. Use App to back up now.</p></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="rules.js"></script>
+<script>
+{
+/* All numbers here are APPROVED rules: Keeper Reference (Bible 22.4), Fights 10.1 and 10.3, Clocks 9.10, Chases 10.5.
+   The Keeper never rolls (9.1), so this page has no dice. */
+const R = window.VEYL_RULES, KEY = 'veyl-keeper-v1', CHARS = 'veyl-builder-v1';
+const RANKS = [[9,6,0,1,'Unsettling'],[10,12,0,1,'Unsettling'],[11,18,1,1,'Horrifying'],[12,26,0,2,'Horrifying'],[12,34,0,2,'Horrifying'],[13,44,2,2,'Abyssal'],
+  [14,56,0,3,'Abyssal'],[15,70,3,3,'Abyssal'],[15,85,4,4,'Revelation'],[17,100,5,5,'Revelation'],[18,150,6,6,'Revelation'],[20,200,7,7,'Revelation']]; // Guard, Grit, d4s, d7s, Horror
+const KINDS = {one: ['Ordinary', 1], mob: ['Mob or swarm', 2], leg: ['Legendary', 3]};
+const TABS = {over: 'Overview', party: 'Party', fight: 'Fight', clocks: 'Clocks', people: 'People', notes: 'Sessions', rules: 'Rules'};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = (v, lo, hi, d = lo) => { v = Math.trunc(Number(v)); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+const id = () => 'k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+
+/* ---------- saved data ---------- */
+const newCamp = name => ({id: id(), name, party: [], foes: [], round: 0, clocks: [], chase: null, notes: '', saved: [], people: [], log: []});
+/* Everything read back is forced into shape, since a backup may be old or edited. */
+function tidy(c) {
+  const arr = a => (Array.isArray(a) ? a : []).filter(x => x && typeof x === 'object').slice(0, 200);
+  const o = {...newCamp('Campaign'), id: String(c.id || id()), name: String(c.name || 'Campaign').slice(0, 80), notes: String(c.notes || ''), round: num(c.round, 0, 99)};
+  o.party = arr(c.party).map(p => { const max = num(p.max, 1, 999, 8); return {id: String(p.id || id()), from: String(p.from || ''), name: String(p.name || 'Unnamed').slice(0, 80), sub: String(p.sub || '').slice(0, 80), rank: num(p.rank, 1, 12), max,
+    grit: num(p.grit, 0, max, max), armor: num(p.armor, 0, 9), slots: num(p.slots, 1, 9, 3), wounds: num(p.wounds, 0, 9), dread: num(p.dread, 0, 10), corruption: num(p.corruption, 0, 13), embers: num(p.embers, 0, 3)}; });
+  const foes = a => arr(a).map(f => { const max = num(f.max, 1, 9999, 6); return {id: String(f.id || id()), name: String(f.name || 'Foe').slice(0, 80), rank: num(f.rank, 1, 12), kind: KINDS[f.kind] ? f.kind : 'one', guard: num(f.guard, 1, 40, 9), max,
+    grit: num(f.grit, 0, max, max), d4: num(f.d4, 0, 20), d7: num(f.d7, 0, 20), strong: String(f.strong || ''), weak: String(f.weak || ''), sign: String(f.sign || '').slice(0, 300), shown: !!f.shown}; });
+  o.foes = foes(c.foes);
+  o.saved = arr(c.saved).map(s => ({id: String(s.id || id()), name: String(s.name || 'Fight').slice(0, 80), foes: foes(s.foes)})).filter(s => s.foes.length);
+  o.people = arr(c.people).map(p => ({id: String(p.id || id()), name: String(p.name || 'Unnamed').slice(0, 80), who: String(p.who || '').slice(0, 160), where: String(p.where || '').slice(0, 160), note: String(p.note || '').slice(0, 4000)}));
+  o.log = arr(c.log).map(s => ({id: String(s.id || id()), date: /^\d{4}-\d\d-\d\d$/.test(s.date) ? s.date : '', title: String(s.title || '').slice(0, 120), text: String(s.text || '').slice(0, 20000)}));
+  o.clocks = arr(c.clocks).map(k => { const size = num(k.size, 4, 12, 6); return {id: String(k.id || id()), name: String(k.name || 'Doom Clock').slice(0, 80), size, at: num(k.at, 0, size)}; });
+  if (c.chase && typeof c.chase === 'object') { const size = num(c.chase.size, 4, 8, 4), dsize = num(c.chase.dsize, 4, 10, 4); o.chase = {size, dsize, esc: num(c.chase.esc, 0, size), doom: num(c.chase.doom, 0, dsize), round: num(c.chase.round, 1, 99, 1), beat: num(c.chase.beat, 1, 40, 9), faster: !!c.chase.faster, hunt: !!c.chase.hunt}; }
+  return o;
+}
+let store = (() => { const s = read(KEY), camps = s && Array.isArray(s.camps) ? s.camps.filter(c => c && typeof c === 'object').map(tidy) : []; if (!camps.length) camps.push(newCamp('My campaign')); return {camps, current: s?.current, tab: TABS[s?.tab] ? s.tab : 'over'}; })();
+let c = store.camps.find(x => x.id === store.current) || store.camps[0], form = '', warned = false;
+function save() {
+  store.current = c.id;
+  const raw = JSON.stringify(store);
+  try { localStorage.setItem(KEY, raw); lastRaw = raw; warned = false; } catch (e) { warned = true; }
+  const n = new Date(), el = $('ksave'); $('saveWarn').hidden = !warned;
+  el.textContent = warned ? 'Not saved' : `Saved ${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')}`; el.className = 'ksave' + (warned ? ' bad' : '');
+}
+/* The table can be open twice in one browser. The tab you come back to takes on what the other one saved. */
+let lastRaw = (() => { try { return localStorage.getItem(KEY); } catch (e) { return null; } })();
+function takeOther() {
+  let raw = null; try { raw = localStorage.getItem(KEY); } catch (e) {} if (!raw || raw === lastRaw) return;
+  const s = read(KEY); if (!s || !Array.isArray(s.camps) || !s.camps.length) return;
+  lastRaw = raw; store.camps = s.camps.filter(x => x && typeof x === 'object').map(tidy); c = store.camps.find(x => x.id === c.id) || store.camps[0]; undoFn = null; $('toast').hidden = true; draw();
+}
+addEventListener('storage', e => { if (e.key === KEY) takeOther(); });
+addEventListener('pageshow', takeOther);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) takeOther(); });
+let undoFn = null;
+function toast(t, undo) { undoFn = undo || null; $('toast').innerHTML = `<span>${esc(t)}</span>${undo ? '<button data-do="undo">Undo</button>' : ''}`; $('toast').hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').hidden = true, undo ? 7000 : 3500); }
+/* A step that is easy to tap by mistake can be taken back. */
+function withUndo(text, fn) { const cid = c.id, was = JSON.stringify(c); fn(); save(); draw(); toast(text, () => { const i = store.camps.findIndex(x => x.id === cid), back = tidy(JSON.parse(was)); if (i < 0) store.camps.push(back); else store.camps[i] = back; c = back; save(); draw(); }); }
+
+/* ---------- party ---------- */
+function fromChar(h) { // the same sums as the builder: Bible 8.1, 12.5 and 12.8
+  const k = R.classes.find(x => x.id === h.classId), level = num(h.level, 1, R.levels.length), L = R.levels[level - 1];
+  const talents = [h.talent].concat((h.talentsExtra || []).map(t => t?.name)), n = t => talents.filter(x => x === t).length;
+  const visc = Number(h.assign?.Viscera || 0) + (h.plus === 'Viscera' ? 1 : 0) + (h.attrUps || []).filter(x => x === 'Viscera').length;
+  const max = k ? Math.max(R.meta.start.gritFloor, k.gritBase + visc) + k.gritPerLevel * (level - 1) + 3 * n('Tough as Grave-Dirt') : 8;
+  return {id: id(), from: String(h.id || ''), name: h.name || 'Unnamed', sub: k ? `${k.name}, level ${level}` : `Level ${level}`, rank: L.rank, max, grit: h.grit ?? max, armor: k ? (k.armor === null ? Math.ceil(L.mastery / 2) : k.armor) : 0,
+    slots: k ? k.woundSlots + (n('Hard to Kill') ? 1 : 0) + (k.signatures.some(g => g.name === 'Pallbearer' && g.level <= level) ? 1 : 0) : 3, wounds: (h.sheet?.wounds || []).filter(w => String(w?.w || '').trim()).length, dread: h.dread, corruption: h.corruption, embers: h.embers};
+}
+const saved = () => (read(CHARS)?.chars || []).filter(h => h && h.id);
+const STATS = {grit: ['Grit', p => p.max], wounds: ['Wounds', p => p.slots], dread: ['Dread', () => 10], corruption: ['Corruption', () => 10], embers: ['Embers', () => 3]};
+function partyWarn(p) {
+  const w = [];
+  if (p.grit === 0) w.push('At 0 Grit, every hit that lands is a Wound.');
+  if (p.wounds > p.slots) w.push('Beyond their Wound slots: Mortal.');
+  if (p.dread >= 10) w.push('Break: a Scar of the Mind, then Dread resets to 3.');
+  if (p.corruption >= 10) w.push('Consumed, unless Gorged (then at 13).');
+  return w.map(t => `<p class="warn">${t}</p>`).join('');
+}
+const partyFields = p => `<label>Name<input id="pName" maxlength="80" value="${esc(p?.name || '')}"></label><label>Rank<input id="pRank" type="number" inputmode="numeric" min="1" max="12" value="${p ? p.rank : 1}"></label><label>Max Grit<input id="pMax" type="number" inputmode="numeric" min="1" value="${p ? p.max : 8}"></label><label>Armor<input id="pArm" type="number" inputmode="numeric" min="0" value="${p ? p.armor : 0}"></label><label>Wound slots<input id="pSlots" type="number" inputmode="numeric" min="1" value="${p ? p.slots : 3}"></label>${p ? `<button class="btn pri" data-do="saveP" data-id="${esc(p.id)}">Save changes</button><button class="btn" data-do="form" data-v="">Cancel</button>` : '<button class="btn" data-do="hand">Add</button>'}`;
+function viewParty() {
+  const have = saved().filter(h => !c.party.some(p => p.from && p.from === h.id));
+  return `<div class="head"><h2>Party</h2><div class="row"><button class="btn pri" data-do="form" data-v="add">Add a character</button></div></div>
+  ${form === 'add' ? `<div class="card" style="margin-bottom:14px">${have.length ? `<p class="mute">Saved on this device</p><p class="row">${have.map(h => `<button class="btn" data-do="take" data-v="${esc(h.id)}">${esc(h.name || 'Unnamed')}</button>`).join('')}</p>` : ''}
+   <label class="fld" for="paste">Paste a player’s backup (they tap App, then Copy backup)<textarea id="paste" rows="2" autocomplete="off"></textarea></label><p><button class="btn" data-do="paste">Add from backup</button></p>
+   <p class="mute">Or enter one by hand</p><div class="form">${partyFields()}</div>
+   <button class="btn" data-do="form" data-v="">Close</button></div>` : ''}
+  ${c.party.length ? `<div class="grid">${c.party.map(p => form === 'p:' + p.id ? `<article class="card"><h3 style="margin-bottom:10px">Edit ${esc(p.name)}</h3><div class="form" style="margin:0">${partyFields(p)}</div></article>` : `<article class="card ${p.grit === 0 || p.wounds > p.slots ? 'hurt' : ''}"><div class="ch"><div><h3>${esc(p.name)}</h3><small>${esc(p.sub ? p.sub + ' · ' : '')}Rank ${p.rank} · Armor ${p.armor}</small></div><span class="acts"><button class="x" data-do="form" data-v="p:${esc(p.id)}" aria-label="Edit ${esc(p.name)}">Edit</button><button class="x" data-do="dropP" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">Remove</button></span></div>
+   ${Object.entries(STATS).map(([k, [n, max]]) => `<div class="trk"><span>${n}</span><button class="btn" data-do="stat" data-id="${esc(p.id)}" data-k="${k}" data-v="-1" aria-label="${n} down for ${esc(p.name)}">−</button><b>${p[k]} <span>/ ${max(p)}</span></b><button class="btn" data-do="stat" data-id="${esc(p.id)}" data-k="${k}" data-v="1" aria-label="${n} up for ${esc(p.name)}">+</button></div>`).join('')}${partyWarn(p)}</article>`).join('')}</div>
+   <p class="mute" style="margin-top:14px">These are your own copies. Changes a player makes on their phone do not appear here.</p>` : form ? '' : '<div class="empty"><h3>No one is at the table yet</h3><p>Add characters saved on this device, paste a player’s backup, or enter them by hand. You need a name, a Rank, Grit, Armor and Wound slots.</p><button class="btn pri" data-do="form" data-v="add">Add the first character</button></div>'}`;
+}
+
+/* ---------- fight ---------- */
+const grown = () => c.round >= 3;
+const harm = f => { const d7 = f.d7 + (grown() ? 1 : 0); return [f.d4 && (f.d4 > 1 ? f.d4 : '') + 'd4', d7 && (d7 > 1 ? d7 : '') + 'd7'].filter(Boolean).join(' + ') || 'none'; };
+const bloodied = f => f.grit > 0 && f.grit < f.max / 2;
+function foeNote(f) {
+  if (f.grit === 0) return f.kind === 'leg' || f.rank > 10 ? 'Out of Grit. Only its Bane can finish it.' : 'Down.';
+  const out = [];
+  if (f.kind === 'leg') { const ph = f.grit <= f.max / 3 ? 'Third phase.' : f.grit <= f.max * 2 / 3 ? 'Second phase.' : 'First phase.'; out.push(ph); }
+  if (bloodied(f)) { out.push('Bloodied.'); const who = c.party.filter(p => p.rank >= f.rank).map(p => p.name); if (f.kind !== 'leg' && f.rank <= 10) out.push(who.length ? `An attack Triumph kills it: ${who.join(', ')}.` : c.party.length ? 'No one here has the Rank to execute it.' : 'An attack Triumph from its Rank or higher kills it.'); }
+  return out.join(' ');
+}
+const attrs = v => '<option value="">None</option>' + R.attributes.map(a => `<option ${a.name === v ? 'selected' : ''}>${esc(a.name)}</option>`).join('');
+const foeForm = f => `<div class="card" style="margin-bottom:14px"><div class="form"><label>Name<input id="fName" maxlength="80" placeholder="Ghoul" value="${esc(f?.name || '')}"></label><label>Rank<select id="fRank">${RANKS.map((r, i) => `<option value="${i + 1}" ${f?.rank === i + 1 ? 'selected' : ''}>${i + 1}${i === 10 ? ' Mythic' : i === 11 ? ' Divine' : ''}</option>`).join('')}</select></label><label>Kind<select id="fKind">${Object.entries(KINDS).map(([k, v]) => `<option value="${k}" ${f?.kind === k ? 'selected' : ''}>${v[0]}</option>`).join('')}</select></label>
+   <label>Guard<input id="fGuard" value="${f ? f.guard : ''}" type="number" inputmode="numeric" min="1"></label><label>Grit<input id="fGrit" value="${f ? f.max : ''}" type="number" inputmode="numeric" min="1"></label><label>Harm d4s<input id="fD4" value="${f ? f.d4 : ''}" type="number" inputmode="numeric" min="0"></label><label>Harm d7s<input id="fD7" value="${f ? f.d7 : ''}" type="number" inputmode="numeric" min="0"></label>
+   <label>Strong<select id="fStrong">${attrs(f?.strong)}</select></label><label>Weak<select id="fWeak">${attrs(f?.weak)}</select></label></div><label class="fld" for="fSign">Telegraphed move: the sign, and how to stop it<textarea id="fSign" rows="2" maxlength="300">${esc(f?.sign || '')}</textarea></label>
+   <p class="mute">Rank fills in Guard, Grit and Harm from the Rank table. Change them to match the stat block.</p><p class="row">${f ? `<button class="btn pri" data-do="saveF" data-id="${esc(f.id)}">Save changes</button><button class="btn" data-do="form" data-v="">Cancel</button>` : '<button class="btn pri" data-do="addFoe">Add to the fight</button><button class="btn" data-do="form" data-v="">Close</button>'}</p></div>`;
+function viewFight() {
+  return `<div class="head"><h2>Fight</h2><div class="row"><button class="btn ${c.foes.length ? '' : 'pri'}" data-do="form" data-v="foe">Add a foe</button>${c.foes.length ? '<button class="btn" data-do="form" data-v="keep">Save this fight</button>' : ''}${c.foes.length || c.round ? '<button class="btn" data-do="endFight">End fight</button>' : ''}</div></div>
+  ${form === 'foe' ? foeForm() : ''}${form === 'keep' ? `<div class="card" style="margin-bottom:14px"><div class="form" style="margin:0"><label>Name this fight<input id="sName" maxlength="80" value="${esc(c.foes.map(f => f.name).filter((n, i, l) => i < 2 && l.indexOf(n) === i).join(' and '))}"></label><button class="btn pri" data-do="keepFight">Save</button><button class="btn" data-do="form" data-v="">Cancel</button></div><p class="mute" style="margin:10px 0 0">It keeps each foe with full Grit, ready to bring back.</p></div>` : ''}
+  ${c.foes.length ? `<div class="round">${c.round ? `<b>Round ${c.round}</b><p>${grown() ? 'Every horror’s Harm has grown by one d7.' : c.round === 2 ? 'Next round, everything it does hurts more. Say it aloud.' : 'Set the scene, the players act, then the Dark answers.'}</p><div class="row">${c.round > 1 ? '<button class="btn" data-do="back">Back</button>' : ''}<button class="btn" data-do="flee">They run</button><button class="btn pri" data-do="next">Next round</button></div>` : '<p>Ambushed? The Dark answers first.</p><button class="btn pri" data-do="next">Start round 1</button>'}</div>
+  <div class="grid">${c.foes.map(f => { const i = esc(f.id); if (form === 'f:' + f.id) return foeForm(f); return `<article class="card ${bloodied(f) || f.grit === 0 ? 'hurt' : ''}"><div class="ch"><div><h3>${esc(f.name)}</h3><small>Rank ${f.rank}${f.kind === 'one' ? '' : ' · ' + KINDS[f.kind][0]} · ${RANKS[f.rank - 1][4]}</small></div><span class="acts"><button class="x" data-do="form" data-v="f:${i}" aria-label="Edit ${esc(f.name)}">Edit</button><button class="x" data-do="dropF" data-id="${i}" aria-label="Remove ${esc(f.name)}">Remove</button></span></div>
+   <p class="facts"><span>Guard <strong>${f.guard}</strong></span><span>Harm <strong>${harm(f)}</strong></span>${f.strong ? `<span>${esc(f.strong)} <strong>${f.guard + 3}</strong> (Strong)</span>` : ''}${f.weak ? `<span>${esc(f.weak)} <strong>${f.guard - 3}</strong> (Weak)</span>` : ''}</p>
+   <div class="trk"><span>Grit</span><button class="btn" data-do="grit" data-id="${i}" data-v="-1" aria-label="Take Grit from ${esc(f.name)}">−</button><b>${f.grit} <span>/ ${f.max}</span></b><button class="btn" data-do="grit" data-id="${i}" data-v="1" aria-label="Give Grit to ${esc(f.name)}">+</button></div>
+   <div class="row"><input id="hit-${i}" data-hit="${i}" type="number" inputmode="numeric" min="1" placeholder="Damage" aria-label="Damage to ${esc(f.name)}" style="flex:1 1 90px;width:90px"><button class="btn" data-do="hit" data-id="${i}">Hit</button></div>
+   ${foeNote(f) ? `<p class="warn">${esc(foeNote(f))}</p>` : ''}${f.sign ? `<p style="margin:10px 0 0">${esc(f.sign)}</p><label class="chk"><input type="checkbox" id="sg-${i}" data-sign="${i}" ${f.shown ? 'checked' : ''}><span>${f.shown ? 'Sign shown. It lands when the Dark next answers.' : 'Sign shown'}</span></label>` : ''}</article>`; }).join('')}</div>` : form ? '' : '<div class="empty"><h3>No fight running</h3><p>Pick a foe’s Rank and the table fills in its Guard, Grit and Harm. Change them to match its stat block, then start round 1. The table keeps the count of rounds, Bloodied foes and Harm that grows.</p><button class="btn pri" data-do="form" data-v="foe">Add the first foe</button></div>'}
+  ${c.saved.length ? `<h2 class="sub">Saved fights</h2><div class="grid">${c.saved.map(s => `<article class="card"><div class="ch"><div><h3>${esc(s.name)}</h3><small>${s.foes.length === 1 ? '1 foe' : s.foes.length + ' foes'}</small></div><button class="x" data-do="dropS" data-id="${esc(s.id)}" aria-label="Remove ${esc(s.name)}">Remove</button></div><p>${s.foes.map(f => `${esc(f.name)}, Rank ${f.rank}`).join('<br>')}</p><button class="btn" data-do="bring" data-id="${esc(s.id)}">${c.foes.length ? 'Add to this fight' : 'Bring it in'}</button></article>`).join('')}</div>` : ''}`;
+}
+
+/* ---------- clocks and chases ---------- */
+function dial(size, at, label, act, extra = '') {
+  const pt = a => [50 + 46 * Math.sin(a), 50 - 46 * Math.cos(a)].map(n => n.toFixed(2)).join(' ');
+  const segs = [...Array(size)].map((_, i) => `<path class="${i < at ? 'on' : ''}" d="M50 50L${pt(i * 2 * Math.PI / size)}A46 46 0 0 1 ${pt((i + 1) * 2 * Math.PI / size)}Z"/>`).join('');
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(label)}: ${at} of ${size}" data-do="${act}" data-v="1" ${extra}>${segs}</svg>`;
+}
+function chaseHTML() {
+  const h = c.chase, a = h.hunt ? 'Catch' : 'Escape', b = h.hunt ? 'Their escape' : 'Doom', won = h.esc >= h.size, lost = h.doom >= h.dsize;
+  const btn = (v, t, s) => `<button class="btn" data-do="chase" data-v="${v}" ${won || lost ? 'disabled' : ''}>${t}: ${s}</button>`;
+  return `<article class="card" style="margin-bottom:14px"><div class="ch"><div><h3>${h.hunt ? 'The party gives chase' : 'The party runs'}, round ${h.round}</h3><small>Ligament against ${h.beat}${h.faster ? ` · ${h.hunt ? 'the quarry' : 'the hunter'} is faster` : ''}</small></div><button class="x" data-do="endChase">End chase</button></div>
+   <div class="pair">${[[a, h.size, h.esc, 'esc'], [b, h.dsize, h.doom, 'doom']].map(([n, s, at, k]) => `<div class="clock"><strong>${n} ${at}/${s}</strong>${dial(s, at, n, 'cseg', `data-k="${k}"`)}</div>`).join('')}</div>
+   ${won || lost ? `<p class="warn">${won ? (h.hunt ? 'Caught. The party acts first.' : 'They get away, for now.') : (h.hunt ? 'It gets away, and it will tell someone what it saw.' : 'Caught. A fight begins, and the hunter acts first.')} Everyone who relied on a light rolls its Supply die.</p>`
+    : `<p>Put something in the way, then everyone ${h.hunt ? 'chasing' : 'running'} rolls. Tap a result for each roll.</p><div class="outs">${btn('t', 'Triumph', a + ' +2')}${btn('s', 'Success', a + ' +1')}${btn('g', 'Grim', a + ' +1, a Toll')}${btn('f', 'Failure', b + ' +1')}</div><button class="btn pri" data-do="cround">Next round</button>`}</article>`;
+}
+function viewClocks() {
+  return `<div class="head"><h2>Clocks</h2><div class="row"><button class="btn pri" data-do="form" data-v="clock">New clock</button>${c.chase ? '' : '<button class="btn" data-do="form" data-v="chase">Start a chase</button>'}</div></div>
+  ${form === 'clock' ? `<div class="card" style="margin-bottom:14px"><div class="form"><label>What is coming?<input id="kName" maxlength="80"></label><label>Segments<select id="kSize">${[4,5,6,7,8,9,10,11,12].map(n => `<option value="${n}" ${n === 6 ? 'selected' : ''}>${n}${({4: ', a scene', 6: ', a session', 8: ', an adventure', 12: ', a campaign arc'})[n] || ''}</option>`).join('')}</select></label><button class="btn pri" data-do="addClock">Draw it</button><button class="btn" data-do="form" data-v="">Close</button></div></div>` : ''}
+  ${form === 'chase' ? chaseForm() : ''}${c.chase ? chaseHTML() : ''}
+  ${c.clocks.length > 3 ? '<p class="warn" style="margin-bottom:12px">Run three at most. With more, none of them matters.</p>' : ''}
+  ${c.clocks.length ? `<div class="grid">${c.clocks.map(k => `<article class="card clock ${k.at >= k.size ? 'hurt' : ''}"><div class="ch" style="text-align:left"><h3>${esc(k.name)}</h3><button class="x" data-do="dropK" data-id="${esc(k.id)}">Remove</button></div>${dial(k.size, k.at, k.name, 'tick', `data-id="${esc(k.id)}"`)}<div class="row" style="justify-content:center"><button class="btn" data-do="tick" data-v="-1" data-id="${esc(k.id)}" aria-label="Untick ${esc(k.name)}">−</button><strong>${k.at} of ${k.size}</strong><button class="btn" data-do="tick" data-v="1" data-id="${esc(k.id)}" aria-label="Tick ${esc(k.name)}">+</button></div>${k.at >= k.size ? '<p class="warn">It happens. Do not soften it.</p>' : ''}</article>`).join('')}</div>` : form || c.chase ? '' : '<p class="empty">No clocks yet. Draw one where the players can see it, and show every tick.</p>'}`;
+}
+let past = 0; // rounds the fight went past round 2, when the party breaks away
+function chaseForm() {
+  const fast = c.foes.filter(f => f.grit > 0).sort((a, b) => b.guard - a.guard)[0];
+  return `<div class="card" style="margin-bottom:14px"><div class="form"><label>Who runs?<select id="cHunt"><option value="">The party</option><option value="1">The quarry</option></select></label><label>Party members in the chase<input id="cN" type="number" inputmode="numeric" min="1" max="12" value="${Math.max(1, c.party.length)}"></label><label>Guard to beat<input id="cGuard" type="number" inputmode="numeric" min="1" value="${fast ? fast.guard : 9}"></label>
+   <label>Its Ligament<select id="cLig"><option value="0">Neither</option><option value="3" ${fast?.strong === 'Ligament' ? 'selected' : ''}>Strong</option><option value="-3" ${fast?.weak === 'Ligament' ? 'selected' : ''}>Weak</option></select></label><label class="chk"><input type="checkbox" id="cLong"><span>Long flight</span></label><label class="chk"><input type="checkbox" id="cFast"><span>It is faster than the party</span></label></div>
+   ${past ? `<p class="warn">Breaking away from a fight: the Doom Clock starts with ${past} ${past === 1 ? 'tick' : 'ticks'}. Anyone still Close to a foe rolls Shadowed in the first round.</p>` : ''}<p class="mute">With several hunters, use the fastest one’s Guard, or the highest if they are equally fast.</p>
+   <p class="row"><button class="btn pri" data-do="startChase">Start</button><button class="btn" data-do="form" data-v="">Close</button></p></div>`;
+}
+
+/* ---------- rules and notes ---------- */
+const table = (head, rows) => `<table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const dl = rows => `<dl>${rows.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`;
+const REF = [
+  ['Difficulty', dl([['8', 'Uneasy'], ['11', 'Harrowing (default)'], ['14', 'Ghastly'], ['17', 'Damned'], ['20', 'Unspeakable']]) + '<p class="mute" style="margin:8px 0 0">Nothing at risk? No roll.</p>'],
+  ['Outcomes', dl(R.outcomes.map(o => [o.name, `${o.when}. ${o.text}`]))],
+  ['Tolls, on a Grim Success', dl([['Hurt', 'Lose Grit: the threat’s Harm, or 1d7'], ['Shaken', 'Gain 1 Dread'], ['Tainted', 'Gain 1 Corruption (uncanny only)'], ['Spent', 'Lose an item or ammo, or roll a Supply die'], ['Exposed', 'Next roll is Shadowed'], ['Noticed', 'Tick a Doom Clock'], ['Delayed', 'It takes far longer; a candle burns down']])],
+  ['When the Dark moves', '<p>Soft moves warn; hard moves land.</p><ul>' + ['Show a sign of what’s coming; wake a relic', 'Take away their light', 'Separate them', 'Put someone in danger', 'Deal harm; deliver a horror', 'Offer a bargain (Corruption, a name, a promise)', 'Reveal an unwelcome truth', 'Use their Sin, Hope or Bonds', 'Tick a Doom Clock; take something', 'Turn their move back on them'].map(t => `<li>${t}</li>`).join('') + '</ul>'],
+  ['Horror checks', '<p>Defy with Spine. Grim: half the Dread, round up. Failure: all of it.</p>' + table(['Horror', 'DR', 'Dread'], [['Unsettling', 8, 1], ['Horrifying', 11, 2], ['Abyssal', 14, 3], ['Revelation', 17, '1d7']])],
+  ['Defying an attack', dl([['Triumph', 'Avoid it; next attack on it is Anointed. Natural 13: clear 1 Dread'], ['Success', 'Avoid it'], ['Grim', 'Half Harm, round down'], ['Failure', 'Full Harm, plus any trait']]) + '<p class="mute" style="margin:8px 0 0">The player rolls the Harm. The Keeper never rolls.</p>'],
+  ['Telegraphed moves', '<p style="margin:0">Show the sign a round early. It lands when the Dark next answers. The party can stop it, scatter, or brace (Defy Anointed).</p>'],
+  ['Light', '<p>Dim: sight rolls beyond Close are Shadowed. Dark: all sight rolls and attacks are Shadowed, and Horror checks cost 1 more Dread.</p><p style="margin:0">Supply dice step down on 1–3 (d13, d7, d4, gone). A lone light in the Long Dark steps down on 1–4.</p>'],
+  ['Wounds, d13 minus Wounds carried', table(['Roll', 'Wound'], [['1 or less', 'Mortal'], ['2–3', 'Maimed'], ['4–5', 'Broken'], ['6–7', 'Bleeding'], ['8–9', 'Reeling'], ['10+', 'Scarred']])],
+  ['Rank table', table(['Rank', 'Guard', 'Grit', 'Harm', 'Horror'], RANKS.map((r, i) => [i + 1, r[0], r[1], [r[2] && (r[2] > 1 ? r[2] : '') + 'd4', (r[3] > 1 ? r[3] : '') + 'd7'].filter(Boolean).join(' + '), r[4]]))],
+  ['Shape of a horror scene', dl([['1', 'Quiet'], ['2', 'Wrongness'], ['3', 'Reveal (Horror check)'], ['4', 'Violence or flight'], ['5', 'Aftermath (Tell It Dark)']])],
+  ['Safety', '<p style="margin:0">Lines and Veils, the X-card, fade to black, check in after heavy scenes. Safety tools override every rule.</p>']];
+const viewRules = () => `<div class="head"><h2>Rules</h2></div><div class="grid">${REF.map(([t, h]) => `<section class="card"><h3 style="margin-bottom:8px">${t}</h3>${h}</section>`).join('')}</div>`;
+const personForm = p => `<div class="card" style="margin-bottom:14px"><div class="form"><label>Name<input id="nName" maxlength="80" value="${esc(p?.name || '')}"></label><label>Who they are<input id="nWho" maxlength="160" value="${esc(p?.who || '')}"></label><label>Where to find them<input id="nWhere" maxlength="160" value="${esc(p?.where || '')}"></label></div><label class="fld" for="nNote">Notes<textarea id="nNote" rows="4" maxlength="4000">${esc(p?.note || '')}</textarea></label><p class="row" style="margin-top:12px"><button class="btn pri" data-do="saveN" data-id="${esc(p?.id || '')}">${p ? 'Save changes' : 'Add'}</button><button class="btn" data-do="form" data-v="">Cancel</button></p></div>`;
+const viewPeople = () => `<div class="head"><h2>People</h2>${form === 'person' ? '' : '<button class="btn pri" data-do="form" data-v="person">Add a person</button>'}</div>${form === 'person' ? personForm() : ''}
+  ${c.people.length ? `<div class="grid">${[...c.people].sort((a, b) => a.name.localeCompare(b.name)).map(p => form === 'n:' + p.id ? personForm(p) : `<article class="card"><div class="ch"><div><h3>${esc(p.name)}</h3>${p.who ? `<small>${esc(p.who)}</small>` : ''}</div><span class="acts"><button class="x" data-do="form" data-v="n:${esc(p.id)}" aria-label="Edit ${esc(p.name)}">Edit</button><button class="x" data-do="dropN" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">Remove</button></span></div>${p.where ? `<p><span class="mute">Where:</span> ${esc(p.where)}</p>` : ''}${p.note ? `<p class="prose">${esc(p.note)}</p>` : ''}</article>`).join('')}</div>` : form ? '' : '<div class="empty"><h3>No one here yet</h3><p>Keep the people your party meets: who they are, where to find them, and what the players should not know yet. Only this device holds the list.</p><button class="btn pri" data-do="form" data-v="person">Add the first person</button></div>'}`;
+const today = () => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`; };
+const longDate = d => d ? new Date(d + 'T12:00').toLocaleDateString(undefined, {year: 'numeric', month: 'long', day: 'numeric'}) : 'No date';
+const logForm = s => `<div class="card" style="margin-bottom:14px"><div class="form"><label>Date<input id="lDate" type="date" value="${esc(s ? s.date : today())}"></label><label>Title<input id="lTitle" maxlength="120" value="${esc(s ? s.title : 'Session ' + (c.log.length + 1))}"></label></div><label class="fld" for="lText">What happened<textarea id="lText" rows="6" maxlength="20000">${esc(s?.text || '')}</textarea></label><p class="row" style="margin-top:12px"><button class="btn pri" data-do="saveL" data-id="${esc(s?.id || '')}">${s ? 'Save changes' : 'Save session'}</button><button class="btn" data-do="form" data-v="">Cancel</button></p></div>`;
+const byDate = () => c.log.map((s, i) => [s, i]).sort((a, b) => b[0].date.localeCompare(a[0].date) || b[1] - a[1]).map(x => x[0]);
+const viewLog = () => `<div class="head"><h2>Sessions</h2>${form === 'log' ? '' : '<button class="btn pri" data-do="form" data-v="log">Log a session</button>'}</div>${form === 'log' ? logForm() : ''}
+  ${c.log.length ? byDate().map(s => form === 'l:' + s.id ? logForm(s) : `<article class="card" style="margin-bottom:14px"><div class="ch"><div><h3>${esc(s.title || 'Session')}</h3><small>${longDate(s.date)}</small></div><span class="acts"><button class="x" data-do="form" data-v="l:${esc(s.id)}" aria-label="Edit ${esc(s.title || 'session')}">Edit</button><button class="x" data-do="dropL" data-id="${esc(s.id)}" aria-label="Remove ${esc(s.title || 'session')}">Remove</button></span></div>${s.text ? `<p class="prose">${esc(s.text)}</p>` : ''}</article>`).join('') : form === 'log' ? '' : '<div class="empty"><h3>No sessions logged</h3><p>Write a few lines after each session. The latest one shows on the overview, ready to read out next time.</p><button class="btn pri" data-do="form" data-v="log">Log the first session</button></div>'}`;
+const viewNotes = () => `${viewLog()}<div class="head" style="margin-top:30px"><h2>Campaign notes</h2><button class="btn" data-do="stamp">Start today’s entry</button></div><div id="notes"><textarea id="noteBox" aria-label="Campaign notes">${esc(c.notes)}</textarea></div><p class="mute">Saved as you type, on this device. The App button backs up your campaigns too.</p>${store.camps.length > 1 ? `<p><button class="btn" data-do="dropCamp">Delete this campaign</button></p>` : ''}`;
+
+/* ---------- drawing and actions ---------- */
+function viewOver() {
+  if (!c.party.length && !c.foes.length && !c.clocks.length && !c.chase && !c.notes && !c.saved.length && !c.people.length && !c.log.length) return `<div class="empty"><h2>${esc(c.name)} is empty</h2><p>This is your side of the screen. Everything stays on this device, and the Keeper never rolls, so there are no dice here.</p>
+   <ol><li><strong>Party.</strong> Add the survivors and track Grit, Wounds, Dread, Corruption and Embers.</li><li><strong>Fight.</strong> Add foes by Rank and count the rounds.</li><li><strong>Clocks.</strong> Draw what is coming, or run a chase.</li><li><strong>People</strong> and <strong>Sessions.</strong> Keep who the party met and what happened.</li><li><strong>Rules</strong> are there when you need them.</li></ol>
+   <p class="row"><button class="btn pri" data-do="jump" data-v="party" data-f="add">Add the party</button><button class="btn" data-do="jump" data-v="notes">Write a note</button></p></div>`;
+  const up = c.foes.filter(f => f.grit > 0), note = c.notes.trim().split('\n').filter(Boolean).slice(0, 6).join('\n'), clocks = [...c.clocks].sort((a, b) => b.at / b.size - a.at / a.size);
+  const bad = (on, x) => on ? `<strong class="bad">${x}</strong>` : `<strong>${x}</strong>`;
+  return `<div class="head"><h2>${esc(c.name)}</h2></div><div class="over"><div>
+   <section class="card"><div class="ch"><h3>Party</h3><button class="x" data-do="jump" data-v="party">Open</button></div>${c.party.length ? `<table class="glance"><thead><tr><th>Name</th><th>Grit</th><th>Wounds</th><th>Dread</th><th><span aria-label="Corruption">Corr.</span></th><th>Embers</th></tr></thead><tbody>${c.party.map(p => `<tr><td>${esc(p.name)}<small>Rank ${p.rank}</small></td><td>${bad(p.grit === 0, `${p.grit}/${p.max}`)}</td><td>${bad(p.wounds > p.slots, `${p.wounds}/${p.slots}`)}</td><td>${bad(p.dread >= 10, p.dread)}</td><td>${bad(p.corruption >= 10, p.corruption)}</td><td>${bad(false, p.embers)}</td></tr>`).join('')}</tbody></table>${c.party.map(p => { const w = partyWarn(p); return w ? w.replace('<p class="warn">', `<p class="warn">${esc(p.name)}: `) : ''; }).join('')}` : '<p class="mute">No one yet.</p><button class="btn" data-do="jump" data-v="party" data-f="add">Add a character</button>'}</section>
+   <section class="card"><div class="ch"><h3>Fight</h3><button class="x" data-do="jump" data-v="fight">Open</button></div>${c.foes.length ? `<p>${c.round ? `Round ${c.round}. ` : 'Not started. '}${up.length} of ${c.foes.length} still standing.</p><table class="glance"><tbody>${c.foes.map(f => `<tr><td>${esc(f.name)}<small>Rank ${f.rank}${bloodied(f) ? ', Bloodied' : ''}</small></td><td>${bad(f.grit === 0, `${f.grit}/${f.max}`)} Grit</td><td><strong>${f.guard}</strong> Guard</td></tr>`).join('')}</tbody></table>` : `<p class="mute" style="margin:0">No fight running.${c.saved.length ? ` ${c.saved.length === 1 ? '1 saved fight is' : c.saved.length + ' saved fights are'} ready.` : ''}</p>`}</section></div>
+   <div><section class="card"><div class="ch"><h3>Clocks</h3><button class="x" data-do="jump" data-v="clocks">Open</button></div>${c.chase ? `<p>A chase is running: round ${c.chase.round}.</p>` : ''}${clocks.length ? clocks.map(k => `<div class="cbar"><span>${esc(k.name)}</span><strong>${k.at} of ${k.size}</strong><i style="--n:${k.size};--p:${100 * k.at / k.size}%"></i></div>`).join('') : c.chase ? '' : '<p class="mute" style="margin:0">Nothing is coming yet.</p>'}</section>
+   <section class="card"><div class="ch"><h3>Last session</h3><button class="x" data-do="jump" data-v="notes">Open</button></div>${c.log.length ? (s => `<p style="margin:0 0 6px"><strong>${esc(s.title || 'Session')}</strong> <span class="mute">${longDate(s.date)}</span></p>${s.text ? `<p class="prose clip">${esc(s.text)}</p>` : ''}`)(byDate()[0]) : '<p class="mute">None logged yet.</p><button class="btn" data-do="jump" data-v="notes" data-f="log">Log a session</button>'}</section>
+   <section class="card"><div class="ch"><h3>People</h3><button class="x" data-do="jump" data-v="people">Open</button></div><p class="${c.people.length ? '' : 'mute'}" style="margin:0">${c.people.length ? [...c.people].sort((a, b) => a.name.localeCompare(b.name)).slice(0, 8).map(p => esc(p.name)).join(', ') + (c.people.length > 8 ? ` and ${c.people.length - 8} more` : '') : 'No one yet.'}</p></section>
+   <section class="card"><div class="ch"><h3>Campaign notes</h3><button class="x" data-do="jump" data-v="notes">Open</button></div>${note ? `<p style="white-space:pre-wrap;margin:0;font-family:var(--f-read);font-size:18px">${esc(note)}</p>` : '<p class="mute" style="margin:0">No notes yet.</p>'}</section></div></div>`;
+}
+const VIEWS = {over: viewOver, party: viewParty, fight: viewFight, clocks: viewClocks, people: viewPeople, rules: viewRules, notes: viewNotes};
+function draw() {
+  $('camp').innerHTML = store.camps.map(x => `<option value="${esc(x.id)}" ${x === c ? 'selected' : ''}>${esc(x.name)}</option>`).join('');
+  $('tabs').innerHTML = Object.entries(TABS).map(([k, t]) => `<button data-do="tab" data-v="${k}" ${store.tab === k ? 'aria-current="page"' : ''}>${t}</button>`).join('');
+  $('view').innerHTML = VIEWS[store.tab](); if (form === 'foe') fillRank();
+}
+function fillRank() { const r = RANKS[$('fRank').value - 1], m = KINDS[$('fKind').value][1]; $('fGuard').value = r[0]; $('fGrit').value = r[1] * m; $('fD4').value = r[2]; $('fD7').value = r[3]; }
+const go = (tab, f = '') => { store.tab = tab; form = f; };
+const add = list => { let n = 0; for (const h of list) if (!c.party.some(p => p.from && p.from === h.id)) { c.party.push(tidy({party: [fromChar(h)]}).party[0]); n++; } return n; };
+const DO = {
+  undo() { $('toast').hidden = true; undoFn?.(); undoFn = null; return false; },
+  tab(d) { go(d.v); scrollTo(0, 0); }, form(d) { form = form === d.v ? '' : d.v; if (d.v !== 'chase' || !form) past = 0; },
+  take(d) { add(saved().filter(h => h.id === d.v)); },
+  paste() { let b; try { b = JSON.parse($('paste').value); } catch (e) {} const list = b?.veylBackup === 1 && Array.isArray(b.chars) ? b.chars.filter(h => h && typeof h === 'object' && h.id) : [];
+    if (!list.length) { toast('That is not a VEYL backup. Paste the whole text.'); return false; } const n = add(list); toast(n ? `Added ${n}.` : 'Already in the party.'); if (n) form = ''; },
+  hand() { const name = $('pName').value.trim(); if (!name) { toast('Give them a name first.'); $('pName').focus(); return false; }
+    c.party.push(tidy({party: [{name, rank: $('pRank').value, max: $('pMax').value, grit: $('pMax').value, armor: $('pArm').value, slots: $('pSlots').value, embers: 1}]}).party[0]); },
+  stat(d) { const p = c.party.find(x => x.id === d.id), hi = {grit: p.max, wounds: 9, dread: 10, corruption: 13, embers: 3}[d.k]; p[d.k] = num(p[d.k] + +d.v, 0, hi); },
+  dropP(d) { const p = c.party.find(x => x.id === d.id); withUndo(`${p.name} removed.`, () => c.party = c.party.filter(x => x !== p)); return false; },
+  addFoe() { const kind = $('fKind').value, name = $('fName').value.trim() || 'Foe', same = c.foes.filter(f => f.name === name || f.name.replace(/ \d+$/, '') === name).length;
+    c.foes.push(tidy({foes: [{name: same ? `${name} ${same + 1}` : name, rank: $('fRank').value, kind, guard: $('fGuard').value, max: $('fGrit').value, grit: $('fGrit').value, d4: $('fD4').value, d7: $('fD7').value, strong: $('fStrong').value, weak: $('fWeak').value, sign: $('fSign').value.trim()}]}).foes[0]); toast(`${name} joins the fight.`); form = ''; },
+  saveP(d) { const i = c.party.findIndex(x => x.id === d.id), p = c.party[i], name = $('pName').value.trim(); if (!name) { toast('Give them a name first.'); $('pName').focus(); return false; }
+    const max = num($('pMax').value, 1, 999, p.max); c.party[i] = tidy({party: [{...p, name, rank: $('pRank').value, max, grit: p.grit === p.max ? max : p.grit, armor: $('pArm').value, slots: $('pSlots').value}]}).party[0]; form = ''; },
+  saveF(d) { const i = c.foes.findIndex(x => x.id === d.id), f = c.foes[i], max = num($('fGrit').value, 1, 9999, f.max);
+    c.foes[i] = tidy({foes: [{...f, name: $('fName').value.trim() || f.name, rank: $('fRank').value, kind: $('fKind').value, guard: num($('fGuard').value, 1, 40, f.guard), max, grit: f.grit === f.max ? max : f.grit, d4: $('fD4').value, d7: $('fD7').value, strong: $('fStrong').value, weak: $('fWeak').value, sign: $('fSign').value.trim()}]}).foes[0]; form = ''; },
+  jump(d) { go(d.v, d.f || ''); scrollTo(0, 0); },
+  next() { c.round++; }, back() { c.round--; },
+  grit(d) { const f = c.foes.find(x => x.id === d.id); f.grit = num(f.grit + +d.v, 0, f.max); },
+  hit(d) { const f = c.foes.find(x => x.id === d.id), n = num($('hit-' + d.id).value, 0, 9999, 0); if (!n) { $('hit-' + d.id).focus(); return false; } withUndo(`${f.name} loses ${Math.min(n, f.grit)} Grit.`, () => f.grit = Math.max(0, f.grit - n)); return false; },
+  dropF(d) { const f = c.foes.find(x => x.id === d.id); withUndo(`${f.name} removed.`, () => { c.foes = c.foes.filter(x => x !== f); if (!c.foes.length) c.round = 0; }); return false; },
+  keepFight() { const name = $('sName').value.trim() || 'Fight'; c.saved.push({id: id(), name, foes: c.foes.map(f => ({...f, id: id(), grit: f.max, shown: false}))}); form = ''; toast(`${name} is saved. Find it under Fight.`); },
+  bring(d) { const s = c.saved.find(x => x.id === d.id), n = c.foes.length; if (c.foes.length + s.foes.length > 60) { toast('That is too many foes for one fight.'); return false; } withUndo(`${s.name}: ${s.foes.length === 1 ? '1 foe' : s.foes.length + ' foes'} in.`, () => { c.foes.push(...s.foes.map(f => ({...f, id: id()}))); if (!n) c.round = 0; form = ''; }); scrollTo(0, 0); return false; },
+  dropS(d) { const s = c.saved.find(x => x.id === d.id); withUndo(`${s.name} removed.`, () => c.saved = c.saved.filter(x => x !== s)); return false; },
+  saveN(d) { const name = $('nName').value.trim(); if (!name) { toast('Give them a name first.'); $('nName').focus(); return false; } const p = {id: d.id || id(), name, who: $('nWho').value.trim(), where: $('nWhere').value.trim(), note: $('nNote').value.trim()}, i = c.people.findIndex(x => x.id === d.id); if (i < 0) c.people.push(p); else c.people[i] = p; form = ''; },
+  dropN(d) { const p = c.people.find(x => x.id === d.id); withUndo(`${p.name} removed.`, () => c.people = c.people.filter(x => x !== p)); return false; },
+  saveL(d) { const title = $('lTitle').value.trim(), text = $('lText').value.trim(); if (!title && !text) { toast('Write a title or a few lines first.'); $('lTitle').focus(); return false; } const s = {id: d.id || id(), date: $('lDate').value, title, text}, i = c.log.findIndex(x => x.id === d.id); if (i < 0) c.log.push(s); else c.log[i] = s; form = ''; },
+  dropL(d) { const s = c.log.find(x => x.id === d.id); withUndo(`${s.title || 'Session'} removed.`, () => c.log = c.log.filter(x => x !== s)); return false; },
+  endFight() { withUndo('Fight ended.', () => { c.foes = []; c.round = 0; form = ''; }); return false; },
+  flee() { past = Math.max(0, c.round - 2); c.chase = null; go('clocks', 'chase'); scrollTo(0, 0); },
+  addClock() { const name = $('kName').value.trim() || 'Doom Clock'; c.clocks.push({id: id(), name, size: num($('kSize').value, 4, 12), at: 0}); form = ''; },
+  tick(d) { const k = c.clocks.find(x => x.id === d.id); k.at = num(k.at + +d.v, 0, k.size); },
+  dropK(d) { const k = c.clocks.find(x => x.id === d.id); withUndo(`${k.name} removed.`, () => c.clocks = c.clocks.filter(x => x !== k)); return false; },
+  startChase() { const n = num($('cN').value, 1, 12), size = n <= 2 ? 4 : n <= 4 ? 6 : 8, dsize = size + ($('cLong').checked ? 2 : 0), hunt = !!$('cHunt').value, start = hunt ? 0 : past;
+    if (start >= dsize) { toast('Too late to run: the fight goes on.'); return false; }
+    c.chase = {size, dsize, esc: 0, doom: start, round: 1, beat: num($('cGuard').value, 1, 40, 9) + +$('cLig').value, faster: $('cFast').checked, hunt}; past = 0; form = ''; },
+  chase(d) { const h = c.chase, up = {t: 2, s: 1, g: 1}[d.v]; withUndo({t: 'Triumph.', s: 'Success.', g: 'Grim Success: they pay a Toll.', f: 'Failure: the Dark moves.'}[d.v], () => { if (up) h.esc = Math.min(h.size, h.esc + up); else h.doom = Math.min(h.dsize, h.doom + 1); }); return false; },
+  cround() { const h = c.chase; h.round++; if (h.faster && h.round % 2 === 0) { h.doom = Math.min(h.dsize, h.doom + 1); toast(h.hunt ? 'The quarry is faster: its clock ticks.' : 'The hunter is faster: Doom ticks.'); } },
+  cseg(d) { const h = c.chase, k = d.k, max = k === 'esc' ? h.size : h.dsize; withUndo('Ticked.', () => h[k] = Math.min(max, h[k] + 1)); return false; },
+  endChase() { withUndo('Chase ended.', () => c.chase = null); return false; },
+  stamp() { const day = new Date().toLocaleDateString(undefined, {year: 'numeric', month: 'long', day: 'numeric'}); c.notes = `${day}\n\n${c.notes ? '\n' + c.notes : ''}`; save(); draw(); const t = $('noteBox'); t.focus(); t.setSelectionRange(day.length + 1, day.length + 1); return false; },
+  dropCamp() { withUndo(`${c.name} deleted.`, () => { store.camps = store.camps.filter(x => x !== c); c = store.camps[0]; }); return false; }
+};
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-do]'); if (!t || t.disabled) return;
+  const back = t.dataset, had = document.activeElement === t; if (DO[back.do](back) === false) return;
+  save(); draw();
+  if (had) [...document.querySelectorAll(`[data-do="${back.do}"]`)].find(x => ['v', 'id', 'k'].every(a => x.dataset[a] === back[a]))?.focus({preventScroll: true});
+});
+addEventListener('change', e => { const t = e.target;
+  if (t.id === 'camp') { c = store.camps.find(x => x.id === t.value) || c; form = ''; past = 0; save(); draw(); }
+  else if (t.id === 'fRank' || t.id === 'fKind') fillRank();
+  else if (t.dataset?.sign) { c.foes.find(f => f.id === t.dataset.sign).shown = t.checked; save(); draw(); } });
+addEventListener('input', e => { if (e.target.id === 'noteBox') { c.notes = e.target.value; save(); } });
+addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset?.hit) DO.hit({id: e.target.dataset.hit}); });
+/* Naming a campaign happens in place, since pages on claude.ai cannot open prompts. */
+function nameCamp(isNew) {
+  const box = document.createElement('div'); box.className = 'row'; box.innerHTML = `<input id="campIn" maxlength="80" aria-label="Campaign name" value="${isNew ? '' : esc(c.name)}" placeholder="Campaign name" style="width:200px"><button class="btn pri">${isNew ? 'Create' : 'Rename'}</button><button class="btn">Cancel</button>`;
+  $('campIn')?.parentElement.remove(); $('camp').closest('.top').append(box); const inp = box.firstChild; inp.focus();
+  const ok = () => { const n = inp.value.trim(); if (!n) return inp.focus(); if (isNew) { c = newCamp(n); store.camps.push(c); go('party'); } else c.name = n; box.remove(); save(); draw(); };
+  box.children[1].onclick = ok; box.children[2].onclick = () => box.remove(); inp.onkeydown = e => { if (e.key === 'Enter') ok(); if (e.key === 'Escape') box.remove(); };
+}
+$('campNew').onclick = () => nameCamp(true); $('campName').onclick = () => nameCamp(false);
+/* the site's header: menus and the theme picker, as in index.html */
+const THEMES = [['candle', 'Candlelight', '#0c0a0d', '#871b30'], ['bloodmoon', 'Blood Moon', '#130709', '#e0303f'], ['moss', 'Grave Moss', '#0b0f0c', '#86ad5e'], ['longdark', 'The Long Dark', '#0a0d12', '#6fa8d6'], ['bruise', 'Bruise', '#0e0a12', '#ad6ddb'], ['gold', 'Kind Ones’ Gold', '#0f0c07', '#d9a441'], ['ash', 'Ash', '#111111', '#bdb6ab'], ['parchment', 'Parchment', '#ebe2cf', '#9a2232']];
+function setTheme(k) {
+  if (!THEMES.some(t => t[0] === k)) k = 'candle';
+  if (k === 'candle') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = k;
+  try { localStorage.setItem('veyl-theme', k); } catch (e) {}
+  $('themePop').innerHTML = THEMES.map(([id, nm, a, b]) => `<button data-theme-pick="${id}" aria-pressed="${id === k}"><i style="--a:${a};--b:${b}" aria-hidden="true"></i>${nm}</button>`).join('');
+}
+setTheme((() => { try { return localStorage.getItem('veyl-theme') || 'candle'; } catch (e) { return 'candle'; } })());
+const shut = () => { document.querySelectorAll('.ng.open').forEach(g => { g.classList.remove('open'); g.firstElementChild.setAttribute('aria-expanded', 'false'); }); $('siteNav').classList.remove('open'); $('menuBtn').setAttribute('aria-expanded', 'false'); $('themePop').hidden = true; $('themeBtn').setAttribute('aria-expanded', 'false'); };
+document.addEventListener('click', e => {
+  const t = e.target, ng = t.closest('[data-ng]'), pick = t.closest('[data-theme-pick]');
+  if (pick) setTheme(pick.dataset.themePick);
+  else if (t.closest('#menuBtn')) { const on = !$('siteNav').classList.contains('open'); shut(); $('siteNav').classList.toggle('open', on); $('menuBtn').setAttribute('aria-expanded', String(on)); }
+  else if (t.closest('#themeBtn')) { const on = $('themePop').hidden; shut(); $('themePop').hidden = !on; $('themeBtn').setAttribute('aria-expanded', String(on)); }
+  else if (ng) { const on = !ng.parentElement.classList.contains('open'); shut(); ng.parentElement.classList.toggle('open', on); ng.setAttribute('aria-expanded', String(on)); }
+  else if (!t.closest('#siteNav')) shut();
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
+draw();
+}
+</script>
+</body>
+</html>
